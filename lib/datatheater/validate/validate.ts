@@ -25,6 +25,69 @@ export function rolesFor(type: DatasetType): Role[] {
   return [...REQUIRED_ROLES[type], ...OPTIONAL_ROLES[type]];
 }
 
+/** Roles whose values become characters or context areas. */
+const NAME_ROLES: Role[] = ["actor", "subject", "source", "target", "sender", "receiver"];
+
+/** Names that differ only by letter case are kept apart but flagged. */
+function reviewNames(table: RawTable, mapping: Mapping, rows: ValidRow[]): Issue[] {
+  const reviews: Issue[] = [];
+  const nameRoles = NAME_ROLES.filter((r) => mapping.roles[r] !== undefined);
+  // Participants share one namespace across roles; subjects are separate.
+  const groups = [nameRoles.filter((r) => r !== "subject"), nameRoles.filter((r) => r === "subject")];
+  for (const group of groups) {
+    if (group.length === 0) continue;
+    const byFolded = new Map<string, Set<string>>();
+    for (const row of rows) {
+      for (const role of group) {
+        const name = row.text[role];
+        if (!name) continue;
+        const folded = name.toLocaleLowerCase("en-US");
+        if (!byFolded.has(folded)) byFolded.set(folded, new Set());
+        byFolded.get(folded)!.add(name);
+      }
+    }
+    for (const variants of byFolded.values()) {
+      if (variants.size < 2) continue;
+      const list = [...variants].map((v) => `“${v}”`).join(", ");
+      reviews.push({
+        code: "case_variant",
+        blocking: false,
+        role: group[0],
+        column: mapping.roles[group[0]],
+        found: [...variants].join(" / "),
+        message: `${list} differ only by capitalization. They are shown as separate names.`,
+        fix: "If they are the same, make the spelling match in your file and upload it again.",
+      });
+    }
+  }
+  return reviews;
+}
+
+/** Records identical in every mapped value are flagged; both are kept. */
+function reviewDuplicates(table: RawTable, rows: ValidRow[]): Issue[] {
+  const groups = new Map<string, ValidRow[]>();
+  for (const row of rows) {
+    const key = JSON.stringify([row.time?.key ?? null, row.time?.precision ?? null, row.text, row.num]);
+    groups.set(key, [...(groups.get(key) ?? []), row]);
+  }
+  const byId = new Map(table.records.map((r) => [r.id, r]));
+  const reviews: Issue[] = [];
+  for (const group of groups.values()) {
+    if (group.length < 2) continue;
+    const refs = group.map((r) => byId.get(r.recordId)!.ref);
+    const labels = refs.map((ref) => (ref.kind === "csv" ? `record ${ref.record}` : `row ${ref.row}`));
+    reviews.push({
+      code: "duplicate_rows",
+      blocking: false,
+      recordId: group[0].recordId,
+      ref: refs[0],
+      message: `${labels.join(", ")} have identical values. Each is kept and counted separately.`,
+      fix: "If one is a mistake, remove it from your file. Two identical entries may both be real.",
+    });
+  }
+  return reviews;
+}
+
 /** Check a mapping against every record of the table. */
 export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   const required = new Set(REQUIRED_ROLES[mapping.type]);
@@ -164,6 +227,8 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
       });
     }
   }
+
+  reviews.push(...reviewNames(table, mapping, rows), ...reviewDuplicates(table, rows));
 
   const blocking = issues.filter((i) => i.blocking);
   if (blocking.length > 0) return { ok: false, issues: blocking, total: blocking.length, reviews };

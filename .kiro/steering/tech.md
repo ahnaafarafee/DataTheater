@@ -3,7 +3,7 @@
 ## Stack
 - Next.js 16 (App Router), TypeScript in strict mode, React. Deploy on Vercel.
 - CSV: PapaParse.
-- XLSX: SheetJS Community Edition, installed from the official `cdn.sheetjs.com` tarball. The public npm `xlsx` package is out of date and must not be used. Load it with a dynamic `import()` only when a workbook is opened.
+- XLSX: SheetJS Community Edition, installed from the official `cdn.sheetjs.com` tarball, vendored at `vendor/xlsx-0.20.3.tgz` so installs do not depend on the CDN. The public npm `xlsx` package is out of date and must not be used. Load it with a dynamic `import()` only when a workbook is opened.
 - Stage: SVG rendered by React. Move to PixiJS only if profiling shows the stage is the bottleneck. Never maintain two renderers.
 - Tests: Vitest for the engine (`lib/datatheater`). Playwright for a small set of end-to-end journeys.
 

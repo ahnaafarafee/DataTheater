@@ -23,16 +23,16 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 2: Real upload and mapping
 **Visible result:** An employee file with renamed headers (e.g., `When,Staffer,What,Team`) works after mapping. A bad date names its record. The bundled sample and an uploaded copy produce identical facts.
 
-- [ ] 2.1 DropZone with a keyboard file picker, the privacy notice, and size/record limits. _R2.1, R2.2, R2.7_
-- [ ] 2.2 `import/xlsx.ts` with a dynamically imported SheetJS (from the cdn.sheetjs.com tarball): worksheet list and preview, typed dates via `SSF`, formula provenance, and real row numbers. Add the `two-sheets.xlsx` fixture. _R2.3, R4.12_
+- [x] 2.1 DropZone with a keyboard file picker, the privacy notice, and size/record limits. _R2.1, R2.2, R2.7_
+- [x] 2.2 `import/xlsx.ts` with a dynamically imported SheetJS (from the cdn.sheetjs.com tarball): worksheet list and preview, typed dates via `SSF`, formula provenance, and real row numbers. Add the `two-sheets.xlsx` fixture. _R2.3, R4.12_
   - Tests: two sheets give different tables and refs; an Excel date has no time-zone shift; a formula without a result produces a blocking issue.
-- [ ] 2.3 HeaderRowPicker. _R2.4_
-- [ ] 2.4 `profile/`: aliases, value kinds, candidates with reasons, and unresolved/unsupported results. _R3.1–R3.3, R3.6–R3.7, R4.6–R4.7_
+- [x] 2.3 HeaderRowPicker. _R2.4_
+- [x] 2.4 `profile/`: aliases, value kinds, candidates with reasons, and unresolved/unsupported results. _R3.1–R3.3, R3.6–R3.7, R4.6–R4.7_
   - Tests: renamed employee headers; `X1,X2`; Year/Exporter/Importer/Crates yields two candidates; a one-column file is unsupported; `0017` is a label.
-- [ ] 2.5 MappingPanel: type switch, role selects, endpoint swap, directed toggle, unit field, conflict display, and the preview kept visible. _R3.4–R3.5, R3.8–R3.9_
-- [ ] 2.6 `validate/`: required blanks, dates (precision, slashed order, impossible dates), numbers, names (case variants), duplicates, and a bounded IssueList. _R4.1–R4.11_
+- [x] 2.5 MappingPanel: type switch, role selects, endpoint swap, directed toggle, unit field, conflict display, and the preview kept visible. _R3.4–R3.5, R3.8–R3.9_
+- [x] 2.6 `validate/`: required blanks, dates (precision, slashed order, impossible dates), numbers, names (case variants), duplicates, and a bounded IssueList. _R4.1–R4.11_
   - Tests: each rule, including the 20-issue limit with the total count.
-- [ ] 2.7 Studio reducer: pending vs. active theater, upload tokens, a reset on open, and keeping the previous theater on failure. _R11.1–R11.5_
+- [x] 2.7 Studio reducer: pending vs. active theater, upload tokens, a reset on open, and keeping the previous theater on failure. _R11.1–R11.5_
   - Tests (reducer): a stale token is ignored; a failed upload keeps the theater; open resets view state.
   - E2E: upload the renamed-header file → map → open → same captions as the sample.
 

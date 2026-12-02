@@ -14,6 +14,10 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 
+export function isStageAvailable(type: Mapping["type"]): boolean {
+  return ADAPTERS[type] !== undefined;
+}
+
 /**
  * Validate a table against a mapping and build the theater model.
  * Samples and uploads both come through here. The file name never affects the result.

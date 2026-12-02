@@ -1,8 +1,12 @@
 import { recordId } from "../model/ids";
 import type { Column, RawCell, RawGrid, RawGridRow, RawTable } from "../model/types";
 
+function isBlankCell(cell: RawCell | undefined): boolean {
+  return !cell || (cell.text.trim() === "" && !cell.typed && !cell.formula);
+}
+
 export function isBlankRow(row: RawGridRow): boolean {
-  return row.cells.every((c) => c.text.trim() === "" && !c.typed && !c.formula);
+  return row.cells.every(isBlankCell);
 }
 
 /** Index of the first non-blank row, used as the default header row. */
@@ -40,9 +44,19 @@ export function gridToTable(grid: RawGrid, headerRow = defaultHeaderRow(grid)): 
   }
 
   const body = grid.rows.slice(headerRow + 1).filter((r) => !isBlankRow(r));
-  const width = Math.max(header.cells.length, ...body.map((r) => r.cells.length));
+  const rows = [header, ...body];
+  const width = Math.max(...rows.map((r) => r.cells.length));
 
-  const headers = Array.from({ length: width }, (_, i) => header.cells[i]?.text.trim() ?? "");
+  // Drop columns that are empty in the header and every record at either edge
+  // (e.g. a worksheet whose table starts in column C). Interior blank columns stay.
+  const filled = (c: number) => rows.some((r) => !isBlankCell(r.cells[c]));
+  let first = 0;
+  while (first < width && !filled(first)) first++;
+  let last = width - 1;
+  while (last >= first && !filled(last)) last--;
+  const span = Math.max(0, last - first + 1);
+
+  const headers = Array.from({ length: span }, (_, i) => header.cells[first + i]?.text.trim() ?? "");
   const displays = columnDisplays(headers);
   const columns: Column[] = headers.map((h, index) => ({ index, header: h, display: displays[index] }));
 
@@ -55,7 +69,7 @@ export function gridToTable(grid: RawGrid, headerRow = defaultHeaderRow(grid)): 
     records: body.map((row, i) => ({
       id: recordId(i + 1),
       ref: row.ref,
-      cells: Array.from({ length: width }, (_, c) => row.cells[c] ?? blank),
+      cells: Array.from({ length: span }, (_, c) => row.cells[first + c] ?? blank),
     })),
   };
 }

@@ -71,12 +71,12 @@ interface RawTable { file: string; sheet?: string; headerRef: SourceRef; columns
 PapaParse with `header: false`, `skipEmptyLines: false`, BOM stripped. Each parsed row is one logical record, so a quoted line break never creates a second record. Numbering is `index + 1`. Rows whose cells are all blank after trimming are dropped after numbering.
 
 ### 3.3 XLSX (`import/xlsx.ts`)
-SheetJS CE from the `cdn.sheetjs.com` tarball, loaded with `await import("xlsx")` only for `.xlsx`. Read with `cellDates: false, cellFormula: true`. For each cell:
+SheetJS CE 0.20.3, vendored from the official `cdn.sheetjs.com` tarball (`vendor/xlsx-0.20.3.tgz`). It is loaded through the `import/sheetjs.ts` wrapper with a dynamic `import()`, only when the file bytes are a ZIP container. A CSV never downloads it. Read with `cellDates: false, cellFormula: true`. For each cell:
 - `t === "n"` with a date number format (`SSF.is_date(z)`) → `SSF.parse_date_code(v)` → `{y,m,d}`. Nothing goes through `Date`, so there is no time-zone shift.
 - Other `t === "n"` → number. `t === "s"`/`"b"` → text.
 - A cell with `f` → a `formula` cell. Its `result` is the stored value if `v` is present.
 - `text` is the formatted value `w` if present, otherwise `String(v)`.
-- `row` is the worksheet's 1-based row from the decoded range, including any offset of the used range.
+- `row` is the worksheet's 1-based row from the decoded range, including any offset of the used range. `gridToTable` trims columns that are empty at the left and right edges, so a table starting in column C still maps cleanly.
 
 ### 3.4 Limits (`import/limits.ts`)
 `MAX_BYTES = 5 * 1024 * 1024` is checked before parsing. `MAX_RECORDS = 5000` is checked after the header row is chosen. Both are exported constants described as product defaults.
@@ -101,31 +101,28 @@ interface Mapping {
 Required roles: event = time, actor, action. Relationship = source, target. Transaction = time, sender, receiver, amount.
 
 ### 4.2 Evidence used
-- **Header aliases** (`aliases.ts`): normalize the header by lowercasing, replacing punctuation and underscores with spaces, and collapsing whitespace. Then match exact tokens:
-  - time: date, timestamp, time, day, when, year, period
-  - actor: employee, actor, person, player, member, user, staff, name
-  - action: action, activity, event, status change, type
-  - subject: department, team, subject, target, unit, group, location
-  - source/sender: from, sender, source, exporter, origin, payer, partner a
-  - target/receiver: to, receiver, recipient, target, importer, destination, payee, partner b
-  - amount/weight: amount, quantity, qty, value, count, total, weight, plus any header that names a counted thing when its values are all numeric (e.g., "Crates")
-- **Value kinds** (`valueKinds.ts`): on up to 50 sample records, classify each column as `isoDate`, `slashDate`, `excelDate`, `year` (four digits from 1000 to 2999), `number`, `label`, or `mixed`. A column whose values look like `0017` is a label, never a number.
-- **Combinations** (`candidates.ts`): for each `DatasetType`, fill the required roles using the alias match first, then the value kind. Each role is assigned to a different column. A candidate is produced only if every required role is filled.
-  - Transaction: a time column + two label columns + one number column.
-  - Relationship: two label columns, plus an optional year/date column → period and an optional number column → weight.
-  - Event: a time column + an actor label column + an action label column with repeated values.
+- **Header aliases** (`aliases.ts`): normalize the header (lowercase, punctuation and underscores to spaces, whitespace collapsed) and match whole words or phrases against a per-role list. Examples: time `date, when, year`; actor `employee, staffer, name`; action `activity, what, type`; subject `department, team`; source `exporter, origin, partner a, from`; target `importer, destination, partner b, to`; sender `sender, payer, shipper, from`; receiver `receiver, payee, to`; amount and weight `amount, quantity, value, count`. The full lists are in `aliases.ts`.
+- **Sibling roles**: source ↔ sender, target ↔ receiver, weight ↔ amount, and time ↔ period. A header that matches a sibling's alias is a weaker hint. This is how "Exporter" can also serve as a transaction sender.
+- **Value kinds** (`valueKinds.ts`): on up to 50 sample records, each column is classified as `date` (ISO, slashed, or typed Excel date), `year` (four digits from 1000 to 2999), `number`, `label`, or `empty`. Values with a leading zero, such as `0017`, are labels.
+- **Combinations** (`candidates.ts`): for each type, every role takes the first free column that matches, in this order:
+  1. a direct alias match;
+  2. a sibling alias match whose values fit the role;
+  3. for required roles, and for the optional period and weight, an unmatched column whose value kind fits.
+
+  Each role uses a different column. A candidate needs every required role filled and at least one direct alias match. A reading built from value kinds alone is left to manual mapping.
 
 ### 4.3 Output
 ```ts
-interface MappingCandidate { mapping: Mapping; status: "Suggested" | "Choose a role";
-  reasons: string[]; stageDescription: string }
+interface MappingCandidate { mapping: Mapping; sources: Partial<Record<Role, "alias" | "sibling" | "values">>;
+  reasons: string[]; stageDescription: string; score: number }
+interface ProfileResult { status: "candidates" | "unresolved" | "unsupported"; columns: ColumnProfile[]; candidates: MappingCandidate[] }
 ```
-- Candidates are ordered by how many roles came from alias matches. Ties are broken by the fixed order transaction, event, relationship. The order is deterministic.
-- Given Year + Exporter + Importer + Crates, the profiler returns a relationship candidate ("Exporter and Importer look like the two ends of a connection measured each year") ahead of a transaction candidate, because exporter/importer match relationship aliases. Both are shown.
-- If no candidate exists but at least two label columns do, the result is `unresolved` and the user is sent to manual mapping. If fewer than two label columns exist, the result is `unsupported`.
-- `directed` defaults to true when the endpoints matched from/to-style aliases, and false otherwise (for example `Partner A/B` or `X1/X2`). The user can change it.
-- `unit` defaults to `{ text: header, origin: "header" }` when the weight or amount header is not a generic word (amount, value, quantity, total, count, weight).
-
+- **Score:** 2 per direct alias match and 1 per sibling match. A year-only time costs a transaction 1 point and gives a relationship 1 point, because yearly figures read more like a measured connection. Ties follow the order transaction, event, relationship. The ordering is deterministic.
+- **Year + Exporter + Importer + Crates:** relationship (score 7) ranks ahead of transaction (score 3). Both are shown, as "Suggested" and "Also fits".
+- **No candidate:** the result is `unresolved` (manual mapping) when at least two columns hold values. Otherwise it is `unsupported`, and the user sees the three structures and a link to the samples.
+- **Direction:** `directed` is true when an endpoint header contains a direction word (from, to, exporter, importer, sender, …). It is false for `Partner A/B` or opaque headers. The user can change it.
+- **Unit:** taken from the quantity header. "Crates" becomes "crates" and "Amount (USD)" becomes "USD". Generic words (amount, value, quantity, total, count, …) give no unit. A unit the user types is never overwritten.
+- **Role status:** each role in the mapping UI shows "Suggested", "Ready", "Choose a role", "Conflict", or "Optional". There are no confidence percentages.
 ## 5. Validation (`validate/`)
 
 ```ts

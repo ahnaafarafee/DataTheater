@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("play the employee sample, inspect the Jan 5 transfer and Alice", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Play" }).first().click();
+  await page.getByRole("link", { name: "Play", exact: true }).first().click();
 
   // Opens paused on the first moment with the recorded caption.
   await expect(page.getByRole("heading", { name: "Employee activity" })).toBeVisible();

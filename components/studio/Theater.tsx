@@ -5,6 +5,7 @@ import { useMemo, type Dispatch } from "react";
 import type { TheaterModel } from "@/lib/datatheater/model/types";
 import { frame as buildFrame } from "@/lib/datatheater/playback/frame";
 import CastList from "../evidence/CastList";
+import FileButton from "../import/FileButton";
 import Inspector from "../evidence/Inspector";
 import Caption from "../playback/Caption";
 import Controls from "../playback/Controls";
@@ -15,9 +16,11 @@ interface Props {
   model: TheaterModel;
   view: ViewState;
   dispatch: Dispatch<StudioAction>;
+  onFile: (file: File) => void;
+  onEditMapping: () => void;
 }
 
-export default function Theater({ model, view, dispatch }: Props) {
+export default function Theater({ model, view, dispatch, onFile, onEditMapping }: Props) {
   const frame = useMemo(() => buildFrame(model, view.cursor), [model, view.cursor]);
   const select = (id: string) => dispatch({ type: "SELECT_ENTITY", id });
 
@@ -32,6 +35,12 @@ export default function Theater({ model, view, dispatch }: Props) {
           {model.table.file}
           {model.table.sheet ? ` · ${model.table.sheet}` : ""} · data stays in this tab
         </p>
+        <div className="theater__bar-actions">
+          <button type="button" className="button" onClick={onEditMapping}>
+            Change mapping
+          </button>
+          <FileButton onFile={onFile} label="Open another file" />
+        </div>
       </header>
 
       <div className="theater__main">

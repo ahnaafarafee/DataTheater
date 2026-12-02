@@ -10,6 +10,14 @@ export default function Home() {
           Open a spreadsheet and watch its rows play out on a small stage, with every caption linked to the row it
           came from.
         </h1>
+        <div className="home__actions">
+          <a className="button button--primary" href="#samples-heading">
+            Play a sample
+          </a>
+          <Link className="button" href="/studio">
+            Upload a spreadsheet
+          </Link>
+        </div>
         <p className="home__note">Files are read inside this browser tab. Their contents are never uploaded.</p>
       </header>
 
