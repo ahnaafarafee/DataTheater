@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run engine tests after engine changes",
+      "trigger": "PostFileSave",
+      "description": "When a file under lib/datatheater is saved, run the fixture-based engine tests before finishing.",
+      "matcher": "lib[\\\\/]datatheater[\\\\/].*\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "An engine file under lib/datatheater changed. Before finishing this turn, run `npm test` (Vitest, engine and studio-state fixtures) and fix any failure. The fixture checks in .kiro/specs/datatheater/requirements.md R12 must keep passing."
+      }
+    }
+  ]
+}

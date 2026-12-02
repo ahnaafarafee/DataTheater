@@ -21,6 +21,25 @@ interface Props {
 export default function Inspector({ model, view, dispatch }: Props) {
   const heading = useRef<HTMLHeadingElement>(null);
   const target = view.inspector;
+  const selection = view.selection;
+  const selectionRef = useRef(selection);
+  useEffect(() => {
+    selectionRef.current = selection;
+  }, [selection]);
+
+  // Remember what opened the inspector, and return focus there when it closes. If that element
+  // is gone (e.g. the cast list re-rendered), fall back to the selected figure on stage.
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    return () => {
+      if (opener && opener.isConnected && opener !== document.body) {
+        opener.focus();
+        return;
+      }
+      const id = selectionRef.current;
+      if (id) document.querySelector<HTMLElement>(`.stage [data-entity="${CSS.escape(id)}"]`)?.focus();
+    };
+  }, []);
 
   // Move focus to the panel heading whenever its content changes, so keyboard users land on it.
   useEffect(() => {

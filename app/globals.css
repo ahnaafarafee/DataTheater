@@ -435,6 +435,126 @@ a {
   gap: 0.5rem;
 }
 
+.scope-label__focus {
+  color: var(--accent);
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.tab.is-current {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.cast__search {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cast__search input {
+  min-height: 40px;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.event-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.event-list ol {
+  list-style: none;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.event-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+  background: var(--panel-2);
+  border: 1px solid transparent;
+}
+
+.event-list li.is-current {
+  border-color: var(--accent);
+}
+
+.event-list__time {
+  font-size: 0.85rem;
+}
+
+/* Phones: details open as a sheet over the bottom of the screen, so the stage and moment stay put. */
+@media (max-width: 860px) {
+  .theater__panel.has-inspector {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    max-height: 55vh;
+    overflow: auto;
+    border-radius: 16px 16px 0 0;
+    border-bottom: none;
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6);
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .theater__bar-actions {
+    margin-left: 0;
+    width: 100%;
+    gap: 0.35rem;
+  }
+
+  .theater__bar-actions .button {
+    min-height: 40px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.88rem;
+  }
+
+  .theater__panel.has-inspector {
+    max-height: 50vh;
+  }
+
+  /* Room to scroll the stage and timeline above the sheet, so time can move while details stay open. */
+  .theater.has-sheet {
+    padding-bottom: 58vh;
+  }
+
+  .theater__panel.has-inspector .inspector__actions {
+    position: sticky;
+    top: -1rem;
+    padding-top: 0.5rem;
+    background: var(--panel);
+  }
+}
+
 .motion-toggle {
   display: inline-flex;
   align-items: center;

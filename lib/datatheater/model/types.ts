@@ -115,7 +115,8 @@ export type IssueCode =
   | "formula_result_used"
   | "duplicate_rows"
   | "case_variant"
-  | "unsupported_structure";
+  | "unsupported_structure"
+  | "no_records";
 
 export interface Issue {
   code: IssueCode;

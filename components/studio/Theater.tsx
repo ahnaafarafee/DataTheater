@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, type Dispatch } from "react";
-import type { TheaterModel } from "@/lib/datatheater/model/types";
+import { useMemo, useState, type Dispatch } from "react";
+import type { RecordId, TheaterModel } from "@/lib/datatheater/model/types";
+import { focusEntities } from "@/lib/datatheater/playback/focus";
 import { frame as buildFrame } from "@/lib/datatheater/playback/frame";
 import CastList from "../evidence/CastList";
-import FileButton from "../import/FileButton";
+import EventList from "../evidence/EventList";
 import Inspector from "../evidence/Inspector";
+import FileButton from "../import/FileButton";
 import Caption from "../playback/Caption";
 import Controls from "../playback/Controls";
 import Stage from "../stage/Stage";
@@ -22,12 +24,17 @@ interface Props {
   onReducedMotion: (value: boolean) => void;
 }
 
+type Tab = "cast" | "events";
+
 export default function Theater({ model, view, dispatch, onFile, onEditMapping, reducedMotion, onReducedMotion }: Props) {
   const frame = useMemo(() => buildFrame(model, view.cursor), [model, view.cursor]);
+  const focus = useMemo(() => focusEntities(model, frame, view.selection), [model, frame, view.selection]);
+  const [tab, setTab] = useState<Tab>("cast");
   const select = (id: string) => dispatch({ type: "SELECT_ENTITY", id });
+  const openRecords = (title: string, recordIds: RecordId[]) => dispatch({ type: "OPEN_RECORDS", title, recordIds });
 
   return (
-    <main className={`theater${reducedMotion ? " reduce-motion" : ""}`}>
+    <main className={`theater${reducedMotion ? " reduce-motion" : ""}${view.inspector ? " has-sheet" : ""}`}>
       <header className="theater__bar">
         <Link href="/" className="theater__home">
           DataTheater
@@ -54,25 +61,53 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping, 
           <Stage
             model={model}
             frame={frame}
+            drawn={focus.drawn}
             selection={view.selection}
             onSelect={select}
-            onOpenRecords={(title, recordIds) => dispatch({ type: "OPEN_RECORDS", title, recordIds })}
+            onOpenRecords={openRecords}
           />
-          <p className="scope-label">{frame.scope}</p>
+          <p className="scope-label">
+            {frame.scope}
+            {focus.partial && (
+              <span className="scope-label__focus">
+                {" "}
+                · Showing {focus.drawn.length} of {focus.visible} names. Find anyone in the cast list to focus them.
+              </span>
+            )}
+          </p>
           <Caption
             model={model}
             frame={frame}
-            onOpenRecords={(title, recordIds) => dispatch({ type: "OPEN_RECORDS", title, recordIds })}
+            onOpenRecords={openRecords}
             onOpenInsight={(id) => dispatch({ type: "OPEN_INSIGHT", id })}
           />
           {model.moments.length > 0 && <Controls model={model} view={view} dispatch={dispatch} />}
         </section>
 
-        <aside className="theater__panel" aria-label="Details">
+        <aside className={`theater__panel${view.inspector ? " has-inspector" : ""}`} aria-label="Details">
           {view.inspector ? (
             <Inspector model={model} view={view} dispatch={dispatch} />
           ) : (
-            <CastList model={model} frame={frame} selection={view.selection} onSelect={select} />
+            <>
+              <div className="tabs" role="group" aria-label="Panel view">
+                <button type="button" className={`tab${tab === "cast" ? " is-current" : ""}`} aria-pressed={tab === "cast"} onClick={() => setTab("cast")}>
+                  Cast
+                </button>
+                <button
+                  type="button"
+                  className={`tab${tab === "events" ? " is-current" : ""}`}
+                  aria-pressed={tab === "events"}
+                  onClick={() => setTab("events")}
+                >
+                  Event list
+                </button>
+              </div>
+              {tab === "cast" ? (
+                <CastList model={model} frame={frame} selection={view.selection} onSelect={select} />
+              ) : (
+                <EventList model={model} cursor={view.cursor} onSeek={(index) => dispatch({ type: "SEEK", index })} onOpenRecords={openRecords} />
+              )}
+            </>
           )}
         </aside>
       </div>

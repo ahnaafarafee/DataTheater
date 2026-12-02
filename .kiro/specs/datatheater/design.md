@@ -232,7 +232,7 @@ Scope labels: "Observations in 2025", "Activity on Jan 5, 2026 · history throug
 Deterministic and computed once per model.
 - **Participants** (relationships, transactions): placed on an ellipse in first-appearance order, starting at the top and going clockwise. Two participants face each other left and right.
 - **Events**: actors sit in rows of up to 8 across the upper stage. Contexts form rows of up to 6 labeled areas along the bottom. Both follow first-appearance order.
-- **Large casts**: when more than 24 participants exist, draw only the active/selected entities and their immediate neighbors at the current moment. Draw at most 24, each in its fixed slot. Show "Showing 12 of 140," with every entity in the searchable cast list.
+- **Large casts** (more than 24 participants): every participant gets a fixed cell on an even grid, and figures are drawn at 62% scale. `playback/focus.ts` picks at most 24 to draw, in this priority order: the selection, whoever is active in the moment, the selection's neighbors in this frame, then the earliest-appearing names. Lines and parcels are drawn only between drawn figures. Captions, the event list, and the cast list keep everything. The scope label reads "Showing 24 of 60 names. Find anyone in the cast list to focus them."
 - The stage uses a fixed `viewBox` (1000×600) and scales responsively, so resizing never moves entities relative to each other.
 
 ## 11. Studio state (`app/studio`)
@@ -250,7 +250,9 @@ interface StudioState {
 - Each new file gets a new `token`. Async results with an outdated token are discarded.
 - `OPEN_THEATER` replaces `theater` and resets `view` to `{ cursor: 0, playing: false, selection: null, inspector: null }`. A failed import touches only `pending`, so the previous theater stays available.
 - Playback: one `useEffect` keyed on `playing`, `cursor`, and the model identity. It sets a single `setTimeout` of 1.6 s per moment and dispatches `NEXT`. Reduced motion removes transitions, not reading time. `NEXT` clears `playing` when it reaches the last moment. Cleanup clears the timer on change and unmount.
-- `OPEN_INSPECTOR` sets `playing: false` and keeps `cursor` and `selection` unchanged.
+- Opening any inspector (entity, records, insight, total) sets `playing: false` and keeps `cursor` and `selection` unchanged. The inspector remembers the element that opened it and returns focus there on close. If that element is gone, focus goes to the selected figure on stage.
+- **Side panel:** the panel has a Cast tab (searchable, every entity, up to 60 per group before asking for a search) and an Event list tab. The event list is the whole theater as text (`playback/narration.ts`), with direction in words ("Bangladesh to Germany: 230 crates", "Harbor Works and Lumen Labs"), 40 lines per page. Each line can seek to its date and open its records.
+- **Phones (up to 860 px):** details open as a bottom sheet (at most 50% of the screen height) over the page. The theater gains bottom padding so the stage and timeline can scroll above the sheet. The cursor never changes when the sheet opens or closes.
 - Animations are CSS/SVG transitions driven only by the frame's contents, so they never feed back into state.
 
 ## 12. Fixture walk-throughs

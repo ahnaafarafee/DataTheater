@@ -3,7 +3,7 @@
 import type { CSSProperties, KeyboardEvent } from "react";
 import { linkCaption, observationSummary } from "@/lib/datatheater/adapters/relationship";
 import { formatAmount } from "@/lib/datatheater/model/format";
-import { STAGE } from "@/lib/datatheater/layout/layout";
+import { LARGE_CAST, STAGE } from "@/lib/datatheater/layout/layout";
 import { linkId } from "@/lib/datatheater/model/ids";
 import type { Entity, EntityId, Link, Point, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
 import type { Frame, FrameLink } from "@/lib/datatheater/playback/frame";
@@ -27,27 +27,39 @@ function onActivate(handler: () => void) {
 interface Props {
   model: TheaterModel;
   frame: Frame;
+  /** Participants to draw (all visible ones, or a focused subset for large casts). */
+  drawn: EntityId[];
   selection: EntityId | null;
   onSelect: (id: EntityId) => void;
   onOpenRecords: (title: string, recordIds: RecordId[]) => void;
 }
 
-export default function Stage({ model, frame, selection, onSelect, onOpenRecords }: Props) {
-  const visible = new Set(frame.visibleEntities);
+export default function Stage({ model, frame, drawn, selection, onSelect, onOpenRecords }: Props) {
+  const visible = new Set(drawn);
   const visibleContexts = new Set(frame.visibleContexts);
   const active = new Set(frame.activeEntities);
   const activeContexts = new Set(frame.activeContexts);
   const at = (id: EntityId) => model.layout[id];
+  const small = model.entities.length > LARGE_CAST;
 
   const figures = model.entities.filter((e) => visible.has(e.id));
   const areas = model.contexts.filter((e) => visibleContexts.has(e.id));
+  // Lines and parcels are drawn only between figures that are on stage; captions and lists keep them all.
+  const onStage: Frame = {
+    ...frame,
+    links: frame.links.filter((fl) => {
+      const link = model.links.find((l) => l.id === fl.id);
+      return link !== undefined && visible.has(link.a) && visible.has(link.b);
+    }),
+    transfers: frame.transfers.filter((t) => t.from !== undefined && t.to !== undefined && visible.has(t.from) && visible.has(t.to)),
+  };
 
   return (
     <div className="stage">
       <svg
         viewBox={`0 0 ${STAGE.width} ${STAGE.height}`}
         role="group"
-        aria-label={`Stage showing ${figures.length} of ${model.entities.length} characters`}
+        aria-label={`Stage showing ${figures.length} of ${model.entities.length} names`}
         className="stage__svg"
       >
         <defs>
@@ -141,10 +153,10 @@ export default function Stage({ model, frame, selection, onSelect, onOpenRecords
         </g>
 
         {/* Connections recorded in this frame's scope. */}
-        <LinkLayer model={model} frame={frame} onOpenRecords={onOpenRecords} />
+        <LinkLayer model={model} frame={onStage} onOpenRecords={onOpenRecords} />
 
         {/* Transfers at this moment: a static trail and label carry the facts; the parcel is motion only. */}
-        <TransferLayer model={model} frame={frame} onOpenRecords={onOpenRecords} />
+        <TransferLayer model={model} frame={onStage} onOpenRecords={onOpenRecords} />
 
         <g>
           {figures.map((e) => (
@@ -155,6 +167,7 @@ export default function Stage({ model, frame, selection, onSelect, onOpenRecords
               y={at(e.id).y}
               active={active.has(e.id)}
               selected={selection === e.id}
+              small={small}
               onSelect={() => onSelect(e.id)}
             />
           ))}
@@ -365,16 +378,19 @@ interface FigureProps {
   y: number;
   active: boolean;
   selected: boolean;
+  /** Large casts draw smaller figures on a denser grid. */
+  small?: boolean;
   onSelect: () => void;
 }
 
-function Figure({ entity, x, y, active, selected, onSelect }: FigureProps) {
+function Figure({ entity, x, y, active, selected, small, onSelect }: FigureProps) {
   const color = PALETTE[entity.style.palette];
   const state = [active ? "active in this moment" : null, selected ? "selected" : null].filter(Boolean).join(", ");
   return (
     <g
       className={`figure${active ? " is-active" : ""}${selected ? " is-selected" : ""}`}
-      transform={`translate(${x} ${y})`}
+      transform={`translate(${x} ${y})${small ? " scale(0.62)" : ""}`}
+      data-entity={entity.id}
       role="button"
       tabIndex={0}
       aria-label={`${entity.label}, ${entity.roleLabels.join(" and ")}${state ? `, ${state}` : ""}`}
@@ -388,7 +404,7 @@ function Figure({ entity, x, y, active, selected, onSelect }: FigureProps) {
       <path className="figure__body" d="M -24 44 Q -24 8 0 8 Q 24 8 24 44 Z" fill={color} />
       <circle className="figure__head" cy={-10} r={15} fill={color} />
       <text className="figure__label" y={72}>
-        {shortLabel(entity.label)}
+        {shortLabel(entity.label, small ? 12 : 16)}
       </text>
     </g>
   );

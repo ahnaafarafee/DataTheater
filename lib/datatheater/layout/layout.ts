@@ -38,13 +38,26 @@ function ring(count: number): Point[] {
  * Events: actors in rows across the upper stage, context areas along the bottom.
  * Relationships and transactions: participants on an ellipse.
  */
+/** Above this many participants, figures are drawn smaller on a grid (and the stage shows a focused subset). */
+export const LARGE_CAST = 24;
+
+/** An even grid filling a box, for large casts. Each entity keeps its own cell. */
+function grid(count: number, top: number, bottom: number, left: number, right: number): Point[] {
+  const aspect = (right - left) / (bottom - top);
+  const cols = Math.max(1, Math.ceil(Math.sqrt(count * aspect)));
+  return rows(count, cols, top, bottom, left, right);
+}
+
 export function computeLayout(type: DatasetType, entities: Entity[], contexts: Entity[]): Record<EntityId, Point> {
   const layout: Record<EntityId, Point> = {};
+  const large = entities.length > LARGE_CAST;
   if (type === "event") {
-    rows(entities.length, 8, 150, 330, 80, 920).forEach((p, i) => (layout[entities[i].id] = p));
+    const actors = large ? grid(entities.length, 110, 400, 70, 930) : rows(entities.length, 8, 150, 330, 80, 920);
+    actors.forEach((p, i) => (layout[entities[i].id] = p));
     rows(contexts.length, 6, 500, 560, 60, 940).forEach((p, i) => (layout[contexts[i].id] = p));
   } else {
-    ring(entities.length).forEach((p, i) => (layout[entities[i].id] = p));
+    const points = large ? grid(entities.length, 100, 520, 70, 930) : ring(entities.length);
+    points.forEach((p, i) => (layout[entities[i].id] = p));
   }
   return layout;
 }

@@ -138,6 +138,16 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   }
   if (issues.length > 0) return { ok: false, issues, total: issues.length, reviews };
 
+  if (table.records.length === 0) {
+    const issue: Issue = {
+      code: "no_records",
+      blocking: true,
+      message: "The table has column names but no data rows below them.",
+      fix: "Check that the right row is chosen for column names, or add rows to the file.",
+    };
+    return { ok: false, issues: [issue], total: 1, reviews };
+  }
+
   // Time.
   const timeRole = roles.find((r) => TIME_ROLES.includes(r));
   let times = new Map<string, TimeValue>();

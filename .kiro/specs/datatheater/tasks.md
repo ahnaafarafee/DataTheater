@@ -60,12 +60,12 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 5: Complete the studio
 **Visible result:** A new visitor can open any sample, inspect its evidence, and upload a replacement without a walkthrough, on desktop or phone, with mouse or keyboard.
 
-- [ ] 5.1 Searchable CastList (focuses a character on selection) and a text EventList with direction words. _R7.8, R13.3–R13.4_
-- [ ] 5.2 Large-cast focus mode with "Showing N of M". _Design §10_
-- [ ] 5.3 Mobile layout and an accessible details sheet. _R5.4–R5.5_
-- [ ] 5.4 Keyboard journey, visible focus, and focus return after closing the inspector. _R13.1–R13.2_
-- [ ] 5.5 Loading, empty, error, unresolved, and unsupported states. _Design §13_
-- [ ] 5.6 Add a Kiro PostFileSave hook that runs engine tests when adapter, insight, or playback files change.
+- [x] 5.1 Searchable CastList (focuses a character on selection) and a text EventList with direction words. _R7.8, R13.3–R13.4_
+- [x] 5.2 Large-cast focus mode with "Showing N of M". _Design §10_
+- [x] 5.3 Mobile layout and an accessible details sheet. _R5.4–R5.5_
+- [x] 5.4 Keyboard journey, visible focus, and focus return after closing the inspector. _R13.1–R13.2_
+- [x] 5.5 Loading, empty, error, unresolved, and unsupported states. _Design §13_
+- [x] 5.6 Add a Kiro PostFileSave hook that runs engine tests when adapter, insight, or playback files change.
   - E2E: keyboard-only journey; 375 px journey; privacy sentinel check. _R2.8, R14.1_
 
 ## Milestone 6: Test and submit
