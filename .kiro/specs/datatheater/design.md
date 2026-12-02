@@ -50,11 +50,11 @@ type SourceRef =
   | { kind: "csv"; file: string; record: number }          // logical record, header = 1
   | { kind: "xlsx"; file: string; sheet: string; row: number }; // actual worksheet row
 
-interface RawCell { text: string; typed?: TypedCell }        // text is what the user sees
+interface RawCell { text: string; typed?: TypedCell; formula?: string } // text is what the user sees
 type TypedCell =
   | { t: "number"; value: number }
-  | { t: "date"; y: number; m: number; d: number }           // Excel date, no time zone
-  | { t: "formula"; result?: RawCell["typed"]; text?: string; formula: string };
+  | { t: "date"; y: number; m: number; d: number };          // Excel date, no time zone
+// A formula cell keeps its formula in `formula`; `text`/`typed` hold the stored result, blank if none.
 
 interface RawGrid { file: string; sheet?: string; rows: { ref: SourceRef; cells: RawCell[] }[] }
 
@@ -233,8 +233,8 @@ Scope labels: "Observations in 2025", "Activity on Jan 5, 2026 · history throug
 ## 10. Layout (`layout/`)
 
 Deterministic and computed once per model.
-- **Participants**: placed on an ellipse in first-appearance order, starting at the top and going clockwise.
-- **Contexts** (events): a row of labeled areas along the bottom of the stage, in first-appearance order. Actors sit on an ellipse above them.
+- **Participants** (relationships, transactions): placed on an ellipse in first-appearance order, starting at the top and going clockwise. Two participants face each other left and right.
+- **Events**: actors sit in rows of up to 8 across the upper stage. Contexts form rows of up to 6 labeled areas along the bottom. Both follow first-appearance order.
 - **Large casts**: when more than 24 participants exist, draw only the active/selected entities and their immediate neighbors at the current moment. Draw at most 24, each in its fixed slot. Show "Showing 12 of 140," with every entity in the searchable cast list.
 - The stage uses a fixed `viewBox` (1000×600) and scales responsively, so resizing never moves entities relative to each other.
 
@@ -252,7 +252,7 @@ interface StudioState {
 ```
 - Each new file gets a new `token`. Async results with an outdated token are discarded.
 - `OPEN_THEATER` replaces `theater` and resets `view` to `{ cursor: 0, playing: false, selection: null, inspector: null }`. A failed import touches only `pending`, so the previous theater stays available.
-- Playback: one `useEffect` keyed on `playing`, `cursor`, and the model identity. It sets a single `setTimeout` for each moment's duration (1.6 s, or 0.4 s with reduced motion) and dispatches `NEXT`. At the last moment it dispatches `PAUSE`. Cleanup clears the timer on change and unmount.
+- Playback: one `useEffect` keyed on `playing`, `cursor`, and the model identity. It sets a single `setTimeout` of 1.6 s per moment and dispatches `NEXT`. Reduced motion removes transitions, not reading time. `NEXT` clears `playing` when it reaches the last moment. Cleanup clears the timer on change and unmount.
 - `OPEN_INSPECTOR` sets `playing: false` and keeps `cursor` and `selection` unchanged.
 - Animations are CSS/SVG transitions driven only by the frame's contents, so they never feed back into state.
 

@@ -5,19 +5,19 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 1: First playable slice (employee sample)
 **Visible result:** Play the employee sample, pause on the Jan 5 transfer to Research, select Alice, and open CSV record 4. The cast and caption come from the file.
 
-- [ ] 1.1 Scaffold Next.js 16 (App Router, TypeScript strict, ESLint), Vitest, and Playwright. Add `npm test`, `npm run test:e2e`, `npm run build`, `npm run lint`. Add MIT `LICENSE` and a README stub. Initialize git and confirm `.kiro/` is tracked. _R14.2, R14.4_
-- [ ] 1.2 Add the fixtures to `public/samples/` (employee, trade, partnerships, supplies) exactly as in R12. _R12_
-- [ ] 1.3 `import/csv.ts` + `import/table.ts`: PapaParse → `RawGrid` → `RawTable`, with logical record refs, BOM stripping, blank-row skipping, and column display names. _R2.5, R2.6_
+- [x] 1.1 Scaffold Next.js 16 (App Router, TypeScript strict, ESLint), Vitest, and Playwright. Add `npm test`, `npm run test:e2e`, `npm run build`, `npm run lint`. Add MIT `LICENSE` and a README stub. Initialize git and confirm `.kiro/` is tracked. _R14.2, R14.4_
+- [x] 1.2 Add the fixtures to `public/samples/` (employee, trade, partnerships, supplies) exactly as in R12. _R12_
+- [x] 1.3 `import/csv.ts` + `import/table.ts`: PapaParse → `RawGrid` → `RawTable`, with logical record refs, BOM stripping, blank-row skipping, and column display names. _R2.5, R2.6_
   - Tests: quoted comma, quoted newline, BOM, trailing blank rows, blank and duplicate headers, and stable record numbers.
-- [ ] 1.4 `model/` types, ids, format, and `validate/dates.ts` (ISO day, year). _Design §5–6_
-- [ ] 1.5 `adapters/event.ts`, moments, and entities/contexts. _R8.1–R8.2_
-- [ ] 1.6 `playback/frame.ts` and `history.ts`. _R6.3, R8.4–R8.5_
+- [x] 1.4 `model/` types, ids, format, and `validate/dates.ts` (ISO day, year). _Design §5–6_
+- [x] 1.5 `adapters/event.ts`, moments, and entities/contexts. _R8.1–R8.2_
+- [x] 1.6 `playback/frame.ts` and `history.ts`. _R6.3, R8.4–R8.5_
   - Tests: fixture A, R12.A.1–4.
-- [ ] 1.7 `layout/` (ellipse plus context row, deterministic style). Stage SVG with figures, context areas, highlight, caption, and scope label. _R5.3, R5.6–R5.7, R6.6_
-- [ ] 1.8 Playback controls (play/pause, prev/next, replay, timeline seek) driven by a single reducer cursor, with timer cleanup. _R6.1–R6.4_
-- [ ] 1.9 Inspector: character summary and record evidence (raw headers and values as text, plus source ref). Opening it pauses playback, and closing restores the place. _R7.1–R7.3, R7.6_
-- [ ] 1.10 Home page with the employee sample's Play and Download actions. Studio route opens it with the preset mapping. _R1.1–R1.4_
-- [ ] 1.11 Deploy to Vercel. _R14.3_
+- [x] 1.7 `layout/` (ellipse plus context row, deterministic style). Stage SVG with figures, context areas, highlight, caption, and scope label. _R5.3, R5.6–R5.7, R6.6_
+- [x] 1.8 Playback controls (play/pause, prev/next, replay, timeline seek) driven by a single reducer cursor, with timer cleanup. _R6.1–R6.4_
+- [x] 1.9 Inspector: character summary and record evidence (raw headers and values as text, plus source ref). Opening it pauses playback, and closing restores the place. _R7.1–R7.3, R7.6_
+- [x] 1.10 Home page with the employee sample's Play and Download actions. Studio route opens it with the preset mapping. _R1.1–R1.4_
+- [ ] 1.11 Deploy to Vercel (needs the owner's Vercel account). _R14.3_
   - E2E: home → play employee → seek to Jan 5 → open the event → see "Record 4".
 
 ## Milestone 2: Real upload and mapping
