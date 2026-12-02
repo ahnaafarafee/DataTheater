@@ -1,0 +1,177 @@
+# DataTheater: requirements
+
+Requirements describe what a user can see or do. "Record N" means a CSV logical record counting the header line as record 1, or a worksheet row number for Excel. Fixture contents are defined in R12.
+
+---
+
+## R1. Home
+**User story:** As a first-time visitor, I want to start a sample or my own file immediately, so I can understand the product without instructions.
+
+1. The home page shows one sentence explaining the product, a "Play a sample" action, and an "Upload a spreadsheet" action. Both are visible without scrolling on a 375 px wide screen.
+2. The user can choose Employee activity, Trade connections, or Supplies ledger. Each sample has a Play action and a Download action.
+3. Given a sample is chosen, when the user selects Play, then the theater opens in one step using the sample's preconfirmed mapping and title.
+4. A downloaded sample is byte-identical to the file the app plays.
+
+## R2. Import
+**User story:** As a user with my own spreadsheet, I want to load it without an account, knowing it stays on my device.
+
+1. The importer accepts `.csv` and `.xlsx` files by drag-and-drop or a keyboard-accessible file picker.
+2. The importer states that data stays in this browser tab and is cleared on reload.
+3. Given an `.xlsx` with several worksheets, when it loads, then the user sees each worksheet name with a small preview and chooses one. Only one worksheet is processed at a time.
+4. Given title rows above the table, when the user picks a different header row in the preview, then column names and record numbering update accordingly.
+5. CSV parsing handles quoted commas, quoted line breaks, a UTF-8 BOM, and trailing empty rows. Entirely empty rows are skipped without shifting the record numbers of other rows.
+6. Columns with blank or duplicate header labels remain distinct and are shown by position (e.g., "Column 3 (blank)", "Amount (column 4)").
+7. Files over 5 MB or selected tables over 5,000 data records show a clear message naming the limit. These limits are labeled as product defaults.
+8. Given any upload, when the network panel is inspected, then no request contains file contents.
+
+## R3. Understand and map
+**User story:** As a user with unfamiliar column names, I want the app to suggest what each column means and let me correct it.
+
+1. The mapping screen shows the suggested dataset type, actual headers, several sample values per column, and the role assigned to each column. The preview stays visible while mapping.
+2. Each suggestion has a plain-language reason, e.g., "Sender and Receiver look like the two sides of a transfer."
+3. Statuses are "Suggested," "Choose a role," and "Ready." No confidence percentages are shown.
+4. The user can change the dataset type, assign any column to any role, swap the two endpoints, leave columns unmapped, set relationship direction (directed/undirected), and enter or edit a unit.
+5. Given headers `X1,X2` with name-like values, when the user assigns them as source and target, then a relationship theater can be generated.
+6. Given a table that fits more than one type (e.g., Year, Exporter, Importer, Crates), then both alternatives are shown with a one-sentence description of how the stage will behave, and the user chooses.
+7. Given a header that names a quantity (e.g., "Crates") mapped as weight or amount, then the unit field is pre-filled with that name and labeled "from header," and the user can edit or clear it.
+8. Given two roles assigned to the same column, then the conflict is shown on both roles and generation is blocked.
+9. Unmapped columns remain visible in evidence.
+
+## R4. Validate
+**User story:** As a user whose file has a problem, I want to know exactly what to fix without losing my work.
+
+1. Validation runs on every data record of the selected table, not just the preview.
+2. Given every required value is usable, then "Open theater" is enabled.
+3. Given a blank required value or an invalid value, then generation is blocked and each issue names the column, the record (or worksheet and row), the value found, and an example correction.
+4. At most 20 issues are listed, followed by the total issue count.
+5. The current file and mapping are preserved while the user edits the mapping.
+6. Given no roles are mapped, then the message says the structure is unresolved and points to mapping.
+7. Given a table that cannot fit any supported type (e.g., one name column), then the message explains the three supported structures and offers sample downloads.
+8. Dates: ISO dates (`2026-01-05`), year-only values (`2024`), and typed Excel dates are accepted. Given day/month-ambiguous values (e.g., `03/04/2026`), then the user is asked to choose DD/MM or MM/DD, or to supply ISO dates. A year is never promoted to a specific day. Dates are never shifted by the local time zone.
+9. Numbers: only finite numbers are accepted. A blank amount is reported as missing, never treated as zero. Given a negative transfer amount, then it is flagged as unsupported in this release.
+10. Given duplicate-looking rows, then they are flagged for review, and both remain in the model with their own evidence.
+11. Given names that differ only by case or surrounding whitespace, then whitespace is trimmed for identity, and case variants are flagged for review but are not merged.
+12. Given an Excel formula cell, then its stored result is used and evidence shows it came from a formula. Given a required formula cell with no stored result, then the issue names the cell and asks for a values-only export.
+
+## R5. Theater: opening and layout
+**User story:** As a player, I want a readable scene the moment the theater opens.
+
+1. Dated data opens paused on the first moment, with a visible Play action and the first scene drawn.
+2. Undated relationship data opens as a network with selection active and no playback controls.
+3. A labeled figure is an entity, a line is a relationship, a moving token is a recorded transfer, and a highlight marks the active entity in an event.
+4. Desktop: the stage takes most of the width, playback controls and caption sit directly below it, and a side panel holds the cast list, facts, and evidence.
+5. Mobile: stage, caption, and controls are stacked. Details open in an accessible sheet without losing the current moment. Long labels have a full-text view. No control depends on hover.
+6. The same file and mapping produce the same positions on every load. Entity positions do not change between moments.
+7. Each entity's visual style is chosen deterministically from its ID.
+
+## R6. Time and playback
+**User story:** As a player, I want to control time and trust that each frame shows exactly what happened by then.
+
+1. Controls: play/pause, previous moment, next moment, replay, and direct seeking on a timeline labeled with real dates or periods.
+2. Playback stops on the last moment.
+3. Given the cursor is moved backward, then cast visibility, highlights, histories, and totals match that earlier moment exactly.
+4. Given playback from first to last moment, then the final state equals the state reached by seeking directly to the last moment.
+5. Several records with the same time form one moment and are labeled as sharing that time. Transfers within it animate in input order.
+6. A scope label beside the stage says what the frame shows, e.g., "Observations in 2025" or "Totals through Jan 2, 2026."
+7. Given reduced motion is set (OS setting or in-app toggle), then the same facts appear with static highlights and no movement.
+
+## R7. Inspect and evidence
+**User story:** As a player, I want to see where anything on stage came from in one interaction.
+
+1. Selecting a character opens its summary: role, first recorded appearance (with record), and history or totals through the current moment.
+2. Selecting a connection, event, transfer, or insight opens its supporting records.
+3. Evidence shows the original headers and raw values, including unmapped columns, as text, with the file name, worksheet (if any), and record or row number.
+4. A total shows its scope, each contributing record, and the arithmetic. A comparison shows both sides and the arithmetic.
+5. Long evidence lists are paged; every contributing record is reachable.
+6. Opening evidence pauses playback. Closing it returns to the same moment, selection, and stage position.
+7. Opening an inspector never switches a period or through-date figure to an all-time figure.
+8. Selecting a row in the cast list focuses that character on stage. The cast list is searchable and includes every entity, even ones not drawn.
+
+## R8. Event theater (Employee activity)
+1. Actors are characters. Subject/context values (e.g., departments) are labeled areas, distinct from characters even if a name matches.
+2. At each moment, the actor and the subject are highlighted, and the caption is "Actor · Action · Subject" using the exact action text (or "Actor · Action" with no subject).
+3. Given an unfamiliar action such as "Shadowed," then it is shown verbatim with a generic highlight. No promotion, departure, or employer change is inferred.
+4. A context area is highlighted only at moments where a record names it. The stage does not show actors as residing in an area.
+5. An actor's history lists only activities at or before the current moment.
+
+## R9. Relationship theater (Trade connections, partnerships)
+1. Given direction is set to directed, then lines have arrows from source to target. Given undirected, then no arrows are drawn, and A–B and B–A are one link carrying both records.
+2. Given a period column, then each moment shows only that period's observations with their recorded weight and unit. A pair with no observation in a period is not drawn in that period.
+3. A link first appearing in the file is labeled "first recorded here."
+4. A year's recorded weight is never displayed as a sum across years.
+5. Given the same pair has exactly one weight in each of two compared periods, then a change insight shows earlier value, later value, absolute difference, and percentage (only if the earlier value is nonzero), with both records.
+6. Given several weights for the same pair and period, then the observations are listed and no percentage is shown.
+7. Given a missing weight, then it is shown as "not recorded" and no comparison is made with it.
+8. Given no period column, then no playback, transfer animation, or growth claim appears.
+
+## R10. Transaction theater (Supplies ledger)
+1. Each moment animates a token from sender to receiver, labeled with the recorded amount and unit if supplied. Without a unit, amounts have neutral labels.
+2. Selecting a participant shows "Received" and "Sent" totals through the current moment, each with its contributing records. No balance is shown or implied.
+3. A self-transfer contributes once to Received and once to Sent.
+4. Given mixed units, then totals are shown per unit. Given units that cannot be separated reliably, then the combined total is suppressed with an explanation.
+5. Swapping sender and receiver in the mapping reverses every token's direction and the Sent/Received totals.
+
+## R11. Change data
+**User story:** As a user, I want to edit my spreadsheet or switch files and trust that the theater reflects only the new data.
+
+1. From the theater, the user can revise the current mapping or open a different file.
+2. A new theater replaces the current one only after validation succeeds.
+3. Given a successful switch, then the previous cast, selection, inspector, play timer, and calculations are cleared.
+4. Given a failed new upload, then the previous theater remains available.
+5. Given a newer upload starts while an older one is processing, then the older result is discarded.
+6. The filename and sample identity never affect the generated theater.
+
+## R12. Fixtures and their required outcomes
+
+**A. `employee-activity.csv`**
+```csv
+Date,Employee,Activity,Department
+2026-01-01,Alice,Joined,Sales
+2026-01-02,Bob,Joined,Finance
+2026-01-05,Alice,Transferred,Research
+```
+1. Given the sample at Jan 1, then Alice and Sales are highlighted and the caption is "Alice · Joined · Sales."
+2. Given Jan 5, then Alice and Research are highlighted, and selecting the event opens record 4.
+3. Given Jan 2, when Alice is selected, then her history shows only the Jan 1 activity.
+4. Given Jan 5, when Alice is selected, then her history shows Jan 1 and Jan 5.
+
+**B. `trade-connections.csv`**
+```csv
+Year,Exporter,Importer,Crates
+2024,Bangladesh,Germany,100
+2025,Bangladesh,Germany,230
+2025,Bangladesh,Japan,80
+```
+1. Given 2024, then Bangladesh → Germany shows 100 crates and Japan is not shown.
+2. Given 2025, then Bangladesh → Germany shows 230 crates and Bangladesh → Japan shows 80 crates, labeled "first recorded here."
+3. An insight shows a rise of 130 crates (+130%), opens records 2 and 3, and shows 230 − 100 = 130 and 130 ÷ 100 = 130%.
+
+**B2. `partnerships.csv`** (headers `Partner A,Partner B`, no dates)
+1. Given an undirected mapping, then the network opens with no playback, arrows, transfer animations, or growth claims.
+2. Given rows A,B and B,A, then one link exists with both records.
+
+**C. `supplies-ledger.csv`**
+```csv
+Date,Sender,Receiver,Amount
+2026-01-01,Alice,Bob,100
+2026-01-02,Bob,Charlie,60
+2026-01-03,Charlie,Alice,20
+```
+1. Given Jan 2, when Bob is selected, then Received 100 (record 2) and Sent 60 (record 3) are shown, labeled as totals through Jan 2 recorded in this file. No opening balance is shown.
+2. Selecting the second transfer opens record 3.
+3. **Dana edit:** Given record 3 is changed to `2026-01-02,Bob,Dana,90` and uploaded under a new or the original filename, then Dana is in the cast from Jan 2, the Jan 2 token ends at Dana labeled 90, Bob shows Sent 90, record 3's evidence shows the revised values, and Charlie appears on Jan 3.
+
+## R13. Accessibility
+1. Using only a keyboard, a user can play, pause, seek, choose a character, open evidence, and return to the same place.
+2. Focus is always visible.
+3. A text event list equivalent to the stage is available, with explicit direction words ("Alice sent 100 to Bob").
+4. Stage entities and links are reachable through the cast list and event list, so nothing depends on pointer precision.
+
+## R14. Privacy and delivery
+1. No analytics, error reports, or logs include row values.
+2. A clean checkout installs, tests, and builds with documented commands.
+3. The deployed site works in a private window with no credentials and plays all samples.
+4. The public repository tracks `.kiro/` at its root, includes an open-source license, a README with supported structures, limits, commands, and the app URL, and the fictional fixtures.
+
+## Out of scope for this release
+Measurements-over-time adapter, multiple stage settings, AI-assisted interpretation, accounts, saved sessions, cloud storage, negative/refund transaction semantics, fuzzy entity merging.

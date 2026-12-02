@@ -1,0 +1,307 @@
+# DataTheater: design
+
+## 1. Overview
+
+```
+File bytes ─► import ─► RawTable ─► profile ─► MappingCandidate[] ─► (user confirms Mapping)
+                                                                         │
+                                   validate(RawTable, Mapping) ─► Issue[] or ValidRows
+                                                                         │
+                                   adapter(ValidRows) ─► TheaterModel ◄──┘
+                                                                         │
+             ViewState (cursor, playing, selection, inspector) + model ─► frame(model, cursor) ─► Stage (SVG)
+```
+
+Everything left of `Stage` lives in `lib/datatheater` as plain TypeScript with no React or Next.js imports. The studio (`app/studio`) is a client component that owns view state and calls the engine. Samples and uploads take the same path: a sample is a static file fetched from `/public/samples` plus a preset `Mapping` and title.
+
+## 2. Directory layout
+
+```
+app/
+  layout.tsx, page.tsx            Home: one-sentence pitch, samples (Play/Download), Upload
+  studio/page.tsx                 Client workspace: import → map → theater
+components/
+  import/    DropZone, SheetPicker, HeaderRowPicker, TablePreview
+  mapping/   MappingPanel, RoleSelect, CandidateChooser, IssueList
+  stage/     Stage, EntityFigure, LinkLine, TransferToken, ContextArea, ScopeLabel
+  playback/  Controls, Timeline, Caption
+  evidence/  Inspector, RecordTable, ArithmeticView, CastList, EventList
+lib/datatheater/
+  import/    csv.ts, xlsx.ts (dynamic import), table.ts, limits.ts
+  profile/   aliases.ts, valueKinds.ts, candidates.ts
+  validate/  validate.ts, dates.ts, numbers.ts, names.ts
+  model/     types.ts, entities.ts, timeline.ts, ids.ts, format.ts
+  adapters/  event.ts, relationship.ts, transaction.ts, index.ts
+  insights/  rules.ts
+  playback/  frame.ts, totals.ts, history.ts
+  layout/    layout.ts, style.ts
+  samples.ts Sample registry (file path, title, preset mapping)
+public/samples/  employee-activity.csv, trade-connections.csv, partnerships.csv, supplies-ledger.csv, two-sheets.xlsx
+tests/
+  engine/    *.test.ts (Vitest)
+  e2e/       *.spec.ts (Playwright)
+```
+
+## 3. Import
+
+### 3.1 RawTable
+```ts
+type SourceRef =
+  | { kind: "csv"; file: string; record: number }          // logical record, header = 1
+  | { kind: "xlsx"; file: string; sheet: string; row: number }; // actual worksheet row
+
+interface RawCell { text: string; typed?: TypedCell }        // text is what the user sees
+type TypedCell =
+  | { t: "number"; value: number }
+  | { t: "date"; y: number; m: number; d: number }           // Excel date, no time zone
+  | { t: "formula"; result?: RawCell["typed"]; text?: string; formula: string };
+
+interface RawGrid { file: string; sheet?: string; rows: { ref: SourceRef; cells: RawCell[] }[] }
+
+interface Column { index: number; header: string; display: string } // display disambiguates blanks/duplicates
+interface RawRecord { id: RecordId; ref: SourceRef; cells: RawCell[] }
+interface RawTable { file: string; sheet?: string; headerRef: SourceRef; columns: Column[]; records: RawRecord[] }
+```
+- `RawGrid` is the whole parsed sheet. Choosing a header row turns a grid into a `RawTable`. Records above the header row are dropped. Numbering always comes from the original file, never from the table's position.
+- Entirely empty rows are dropped from `records`. Other rows keep their original `ref`.
+- `RecordId` is `"r" + ordinal` within the table. It is stable for a given file and header row.
+- Column `display`: the header if it's unique and non-blank, `"Column 3 (blank)"` if blank, `"Amount (column 4)"` if duplicated.
+
+### 3.2 CSV (`import/csv.ts`)
+PapaParse with `header: false`, `skipEmptyLines: false`, BOM stripped. Each parsed row is one logical record, so a quoted line break never creates a second record. Numbering is `index + 1`. Rows whose cells are all blank after trimming are dropped after numbering.
+
+### 3.3 XLSX (`import/xlsx.ts`)
+SheetJS CE from the `cdn.sheetjs.com` tarball, loaded with `await import("xlsx")` only for `.xlsx`. Read with `cellDates: false, cellFormula: true`. For each cell:
+- `t === "n"` with a date number format (`SSF.is_date(z)`) → `SSF.parse_date_code(v)` → `{y,m,d}`. Nothing goes through `Date`, so there is no time-zone shift.
+- Other `t === "n"` → number. `t === "s"`/`"b"` → text.
+- A cell with `f` → a `formula` cell. Its `result` is the stored value if `v` is present.
+- `text` is the formatted value `w` if present, otherwise `String(v)`.
+- `row` is the worksheet's 1-based row from the decoded range, including any offset of the used range.
+
+### 3.4 Limits (`import/limits.ts`)
+`MAX_BYTES = 5 * 1024 * 1024` is checked before parsing. `MAX_RECORDS = 5000` is checked after the header row is chosen. Both are exported constants described as product defaults.
+
+## 4. Profiling (`profile/`)
+
+### 4.1 Roles and types
+```ts
+type DatasetType = "event" | "relationship" | "transaction";
+type Role = "time" | "actor" | "action" | "subject" | "description"
+          | "source" | "target" | "period" | "weight"
+          | "sender" | "receiver" | "amount";
+
+interface Mapping {
+  type: DatasetType;
+  roles: Partial<Record<Role, number>>;   // column index
+  directed?: boolean;                     // relationship only
+  unit?: { text: string; origin: "header" | "user" };
+  dateOrder?: "DMY" | "MDY";              // only when slashed dates are ambiguous
+}
+```
+Required roles: event = time, actor, action. Relationship = source, target. Transaction = time, sender, receiver, amount.
+
+### 4.2 Evidence used
+- **Header aliases** (`aliases.ts`): normalize the header by lowercasing, replacing punctuation and underscores with spaces, and collapsing whitespace. Then match exact tokens:
+  - time: date, timestamp, time, day, when, year, period
+  - actor: employee, actor, person, player, member, user, staff, name
+  - action: action, activity, event, status change, type
+  - subject: department, team, subject, target, unit, group, location
+  - source/sender: from, sender, source, exporter, origin, payer, partner a
+  - target/receiver: to, receiver, recipient, target, importer, destination, payee, partner b
+  - amount/weight: amount, quantity, qty, value, count, total, weight, plus any header that names a counted thing when its values are all numeric (e.g., "Crates")
+- **Value kinds** (`valueKinds.ts`): on up to 50 sample records, classify each column as `isoDate`, `slashDate`, `excelDate`, `year` (four digits from 1000 to 2999), `number`, `label`, or `mixed`. A column whose values look like `0017` is a label, never a number.
+- **Combinations** (`candidates.ts`): for each `DatasetType`, fill the required roles using the alias match first, then the value kind. Each role is assigned to a different column. A candidate is produced only if every required role is filled.
+  - Transaction: a time column + two label columns + one number column.
+  - Relationship: two label columns, plus an optional year/date column → period and an optional number column → weight.
+  - Event: a time column + an actor label column + an action label column with repeated values.
+
+### 4.3 Output
+```ts
+interface MappingCandidate { mapping: Mapping; status: "Suggested" | "Choose a role";
+  reasons: string[]; stageDescription: string }
+```
+- Candidates are ordered by how many roles came from alias matches. Ties are broken by the fixed order transaction, event, relationship. The order is deterministic.
+- Given Year + Exporter + Importer + Crates, the profiler returns a relationship candidate ("Exporter and Importer look like the two ends of a connection measured each year") ahead of a transaction candidate, because exporter/importer match relationship aliases. Both are shown.
+- If no candidate exists but at least two label columns do, the result is `unresolved` and the user is sent to manual mapping. If fewer than two label columns exist, the result is `unsupported`.
+- `directed` defaults to true when the endpoints matched from/to-style aliases, and false otherwise (for example `Partner A/B` or `X1/X2`). The user can change it.
+- `unit` defaults to `{ text: header, origin: "header" }` when the weight or amount header is not a generic word (amount, value, quantity, total, count, weight).
+
+## 5. Validation (`validate/`)
+
+```ts
+interface Issue { code: IssueCode; column?: number; recordId?: RecordId; ref?: SourceRef;
+  found?: string; fix: string; blocking: boolean }
+type ValidateResult = { ok: true; rows: ValidRow[]; reviews: Issue[] } | { ok: false; issues: Issue[]; total: number };
+```
+Validation checks every record. Blocking issues stop generation. Reviews (duplicates, case variants, formula provenance) are shown but do not block.
+
+| Check | Rule |
+|---|---|
+| Role conflict | Two roles on one column → blocking, shown on both roles. |
+| Required blank | Blank after trimming → `missing_value`, blocking. A blank optional weight becomes `null` (missing), never `0`. |
+| Time (`dates.ts`) | Within one column, every value must have the same precision: day (`YYYY-MM-DD`, Excel date, or resolved slashed date) or year (`YYYY`). Mixed precision is blocking. Slashed dates: if any value has a first part over 12, the column is DMY. If any has a second part over 12, it's MDY. If both appear, it's blocking. If neither, `dateOrder` must be chosen and the issue is `ambiguous_date_order`. Impossible dates (`2026-02-30`) are blocking. |
+| Numbers (`numbers.ts`) | Accept `-?\d+(\.\d+)?` and `\d{1,3}(,\d{3})+(\.\d+)?`, or a typed number. The result must be finite. A negative transaction amount is blocking (`negative_amount_unsupported`). A negative relationship weight is allowed. |
+| Formula | Use the stored result. If a required cell has no result, it's blocking with the cell reference. Otherwise add a review noting the formula. |
+| Names (`names.ts`) | Identity key = trimmed text, case-sensitive. Keys that differ only by case produce a `case_variant` review. They are not merged. |
+| Duplicates | Records identical in every mapped role produce a `duplicate_rows` review. Both are kept. |
+| Unsupported | With `unsupported` profiling and no manual mapping, a single issue explains the three structures. |
+
+The UI shows the first 20 blocking issues and the total count.
+
+Normalized time:
+```ts
+type TimeValue = { precision: "day"; key: number; label: string }   // key = days since 1970-01-01 (UTC arithmetic), label = "Jan 5, 2026"
+               | { precision: "year"; key: number; label: string }; // key = year, label = "2025"
+```
+
+## 6. Theater model (`model/types.ts`)
+
+```ts
+interface TheaterModel {
+  title: string;
+  type: DatasetType;
+  table: RawTable;                       // raw records stored once
+  mapping: Mapping;
+  entities: Entity[];                    // sorted by first appearance, then id
+  contexts: Entity[];                    // event subjects; separate namespace
+  links: Link[];                         // relationship type
+  events: StageEvent[];                  // event + transaction types, in timeline order
+  moments: Moment[];                     // empty when undated
+  insights: Insight[];
+  layout: Record<EntityId, { x: number; y: number }>;
+  reviews: Issue[];
+}
+
+interface Entity { id: EntityId; label: string; kind: "participant" | "context";
+  firstMoment: number | null; firstRecord: RecordId; style: StyleToken }
+
+interface Link { id: LinkId; a: EntityId; b: EntityId; directed: boolean;
+  observations: Observation[] }          // one per contributing record
+interface Observation { recordId: RecordId; moment: number | null; weight: number | null; unit?: string }
+
+interface StageEvent { id: string; recordId: RecordId; moment: number; order: number; // order = input order within moment
+  kind: "activity" | "transfer";
+  actor?: EntityId; action?: string; subject?: EntityId; description?: string;
+  from?: EntityId; to?: EntityId; amount?: number; unit?: string; caption: string }
+
+interface Moment { index: number; time: TimeValue; eventIds: string[]; recordIds: RecordId[]; sharedTime: boolean }
+
+interface Insight { id: string; rule: "first_recorded_link" | "weight_change"; moment: number;
+  caption: string; scope: string; values: Record<string, number | null>;
+  arithmetic: string[]; recordIds: RecordId[] }
+```
+- `EntityId` = `"p:" + trimmed label` for participants, `"c:" + trimmed label` for contexts. A person and a department called "Research" stay distinct.
+- An undirected `LinkId` uses the endpoint keys sorted by code-unit order, so A–B and B–A resolve to the same link. A directed `LinkId` is `a→b`.
+- `style` is the FNV-1a hash of the id, taken modulo the palette length.
+- The model is immutable once built (`Object.freeze` in development).
+- A future measurement adapter adds a `measures` array and its own frame contents without changing `Entity`, `Moment`, `Insight`, or the evidence components.
+
+## 7. Adapters (`adapters/`)
+
+Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending order (stable for equal keys, keeping input order within a moment). Register entities in first-appearance order. Build captions with `format.ts`, which uses `Intl.NumberFormat("en-US")` for deterministic output.
+
+- **event.ts**: each row becomes an `activity` event with actor, exact action text, an optional subject (context entity), and an optional description. Caption: `Actor · Action · Subject` or `Actor · Action`.
+- **relationship.ts**: each row becomes an observation on its link. With a period, `moment` = the period's moment. Without one, `moments = []` and `moment = null`. Caption for a link in a frame: `Bangladesh → Germany · 230 crates` (or `A — B` when undirected). A missing weight reads "weight not recorded."
+- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`).
+
+## 8. Insights (`insights/rules.ts`)
+
+| Rule | Computation |
+|---|---|
+| Recorded activity / Transfer | The event caption itself. Evidence = its record. |
+| `first_recorded_link` | For dated relationships, the earliest moment in which each link has an observation. Caption: "Bangladesh → Japan first recorded here (2025)." |
+| `weight_change` | For each link, for each pair of consecutive dataset moments where the link has exactly one observation with a non-null weight in each and the units match: Δ = later − earlier, and % = Δ / earlier × 100 if earlier ≠ 0. If earlier is 0, report "from 0 to N (+N)" with no percentage. If a period has several observations, list them with no percentage. Attached to the later moment. |
+
+Example arithmetic strings: `230 − 100 = 130`, `130 ÷ 100 × 100 = 130%`.
+
+## 9. Frames, totals, and history (`playback/`)
+
+`frame(model, cursor)` is pure and cheap. It returns everything the stage draws for a moment:
+```ts
+interface Frame { scope: string; visibleEntities: EntityId[]; activeEntities: EntityId[];
+  activeContexts: EntityId[]; links: { id: LinkId; observations: Observation[] }[];
+  transfers: StageEvent[]; activities: StageEvent[]; insights: Insight[] }
+```
+- `visibleEntities` = entities with `firstMoment <= cursor`. For undated data, all of them.
+- Relationship links = observations with `moment === cursor`. For undated data, every link with all its observations.
+- `totals(model, entityId, cursor)` → per unit: `{ received, sent, receivedRecords, sentRecords }` over transfers with `moment <= cursor`. A self-transfer adds to both sides once.
+- `history(model, entityId, cursor)` → activities with `moment <= cursor` where the entity is the actor or subject.
+- Because frames are computed from the model and the cursor alone, seeking backward or replaying cannot double-count anything.
+
+Scope labels: "Observations in 2025", "Activity on Jan 5, 2026 · history through this date", "Transfers on Jan 2, 2026 · totals through this date", "All recorded links (undated)".
+
+## 10. Layout (`layout/`)
+
+Deterministic and computed once per model.
+- **Participants**: placed on an ellipse in first-appearance order, starting at the top and going clockwise.
+- **Contexts** (events): a row of labeled areas along the bottom of the stage, in first-appearance order. Actors sit on an ellipse above them.
+- **Large casts**: when more than 24 participants exist, draw only the active/selected entities and their immediate neighbors at the current moment. Draw at most 24, each in its fixed slot. Show "Showing 12 of 140," with every entity in the searchable cast list.
+- The stage uses a fixed `viewBox` (1000×600) and scales responsively, so resizing never moves entities relative to each other.
+
+## 11. Studio state (`app/studio`)
+
+One `useReducer` holds:
+```ts
+interface StudioState {
+  pending: { token: number; grid?: RawGrid; table?: RawTable; candidates?: MappingCandidate[];
+             mapping?: Mapping; validation?: ValidateResult; error?: string } | null;
+  theater: TheaterModel | null;          // last successfully built model
+  view: { cursor: number; playing: boolean; selection: Selection | null;
+          inspector: InspectorTarget | null; reducedMotion: boolean };
+}
+```
+- Each new file gets a new `token`. Async results with an outdated token are discarded.
+- `OPEN_THEATER` replaces `theater` and resets `view` to `{ cursor: 0, playing: false, selection: null, inspector: null }`. A failed import touches only `pending`, so the previous theater stays available.
+- Playback: one `useEffect` keyed on `playing`, `cursor`, and the model identity. It sets a single `setTimeout` for each moment's duration (1.6 s, or 0.4 s with reduced motion) and dispatches `NEXT`. At the last moment it dispatches `PAUSE`. Cleanup clears the timer on change and unmount.
+- `OPEN_INSPECTOR` sets `playing: false` and keeps `cursor` and `selection` unchanged.
+- Animations are CSS/SVG transitions driven only by the frame's contents, so they never feed back into state.
+
+## 12. Fixture walk-throughs
+
+**A. Employee activity** (mapping: time=Date, actor=Employee, action=Activity, subject=Department)
+- Moments: 0 = Jan 1, 2026 (r1), 1 = Jan 2 (r2), 2 = Jan 5 (r3).
+- Participants: `p:Alice` (firstMoment 0), `p:Bob` (1). Contexts: `c:Sales` (0), `c:Finance` (1), `c:Research` (2).
+- Frame 0: active Alice, Sales. Caption "Alice · Joined · Sales". Frame 2: active Alice, Research. The event's record is r3, whose ref is CSV record 4.
+- `history(Alice, 1)` = [r1]. `history(Alice, 2)` = [r1, r3].
+
+**B. Trade connections** (relationship, source=Exporter, target=Importer, period=Year, weight=Crates, directed, unit "Crates" from header)
+- Moments: 0 = 2024, 1 = 2025. Link `p:Bangladesh→p:Germany` has observations (r1, m0, 100) and (r2, m1, 230). Link `p:Bangladesh→p:Japan` has (r3, m1, 80).
+- Frame 0 draws the Germany link only, and Japan is not visible. Frame 1 draws both links with 230 and 80. Insights at m1: first_recorded_link (Japan) and weight_change (Germany): values {earlier: 100, later: 230, delta: 130, pct: 130}, recordIds [r1, r2] → CSV records 2 and 3.
+
+**B2. Partnerships** (relationship, source=Partner A, target=Partner B, undirected, no period)
+- `moments = []`. Rows `A,B` and `B,A` resolve to one link whose observations cite both records. The stage shows no controls and no arrows.
+
+**C. Supplies ledger** (transaction)
+- Moments: Jan 1 (r1 Alice→Bob 100), Jan 2 (r2 Bob→Charlie 60), Jan 3 (r3 Charlie→Alice 20).
+- `totals(Bob, 1)` = { received 100 [r1], sent 60 [r2] }. The second transfer is r2 → CSV record 3.
+- **Dana edit** (record 3 → `2026-01-02,Bob,Dana,90`): r2 becomes Bob→Dana 90. `p:Dana` firstMoment 1. `totals(Bob, 1).sent` = 90. `p:Charlie` firstMoment 2 (first named by r3). Nothing is keyed by filename, so old and new names give the same result.
+
+## 13. Error and empty states
+
+| State | Shown |
+|---|---|
+| Loading a file | Progress text with the filename. Controls stay responsive. |
+| Over limit | "This file is 7.2 MB. DataTheater currently opens files up to 5 MB (product default)." |
+| Unresolved | "We couldn't tell which columns play which roles. Assign them below." Mapping stays open. |
+| Unsupported | The three supported structures in one line each, plus sample downloads. |
+| Blocking issues | IssueList (first 20 + total), with each issue linked to its column in the preview. |
+
+## 14. Privacy
+
+- File contents are read with `File.arrayBuffer()` and never leave the tab. The app has no API routes that accept data, and no analytics or error-reporting SDKs.
+- Sample files are fetched from the same origin as static assets. They're public fictional data.
+- An e2e test uploads a file containing a sentinel string and asserts that no request URL or body contains it.
+
+## 15. Testing strategy
+
+- **Engine (Vitest)**: one test file per fixture asserting every R12 criterion through `frame`, `totals`, `history`, `insights`, and evidence refs. Plus tests for CSV edge cases (quotes, BOM, blank rows, duplicate/blank headers), date rules, number rules, role conflicts, profiling of opaque/renamed headers, determinism (build twice and deep-equal), row reordering, seek idempotence (frames at k are identical whether reached by stepping or seeking), duplicate transactions, self-transfers, zero baseline, missing weight, mixed units, and the XLSX two-sheet fixture.
+- **E2E (Playwright)**: play each sample and open evidence; upload the Dana edit under two filenames; complete a keyboard-only journey; repeat at 375 px width; run the privacy sentinel check.
+- **Kiro hook**: after `npm test` works, add a PostFileSave hook on `lib/datatheater/(adapters|insights|playback)/` that runs the engine tests.
+
+## 16. Decisions and trade-offs
+
+- **SVG over PixiJS**: accessible, inspectable, and fast enough for at most 24 drawn entities. Revisit only with profiling data.
+- **No Web Worker initially**: 5,000 rows parse in well under a second on desktop. Add a worker if mobile profiling shows the UI blocking.
+- **Case-sensitive identity with review flags**: avoids merging distinct entities, at the cost of asking the user to fix true duplicates in their file.
+- **Uniform time precision per column**: simpler and honest. A column mixing years and days is rejected rather than guessed.
+- **Consecutive-moment comparison only**: avoids picking arbitrary period pairs. More comparisons can be added as optional rules later.
