@@ -8,6 +8,7 @@ import { checkFileSize, ImportError, readSpreadsheet } from "@/lib/datatheater/i
 import { gridToTable } from "@/lib/datatheater/import/table";
 import { findSample, type Sample } from "@/lib/datatheater/samples";
 import DropZone from "../import/DropZone";
+import { TRANSFER_STEP_S } from "../stage/Stage";
 import ImportFlow from "./ImportFlow";
 import { INITIAL_STATE, studioReducer, type StudioAction } from "./state";
 import Theater from "./Theater";
@@ -53,9 +54,12 @@ export default function Studio() {
   }, [sample]);
 
   // One timer at a time, cleared on every cursor change, dataset change, and unmount.
+  // A moment with several transfers stays up long enough for each parcel to arrive.
   useEffect(() => {
-    if (!playing) return;
-    const timer = setTimeout(() => dispatch({ type: "NEXT" }), MOMENT_MS);
+    if (!playing || !state.theater) return;
+    const transfers = state.theater.type === "transaction" ? (state.theater.moments[cursor]?.eventIds.length ?? 1) : 1;
+    const duration = Math.max(MOMENT_MS, 900 + transfers * TRANSFER_STEP_S * 1000);
+    const timer = setTimeout(() => dispatch({ type: "NEXT" }), duration);
     return () => clearTimeout(timer);
   }, [playing, cursor, state.theater]);
 
@@ -89,6 +93,8 @@ export default function Studio() {
         dispatch={dispatch}
         onFile={openFile}
         onEditMapping={() => dispatch({ type: "EDIT_MAPPING", token: ++tokens.current })}
+        reducedMotion={state.reducedMotion}
+        onReducedMotion={(value) => dispatch({ type: "SET_REDUCED_MOTION", value })}
       />
     );
   }

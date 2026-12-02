@@ -1,7 +1,8 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { linkCaption, observationSummary } from "@/lib/datatheater/adapters/relationship";
+import { formatAmount } from "@/lib/datatheater/model/format";
 import { STAGE } from "@/lib/datatheater/layout/layout";
 import { linkId } from "@/lib/datatheater/model/ids";
 import type { Entity, EntityId, Link, Point, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
@@ -142,6 +143,9 @@ export default function Stage({ model, frame, selection, onSelect, onOpenRecords
         {/* Connections recorded in this frame's scope. */}
         <LinkLayer model={model} frame={frame} onOpenRecords={onOpenRecords} />
 
+        {/* Transfers at this moment: a static trail and label carry the facts; the parcel is motion only. */}
+        <TransferLayer model={model} frame={frame} onOpenRecords={onOpenRecords} />
+
         <g>
           {figures.map((e) => (
             <Figure
@@ -197,6 +201,103 @@ function LinkLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame
   );
 }
 
+/** Seconds between parcels that share a moment, and each parcel's travel time. Kept in step with the studio's pacing. */
+export const TRANSFER_STEP_S = 0.7;
+const TRANSFER_TRAVEL_S = 0.9;
+
+interface Segment {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  ux: number;
+  uy: number;
+}
+
+function segment(from: Point, to: Point, offset: number): Segment {
+  const ax = from.x;
+  const ay = from.y + BODY_Y;
+  const bx = to.x;
+  const by = to.y + BODY_Y;
+  const len = Math.hypot(bx - ax, by - ay) || 1;
+  const ux = (bx - ax) / len;
+  const uy = (by - ay) / len;
+  const nx = -uy * offset;
+  const ny = ux * offset;
+  return { x1: ax + ux * END_PAD + nx, y1: ay + uy * END_PAD + ny, x2: bx - ux * END_PAD + nx, y2: by - uy * END_PAD + ny, ux, uy };
+}
+
+/**
+ * Clickable band around a segment. `plus` and `minus` are the widths on each side of the line
+ * (along the normal (-uy, ux)), so the band can reach a label that sits off the line.
+ */
+function hitArea({ x1, y1, x2, y2, ux, uy }: Segment, plus = HIT, minus = HIT): string {
+  return [
+    [x1 - uy * plus, y1 + ux * plus],
+    [x2 - uy * plus, y2 + ux * plus],
+    [x2 + uy * minus, y2 - ux * minus],
+    [x1 + uy * minus, y1 - ux * minus],
+  ]
+    .map(([x, y]) => `${x},${y}`)
+    .join(" ");
+}
+
+function TransferLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame" | "onOpenRecords">) {
+  if (frame.transfers.length === 0) return null;
+  const directions = new Set(frame.transfers.map((t) => `${t.from}→${t.to}`));
+  const seen = new Map<string, number>();
+  return (
+    <g>
+      {frame.transfers.map((t) => {
+        if (!t.from || !t.to || t.from === t.to) return null; // self-transfers stay in captions and totals
+        const pair = `${t.from}→${t.to}`;
+        const repeat = seen.get(pair) ?? 0;
+        seen.set(pair, repeat + 1);
+        const s = segment(model.layout[t.from], model.layout[t.to], directions.has(`${t.to}→${t.from}`) ? 9 : 0);
+        const amount = formatAmount(t.amount ?? 0, t.unit);
+        const side = directions.has(`${t.to}→${t.from}`) ? 1 : -1;
+        // Labels sit clear of the parcel's path (half-height 12); repeated transfers between a pair stack them.
+        const gap = 30 + repeat * 20;
+        const mx = (s.x1 + s.x2) / 2 - s.uy * gap * side;
+        const my = (s.y1 + s.y2) / 2 + s.ux * gap * side + (s.ux * side > 0 ? 6 : 0);
+        const from = model.entities.find((e) => e.id === t.from)!.label;
+        const to = model.entities.find((e) => e.id === t.to)!.label;
+        const motion = {
+          "--dx": `${s.x2 - s.x1}px`,
+          "--dy": `${s.y2 - s.y1}px`,
+          animationDelay: `${t.order * TRANSFER_STEP_S}s`,
+          animationDuration: `${TRANSFER_TRAVEL_S}s`,
+        } as CSSProperties;
+        return (
+          <g
+            key={t.id}
+            className="transfer"
+            role="button"
+            tabIndex={0}
+            aria-label={`${from} sent ${amount} to ${to}. Show record`}
+            onClick={() => onOpenRecords(t.caption, [t.recordId])}
+            onKeyDown={onActivate(() => onOpenRecords(t.caption, [t.recordId]))}
+          >
+            <title>{t.caption}</title>
+            {/* The band covers the line and reaches the amount label, so either can be clicked. */}
+            <polygon className="link__hit" points={side > 0 ? hitArea(s, gap + 10, HIT) : hitArea(s, HIT, gap + 10)} />
+            <line className="transfer__trail" x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} markerEnd="url(#stage-arrow)" />
+            <text className="link__label" x={mx} y={my}>
+              {shortLabel(amount, 20)}
+            </text>
+            <g className="token" transform={`translate(${s.x1} ${s.y1})`} aria-hidden="true">
+              <g className="token__mover" style={motion}>
+                <rect x={-15} y={-12} width={30} height={24} rx={4} className="token__box" />
+                <line x1={-15} y1={0} x2={15} y2={0} className="token__tape" />
+              </g>
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
 interface LinkLineProps {
   model: TheaterModel;
   link: Link;
@@ -210,19 +311,8 @@ interface LinkLineProps {
 }
 
 function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, firstHere, onOpen }: LinkLineProps) {
-  const ax = from.x;
-  const ay = from.y + BODY_Y;
-  const bx = to.x;
-  const by = to.y + BODY_Y;
-  const len = Math.hypot(bx - ax, by - ay) || 1;
-  const ux = (bx - ax) / len;
-  const uy = (by - ay) / len;
-  const nx = -uy * offset;
-  const ny = ux * offset;
-  const x1 = ax + ux * END_PAD + nx;
-  const y1 = ay + uy * END_PAD + ny;
-  const x2 = bx - ux * END_PAD + nx;
-  const y2 = by - uy * END_PAD + ny;
+  const seg = segment(from, to, offset);
+  const { x1, y1, x2, y2, ux, uy } = seg;
 
   const single = frameLink.observations.length === 1 ? frameLink.observations[0].weight : null;
   const width = single !== null && maxWeight > 0 ? 2 + (6 * Math.abs(single)) / maxWeight : 2.5;
@@ -245,17 +335,7 @@ function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, firstHe
     >
       <title>{caption}</title>
       {/* A real hit area: a stroke alone gives a horizontal line a zero-height box. */}
-      <polygon
-        className="link__hit"
-        points={[
-          [x1 - uy * HIT, y1 + ux * HIT],
-          [x2 - uy * HIT, y2 + ux * HIT],
-          [x2 + uy * HIT, y2 - ux * HIT],
-          [x1 + uy * HIT, y1 - ux * HIT],
-        ]
-          .map(([x, y]) => `${x},${y}`)
-          .join(" ")}
-      />
+      <polygon className="link__hit" points={hitArea(seg)} />
       <line
         className="link__line"
         x1={x1}

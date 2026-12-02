@@ -98,7 +98,7 @@ interface Mapping {
   dateOrder?: "DMY" | "MDY";              // only when slashed dates are ambiguous
 }
 ```
-Required roles: event = time, actor, action. Relationship = source, target. Transaction = time, sender, receiver, amount.
+Required roles: event = time, actor, action. Relationship = source, target. Transaction = time, sender, receiver, amount. Transactions also take an optional `unit` column (aliases unit, currency, ccy, uom, measure) so each row can state its own unit. With a Unit column, a blank cell means "no unit recorded". Without one, `mapping.unit` applies to every row.
 
 ### 4.2 Evidence used
 - **Header aliases** (`aliases.ts`): normalize the header (lowercase, punctuation and underscores to spaces, whitespace collapsed) and match whole words or phrases against a per-role list. Examples: time `date, when, year`; actor `employee, staffer, name`; action `activity, what, type`; subject `department, team`; source `exporter, origin, partner a, from`; target `importer, destination, partner b, to`; sender `sender, payer, shipper, from`; receiver `receiver, payee, to`; amount and weight `amount, quantity, value, count`. The full lists are in `aliases.ts`.
@@ -199,7 +199,7 @@ Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending 
 
 - **event.ts**: each row becomes an `activity` event with actor, exact action text, an optional subject (context entity), and an optional description. Caption: `Actor · Action · Subject` or `Actor · Action`.
 - **relationship.ts**: each row becomes an observation on its link. With a period, `moment` = the period's moment. Without one, `moments = []` and `moment = null`. Caption for a link in a frame: `Bangladesh → Germany · 230 crates` (or `A — B` when undirected). A missing weight reads "weight not recorded."
-- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`).
+- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`). On stage, a dashed arrow and an amount label carry the facts; the moving parcel is decoration. Parcels in one moment start 0.7 s apart in input order, and playback holds a moment for `max(1.6 s, 0.9 s + 0.7 s × transfers)`. Reduced motion (the OS setting or the in-app toggle, kept across datasets) hides the parcels and leaves the trail and label.
 
 ## 8. Insights (`insights/rules.ts`)
 
@@ -221,7 +221,7 @@ interface Frame { scope: string; visibleEntities: EntityId[]; activeEntities: En
 ```
 - `visibleEntities` = entities with `firstMoment <= cursor`. For undated data, all of them.
 - Relationship links = observations with `moment === cursor`. For undated data, every link with all its observations.
-- `totals(model, entityId, cursor)` → per unit: `{ received, sent, receivedRecords, sentRecords }` over transfers with `moment <= cursor`. A self-transfer adds to both sides once.
+- `totals(model, entityId, cursor)` → per unit: `{ received, sent, receivedRecords, sentRecords }` over transfers with `moment <= cursor`. A self-transfer adds to both sides once. Different units are never added together. When there is more than one unit group, each is labeled with its unit and the inspector explains why there is no combined figure. A side with no records reads "None recorded", not 0. The totals inspector shows the scope, the sum (shortened past 12 terms), and every contributing record, 10 per page.
 - `history(model, entityId, cursor)` → activities with `moment <= cursor` where the entity is the actor or subject.
 - Because frames are computed from the model and the cursor alone, seeking backward or replaying cannot double-count anything.
 

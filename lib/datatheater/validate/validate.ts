@@ -12,7 +12,7 @@ export const REQUIRED_ROLES: Record<DatasetType, Role[]> = {
 export const OPTIONAL_ROLES: Record<DatasetType, Role[]> = {
   event: ["subject", "description"],
   relationship: ["period", "weight"],
-  transaction: [],
+  transaction: ["unit"],
 };
 
 const TIME_ROLES: Role[] = ["time", "period"];

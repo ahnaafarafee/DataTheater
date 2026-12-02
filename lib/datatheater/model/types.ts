@@ -79,7 +79,9 @@ export type Role =
   | "weight"
   | "sender"
   | "receiver"
-  | "amount";
+  | "amount"
+  /** Per-row unit or currency text (transactions). */
+  | "unit";
 
 export interface UnitSetting {
   text: string;

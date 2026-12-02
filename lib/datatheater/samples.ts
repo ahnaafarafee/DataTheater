@@ -37,6 +37,14 @@ export const SAMPLES: Sample[] = [
     },
   },
   {
+    id: "supplies",
+    title: "Supplies ledger",
+    summary: "Three dated transfers between three people. Edit a row and upload it again.",
+    path: "/samples/supplies-ledger.csv",
+    fileName: "supplies-ledger.csv",
+    mapping: { type: "transaction", roles: { time: 0, sender: 1, receiver: 2, amount: 3 } },
+  },
+  {
     id: "partnerships",
     title: "Partnerships",
     summary: "Who partners with whom. No dates, so the network is shown all at once.",

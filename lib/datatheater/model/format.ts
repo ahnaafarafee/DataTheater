@@ -35,4 +35,5 @@ export const ROLE_LABELS: Record<Role, string> = {
   sender: "Sender",
   receiver: "Receiver",
   amount: "Amount",
+  unit: "Unit",
 };

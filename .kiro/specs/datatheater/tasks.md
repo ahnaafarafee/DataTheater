@@ -49,12 +49,12 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 4: Transactions
 **Visible result:** Bob on Jan 2 shows Received 100 and Sent 60. Uploading the Dana edit shows Dana receiving 90.
 
-- [ ] 4.1 `adapters/transaction.ts` (rejecting negative amounts in validation). _R10.1, R4.9_
-- [ ] 4.2 `playback/totals.ts`: per-unit Received/Sent through the cursor, self-transfers, and mixed-unit suppression. _R10.2–R10.4_
+- [x] 4.1 `adapters/transaction.ts` (rejecting negative amounts in validation). _R10.1, R4.9_
+- [x] 4.2 `playback/totals.ts`: per-unit Received/Sent through the cursor, self-transfers, and mixed-unit suppression. _R10.2–R10.4_
   - Tests: fixture C, the Dana edit, a self-transfer, duplicate transfers counted once each, and row reordering.
-- [ ] 4.3 TransferToken animation in input order within a moment, plus reduced-motion static mode. _R6.5, R6.7, R10.1_
-- [ ] 4.4 Totals inspector with contributing records and arithmetic, paged. _R7.4–R7.5_
-- [ ] 4.5 Supplies sample on Home.
+- [x] 4.3 TransferToken animation in input order within a moment, plus reduced-motion static mode. _R6.5, R6.7, R10.1_
+- [x] 4.4 Totals inspector with contributing records and arithmetic, paged. _R7.4–R7.5_
+- [x] 4.5 Supplies sample on Home.
   - E2E: upload the Dana edit as `supplies-ledger.csv` and as `dana.csv`; both show Dana, 90, and record 3's revised values. _R12.C.3, R11.6_
 
 ## Milestone 5: Complete the studio

@@ -99,7 +99,8 @@ function buildCandidate(table: RawTable, columns: ColumnProfile[], type: Dataset
   if (type === "relationship" && timeKind === "year") score += 1;
 
   const quantityRole = type === "transaction" ? "amount" : type === "relationship" ? "weight" : undefined;
-  if (quantityRole && roles[quantityRole] !== undefined) {
+  // A Unit column states each row's unit, so no single unit is taken from the quantity header.
+  if (quantityRole && roles[quantityRole] !== undefined && roles.unit === undefined) {
     const unit = unitFromHeader(table.columns[roles[quantityRole]!].header);
     if (unit) mapping.unit = unit;
   }

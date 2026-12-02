@@ -326,6 +326,124 @@ a {
   font-style: italic;
 }
 
+.transfer {
+  cursor: pointer;
+}
+
+.transfer:focus-visible {
+  outline: none;
+}
+
+.transfer__trail {
+  stroke: #e9c58a;
+  stroke-width: 2.5;
+  stroke-dasharray: 8 7;
+  opacity: 0.75;
+}
+
+.transfer:hover .transfer__trail,
+.transfer:focus-visible .transfer__trail {
+  stroke: var(--focus);
+  opacity: 1;
+}
+
+.token__mover {
+  animation-name: token-move;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.token__box {
+  fill: #d9a35b;
+  stroke: #5a3b17;
+  stroke-width: 2;
+}
+
+.token__tape {
+  stroke: #5a3b17;
+  stroke-width: 3;
+}
+
+@keyframes token-move {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+/* Reduced motion (OS setting or the in-app toggle): same facts, no parcels or fades. */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reduce-motion .token {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .token {
+    display: none;
+  }
+}
+
+.totals {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.totals__row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem;
+  align-items: baseline;
+  padding: 0.5rem 0.75rem;
+  background: var(--panel-2);
+  border-radius: 8px;
+}
+
+.totals__row dt {
+  color: var(--muted);
+}
+
+.totals__row dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+}
+
+.totals__value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.record-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .caption__insights {
   margin-top: 0.5rem;
   padding-top: 0.5rem;

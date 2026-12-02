@@ -51,6 +51,17 @@ describe("studio view state", () => {
     expect(s.loadError).toBe("bad");
   });
 
+  it("opens a total from a character summary and goes back to it", () => {
+    const s = run([{ type: "SELECT_ENTITY", id: "p:Alice" }, { type: "OPEN_TOTAL", id: "p:Alice", side: "sent", unit: null }], opened);
+    expect(s.view.inspector).toMatchObject({ kind: "total", side: "sent", back: { kind: "entity", id: "p:Alice" } });
+    expect(run([{ type: "INSPECTOR_BACK" }], s).view.inspector).toEqual({ kind: "entity", id: "p:Alice" });
+  });
+
+  it("keeps the reduced-motion choice when a new dataset opens", () => {
+    const s = run([{ type: "SET_REDUCED_MOTION", value: true }, { type: "OPEN_THEATER", model }], opened);
+    expect(s.reducedMotion).toBe(true);
+  });
+
   it("clamps seeking to the available moments", () => {
     expect(run([{ type: "SEEK", index: 99 }], opened).view.cursor).toBe(2);
     expect(run([{ type: "SEEK", index: -4 }], opened).view.cursor).toBe(0);

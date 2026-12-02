@@ -18,14 +18,16 @@ interface Props {
   dispatch: Dispatch<StudioAction>;
   onFile: (file: File) => void;
   onEditMapping: () => void;
+  reducedMotion: boolean;
+  onReducedMotion: (value: boolean) => void;
 }
 
-export default function Theater({ model, view, dispatch, onFile, onEditMapping }: Props) {
+export default function Theater({ model, view, dispatch, onFile, onEditMapping, reducedMotion, onReducedMotion }: Props) {
   const frame = useMemo(() => buildFrame(model, view.cursor), [model, view.cursor]);
   const select = (id: string) => dispatch({ type: "SELECT_ENTITY", id });
 
   return (
-    <main className="theater">
+    <main className={`theater${reducedMotion ? " reduce-motion" : ""}`}>
       <header className="theater__bar">
         <Link href="/" className="theater__home">
           DataTheater
@@ -36,6 +38,10 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping }
           {model.table.sheet ? ` · ${model.table.sheet}` : ""} · data stays in this tab
         </p>
         <div className="theater__bar-actions">
+          <label className="motion-toggle">
+            <input type="checkbox" checked={reducedMotion} onChange={(e) => onReducedMotion(e.target.checked)} />
+            Reduce motion
+          </label>
           <button type="button" className="button" onClick={onEditMapping}>
             Change mapping
           </button>

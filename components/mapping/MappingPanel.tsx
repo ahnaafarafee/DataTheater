@@ -29,6 +29,7 @@ const ROLE_HELP: Partial<Record<Role, string>> = {
   sender: "Who sent it",
   receiver: "Who received it",
   amount: "How much moved",
+  unit: "Unit or currency written on each row (optional)",
 };
 
 const ENDPOINTS: Partial<Record<DatasetType, [Role, Role]>> = {
@@ -195,10 +196,10 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
           </label>
         )}
 
-        {quantityRole && (
+        {quantityRole && mapping.roles.unit === undefined && (
           <div className="role-row">
             <label htmlFor="unit" className="role-row__label">
-              Unit <span className="muted">(optional)</span>
+              {mapping.type === "transaction" ? "Unit for every row" : "Unit"} <span className="muted">(optional)</span>
               <span className="muted role-row__help">
                 {mapping.unit?.origin === "header" ? "Taken from the column header. You can change it." : "For example crates or USD."}
               </span>

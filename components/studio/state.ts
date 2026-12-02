@@ -1,11 +1,13 @@
 import type { SheetGrid } from "@/lib/datatheater/import";
 import type { EntityId, Mapping, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
+import type { Side } from "@/lib/datatheater/playback/totals";
 import { editExisting, failImport, startImport, withHeaderRow, withSheet, withSheets, type PendingImport } from "./importState";
 
 /** What the side panel shows. `back` lets evidence return to the summary that opened it. */
 export type InspectorTarget =
   | { kind: "entity"; id: EntityId }
   | { kind: "insight"; id: string }
+  | { kind: "total"; id: EntityId; side: Side; unit: string | null; back?: InspectorTarget }
   | { kind: "records"; title: string; recordIds: RecordId[]; back?: InspectorTarget };
 
 export interface ViewState {
@@ -21,6 +23,8 @@ export interface StudioState {
   theater: TheaterModel | null;
   loadError: string | null;
   pending: PendingImport | null;
+  /** In-app reduced motion. The OS setting is honored separately in CSS. Survives dataset changes. */
+  reducedMotion: boolean;
   view: ViewState;
 }
 
@@ -45,11 +49,13 @@ export type StudioAction =
   | { type: "SELECT_ENTITY"; id: EntityId }
   | { type: "OPEN_RECORDS"; title: string; recordIds: RecordId[] }
   | { type: "OPEN_INSIGHT"; id: string }
+  | { type: "OPEN_TOTAL"; id: EntityId; side: Side; unit: string | null }
+  | { type: "SET_REDUCED_MOTION"; value: boolean }
   | { type: "INSPECTOR_BACK" }
   | { type: "CLOSE_INSPECTOR" };
 
 export const INITIAL_VIEW: ViewState = { cursor: 0, playing: false, selection: null, inspector: null };
-export const INITIAL_STATE: StudioState = { theater: null, loadError: null, pending: null, view: INITIAL_VIEW };
+export const INITIAL_STATE: StudioState = { theater: null, loadError: null, pending: null, reducedMotion: false, view: INITIAL_VIEW };
 
 function lastIndex(state: StudioState): number {
   return Math.max(0, (state.theater?.moments.length ?? 0) - 1);
@@ -67,7 +73,7 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
   switch (action.type) {
     case "OPEN_THEATER":
       // A new dataset clears the import, cast selection, inspector, playback, and the cursor.
-      return { theater: action.model, loadError: null, pending: null, view: INITIAL_VIEW };
+      return { ...state, theater: action.model, loadError: null, pending: null, view: INITIAL_VIEW };
     case "LOAD_FAILED":
       // The previous theater, if any, stays available.
       return { ...state, loadError: action.message };
@@ -126,9 +132,18 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
       return withView(state, { selection: action.id, inspector: { kind: "entity", id: action.id }, playing: false });
     case "OPEN_INSIGHT":
       return withView(state, { inspector: { kind: "insight", id: action.id }, playing: false });
+    case "OPEN_TOTAL": {
+      const back = state.view.inspector?.kind === "entity" ? state.view.inspector : undefined;
+      return withView(state, {
+        inspector: { kind: "total", id: action.id, side: action.side, unit: action.unit, back },
+        playing: false,
+      });
+    }
+    case "SET_REDUCED_MOTION":
+      return { ...state, reducedMotion: action.value };
     case "OPEN_RECORDS": {
       const current = state.view.inspector;
-      const back = current && current.kind !== "records" ? current : undefined;
+      const back = current && current.kind !== "records" && current.kind !== "total" ? current : undefined;
       return withView(state, {
         inspector: { kind: "records", title: action.title, recordIds: action.recordIds, back },
         playing: false,
@@ -136,7 +151,8 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
     }
     case "INSPECTOR_BACK": {
       const current = state.view.inspector;
-      return withView(state, { inspector: current?.kind === "records" ? (current.back ?? null) : null });
+      const back = current?.kind === "records" || current?.kind === "total" ? current.back : undefined;
+      return withView(state, { inspector: back ?? null });
     }
     case "CLOSE_INSPECTOR":
       return withView(state, { inspector: null });

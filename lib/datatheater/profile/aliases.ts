@@ -23,6 +23,7 @@ export const ALIASES: Record<Role, string[]> = {
   sender: ["sender", "from", "payer", "giver", "donor", "sent by", "transferor", "shipper"],
   receiver: ["receiver", "to", "recipient", "payee", "sent to", "beneficiary", "consignee"],
   amount: ["amount", "quantity", "qty", "value", "total", "sum", "units", "count", "paid"],
+  unit: ["unit", "currency", "ccy", "uom", "measure"],
 };
 
 /**

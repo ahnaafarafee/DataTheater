@@ -5,10 +5,12 @@ import { linkCaption } from "@/lib/datatheater/adapters/relationship";
 import { evidence, momentOfRecord, refLabelOf } from "@/lib/datatheater/model/evidence";
 import { findEntity, momentLabel } from "@/lib/datatheater/model/lookup";
 import type { TheaterModel } from "@/lib/datatheater/model/types";
+import { formatNumber } from "@/lib/datatheater/model/format";
 import { connectionsOf } from "@/lib/datatheater/playback/connections";
 import { history } from "@/lib/datatheater/playback/history";
+import { sumArithmetic, totals, transfersOf, type Side } from "@/lib/datatheater/playback/totals";
 import type { StudioAction, ViewState } from "../studio/state";
-import RecordTable from "./RecordTable";
+import RecordList from "./RecordList";
 
 interface Props {
   model: TheaterModel;
@@ -49,9 +51,44 @@ export default function Inspector({ model, view, dispatch }: Props) {
         <h2 ref={heading} tabIndex={-1}>
           {target.title}
         </h2>
-        {rows.map((row) => (
-          <RecordTable key={row.recordId} row={row} />
-        ))}
+        <RecordList key={target.recordIds.join(",")} rows={rows} />
+      </div>
+    );
+  }
+
+  if (target.kind === "total") {
+    const entity = findEntity(model, target.id);
+    if (!entity) return null;
+    const now = momentLabel(model, view.cursor);
+    const group = totals(model, entity.id, view.cursor).groups.find((g) => g.unit === target.unit);
+    const ids = group ? (target.side === "received" ? group.receivedRecords : group.sentRecords) : [];
+    const sideName = target.side === "received" ? "Received" : "Sent";
+    const direction = target.side === "received" ? "to" : "from";
+    return (
+      <div className="inspector">
+        <div className="inspector__actions">
+          {target.back && (
+            <button type="button" className="button" onClick={() => dispatch({ type: "INSPECTOR_BACK" })}>
+              ← Back
+            </button>
+          )}
+          {close}
+        </div>
+        <p className="inspector__kicker">Total recorded in this file</p>
+        <h2 ref={heading} tabIndex={-1}>
+          {entity.label} · {sideName} through {now}
+          {target.unit ? ` (${target.unit})` : ""}
+        </h2>
+        <p className="muted">
+          Scope: the {ids.length} recorded transfer{ids.length === 1 ? "" : "s"} {direction} {entity.label} on or before {now}
+          {target.unit ? `, in ${target.unit}` : ""}. An opening balance is not recorded.
+        </p>
+        {ids.length > 0 && (
+          <ol className="arithmetic" aria-label="Calculation">
+            <li>{sumArithmetic(model, ids)}</li>
+          </ol>
+        )}
+        <RecordList key={ids.join(",")} rows={evidence(model, ids)} heading={(row) => momentLabel(model, momentOfRecord(model, row.recordId))} />
       </div>
     );
   }
@@ -76,15 +113,11 @@ export default function Inspector({ model, view, dispatch }: Props) {
             ))}
           </ol>
         )}
-        {rows.map((row, i) => (
-          <section key={row.recordId}>
-            <h3>
-              {sides ? `${sides[i]} · ` : ""}
-              {momentLabel(model, momentOfRecord(model, row.recordId)) ?? "Undated"}
-            </h3>
-            <RecordTable row={row} />
-          </section>
-        ))}
+        <RecordList
+          key={insight.id}
+          rows={rows}
+          heading={(row, i) => `${sides ? `${sides[i]} · ` : ""}${momentLabel(model, momentOfRecord(model, row.recordId)) ?? "Undated"}`}
+        />
       </div>
     );
   }
@@ -148,6 +181,8 @@ export default function Inspector({ model, view, dispatch }: Props) {
             })}
           </ol>
         </section>
+      ) : model.type === "transaction" ? (
+        <TransactionSummary model={model} entityId={entity.id} label={entity.label} cursor={view.cursor} dispatch={dispatch} />
       ) : (
         <section>
           <h3>
@@ -171,5 +206,87 @@ export default function Inspector({ model, view, dispatch }: Props) {
         </section>
       )}
     </div>
+  );
+}
+
+interface SummaryProps {
+  model: TheaterModel;
+  entityId: string;
+  label: string;
+  cursor: number;
+  dispatch: Dispatch<StudioAction>;
+}
+
+/** Received and Sent totals through the current moment, per unit, each linked to its records. No balance. */
+function TransactionSummary({ model, entityId, label, cursor, dispatch }: SummaryProps) {
+  const now = momentLabel(model, cursor);
+  const t = totals(model, entityId, cursor);
+  const transfers = transfersOf(model, entityId, cursor);
+
+  const figure = (side: Side, unit: string | null, value: number, ids: string[]) => {
+    const name = side === "received" ? "Received" : "Sent";
+    return (
+      <div className="totals__row">
+        <dt>
+          {name}
+          {t.mixedUnits ? ` (${unit ?? "no unit recorded"})` : ""}
+        </dt>
+        <dd>
+          {ids.length === 0 ? (
+            <span className="muted">None recorded</span>
+          ) : (
+            <>
+              <span className="totals__value">
+                {formatNumber(value)}
+                {unit && !t.mixedUnits ? ` ${unit}` : ""}
+              </span>
+              <button type="button" className="link-button" onClick={() => dispatch({ type: "OPEN_TOTAL", id: entityId, side, unit })}>
+                {ids.length === 1 ? `Show ${refLabelOf(model, ids[0])}` : `Show ${ids.length} records`}
+              </button>
+            </>
+          )}
+        </dd>
+      </div>
+    );
+  };
+
+  return (
+    <>
+      <section>
+        <h3>Totals recorded in this file through {now}</h3>
+        <p className="muted">These add up the transfers in this file. An opening balance is not recorded, so no balance is shown.</p>
+        {t.mixedUnits && <p className="muted">These transfers use different units, so each unit is totaled separately and never combined.</p>}
+        {t.groups.length === 0 ? (
+          <p className="muted">No transfers are recorded for {label} through {now}.</p>
+        ) : (
+          t.groups.map((g) => (
+            <dl key={g.unit ?? ""} className="totals">
+              {figure("received", g.unit, g.received, g.receivedRecords)}
+              {figure("sent", g.unit, g.sent, g.sentRecords)}
+            </dl>
+          ))
+        )}
+      </section>
+      <section>
+        <h3>
+          Transfers through {now} <span className="muted">({transfers.length})</span>
+        </h3>
+        <ol className="history">
+          {transfers.map((e) => (
+            <li key={e.id}>
+              <span className="history__time">{momentLabel(model, e.moment)}</span>
+              <span className="history__text">{e.caption}</span>
+              <button
+                type="button"
+                className="link-button"
+                onClick={() => dispatch({ type: "OPEN_RECORDS", title: e.caption, recordIds: [e.recordId] })}
+              >
+                Show {refLabelOf(model, e.recordId)}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   );
 }
