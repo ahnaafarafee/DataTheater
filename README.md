@@ -2,6 +2,7 @@
 
 Open a spreadsheet and watch its rows play out on a small stage. Every name, number, and caption links back to the row it came from.
 
+- **Repository:** https://github.com/ahnaafarafee/DataTheater
 - **Live app:** _add the Vercel URL after deploying_
 - **Demo video:** _add the YouTube link after recording_
 - **Spec and steering:** [`.kiro/`](.kiro)

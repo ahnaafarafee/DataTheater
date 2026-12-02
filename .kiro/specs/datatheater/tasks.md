@@ -73,6 +73,6 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 
 - [x] 6.1 Run the release acceptance list (plan §12) and record the results in the README.
 - [x] 6.2 Clean-checkout install/test/build (done Dec 2; `.kiro/` is tracked and not ignored).
-- [ ] 6.2b Confirm `.kiro/` appears on GitHub after the first push.
+- [x] 6.2b Confirm `.kiro/` appears on GitHub after the first push (verified Dec 2: hooks, specs, steering).
 - [x] 6.3 README: supported structures, limits, commands, URL, and how Kiro was used (including real bugs tests caught).
 - [ ] 6.4 Devpost write-up (Frankenstein category) and a demo video under 3 minutes. Draft and script are in `docs/devpost.md`; recording, deployment links, and submission remain.

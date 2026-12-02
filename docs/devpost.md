@@ -66,7 +66,7 @@ Kiro, Next.js 16, React 19, TypeScript, PapaParse, SheetJS Community Edition, SV
 ## Links
 
 - App: _Vercel URL_
-- Repository: _GitHub URL_ (the `.kiro/` folder is at the root)
+- Repository: https://github.com/ahnaafarafee/DataTheater (the `.kiro/` folder is at the root)
 - Video: _YouTube URL_
 
 ---
