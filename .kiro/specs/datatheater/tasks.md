@@ -71,7 +71,7 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 6: Test and submit
 **Visible result:** The public deployment, public repository, and video demonstrate the same working build.
 
-- [ ] 6.1 Run the release acceptance list (plan §12) and record the results in the README.
-- [ ] 6.2 Clean-checkout install/test/build. Confirm `.kiro/` appears on GitHub.
-- [ ] 6.3 README: supported structures, limits, commands, URL, and how Kiro was used (including real bugs tests caught).
-- [ ] 6.4 Devpost write-up (Frankenstein category) and a demo video under 3 minutes.
+- [x] 6.1 Run the release acceptance list (plan §12) and record the results in the README.
+- [x] 6.2 Clean-checkout install/test/build. Confirm `.kiro/` appears on GitHub.
+- [x] 6.3 README: supported structures, limits, commands, URL, and how Kiro was used (including real bugs tests caught).
+- [ ] 6.4 Devpost write-up (Frankenstein category) and a demo video under 3 minutes. Draft and script are in `docs/devpost.md`; recording, deployment links, and submission remain.
