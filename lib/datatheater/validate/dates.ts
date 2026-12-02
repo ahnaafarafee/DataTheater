@@ -108,7 +108,13 @@ export function analyzeTimeColumn(
     const base = { column, role, recordId: record.id, ref: record.ref, found: cell.text };
     if (p.kind === "blank") {
       if (required) {
-        issues.push({ ...base, code: "missing_value", blocking: true, message: "This time is blank.", fix: TIME_FIX });
+        issues.push({
+          ...base,
+          code: "missing_value",
+          blocking: true,
+          message: role === "period" ? "This period is blank, so the row can't be placed in time." : "This time is blank.",
+          fix: role === "period" ? `${TIME_FIX} Or set Period to “Not used” to show every connection at once.` : TIME_FIX,
+        });
       }
       continue;
     }

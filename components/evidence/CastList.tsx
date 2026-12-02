@@ -40,8 +40,13 @@ export default function CastList({ model, frame, selection, onSelect }: Props) {
       </section>
     );
 
-  const contextTitle = model.contexts[0]?.roleLabel || "Context";
-  const castTitle = model.entities[0]?.roleLabel || "Cast";
+  // Use a column header only when every name in the group came from that one column.
+  const titleFor = (list: Entity[], fallback: string) => {
+    const labels = new Set(list.flatMap((e) => e.roleLabels));
+    return labels.size === 1 ? [...labels][0] : fallback;
+  };
+  const contextTitle = titleFor(model.contexts, "Context");
+  const castTitle = titleFor(model.entities, "Names");
   return (
     <div className="cast">
       <h2>Cast</h2>

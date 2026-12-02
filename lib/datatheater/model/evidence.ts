@@ -44,6 +44,17 @@ export function evidence(model: TheaterModel, recordIds: readonly RecordId[]): E
   });
 }
 
+/** The moment a record belongs to, or null for undated data. */
+export function momentOfRecord(model: TheaterModel, id: RecordId): number | null {
+  const event = model.events.find((e) => e.recordId === id);
+  if (event) return event.moment;
+  for (const link of model.links) {
+    const o = link.observations.find((x) => x.recordId === id);
+    if (o) return o.moment;
+  }
+  return null;
+}
+
 export function refLabelOf(model: TheaterModel, id: RecordId): string {
   return formatRef(model.table.records[model.recordIndex[id]].ref);
 }

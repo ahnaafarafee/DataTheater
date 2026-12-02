@@ -135,7 +135,7 @@ Validation checks every record. Blocking issues stop generation. Reviews (duplic
 | Check | Rule |
 |---|---|
 | Role conflict | Two roles on one column → blocking, shown on both roles. |
-| Required blank | Blank after trimming → `missing_value`, blocking. A blank optional weight becomes `null` (missing), never `0`. |
+| Required blank | Blank after trimming → `missing_value`, blocking. A blank optional weight becomes `null` (missing), never `0`. Once Period is assigned, a blank period is blocking: a dated theater cannot place an undated row. |
 | Time (`dates.ts`) | Within one column, every value must have the same precision: day (`YYYY-MM-DD`, Excel date, or resolved slashed date) or year (`YYYY`). Mixed precision is blocking. Slashed dates: if any value has a first part over 12, the column is DMY. If any has a second part over 12, it's MDY. If both appear, it's blocking. If neither, `dateOrder` must be chosen and the issue is `ambiguous_date_order`. Impossible dates (`2026-02-30`) are blocking. |
 | Numbers (`numbers.ts`) | Accept `-?\d+(\.\d+)?` and `\d{1,3}(,\d{3})+(\.\d+)?`, or a typed number. The result must be finite. A negative transaction amount is blocking (`negative_amount_unsupported`). A negative relationship weight is allowed. |
 | Formula | Use the stored result. If a required cell has no result, it's blocking with the cell reference. Otherwise add a review noting the formula. |
@@ -169,7 +169,7 @@ interface TheaterModel {
   reviews: Issue[];
 }
 
-interface Entity { id: EntityId; label: string; kind: "participant" | "context";
+interface Entity { id: EntityId; label: string; kind: "participant" | "context"; roleLabel: string; roleLabels: string[]; // headers that name it
   firstMoment: number | null; firstRecord: RecordId; style: StyleToken }
 
 interface Link { id: LinkId; a: EntityId; b: EntityId; directed: boolean;
@@ -206,7 +206,7 @@ Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending 
 | Rule | Computation |
 |---|---|
 | Recorded activity / Transfer | The event caption itself. Evidence = its record. |
-| `first_recorded_link` | For dated relationships, the earliest moment in which each link has an observation. Caption: "Bangladesh → Japan first recorded here (2025)." |
+| `first_recorded_link` | For dated relationships, the earliest moment in which each link has an observation, when that moment is not the first one (in the first period every link is trivially first). Caption: "Bangladesh → Japan first recorded here (2025)." The stage tags the line "first recorded here" in that period. |
 | `weight_change` | For each link, for each pair of consecutive dataset moments where the link has exactly one observation with a non-null weight in each and the units match: Δ = later − earlier, and % = Δ / earlier × 100 if earlier ≠ 0. If earlier is 0, report "from 0 to N (+N)" with no percentage. If a period has several observations, list them with no percentage. Attached to the later moment. |
 
 Example arithmetic strings: `230 − 100 = 130`, `130 ÷ 100 × 100 = 130%`.

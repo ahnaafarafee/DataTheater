@@ -23,6 +23,27 @@ export const SAMPLES: Sample[] = [
     fileName: "employee-activity.csv",
     mapping: { type: "event", roles: { time: 0, actor: 1, action: 2, subject: 3 } },
   },
+  {
+    id: "trade",
+    title: "Trade connections",
+    summary: "Crates shipped between three countries, recorded per year.",
+    path: "/samples/trade-connections.csv",
+    fileName: "trade-connections.csv",
+    mapping: {
+      type: "relationship",
+      roles: { source: 1, target: 2, period: 0, weight: 3 },
+      directed: true,
+      unit: { text: "crates", origin: "header" },
+    },
+  },
+  {
+    id: "partnerships",
+    title: "Partnerships",
+    summary: "Who partners with whom. No dates, so the network is shown all at once.",
+    path: "/samples/partnerships.csv",
+    fileName: "partnerships.csv",
+    mapping: { type: "relationship", roles: { source: 0, target: 1 }, directed: false },
+  },
 ];
 
 export function findSample(id: string | null | undefined): Sample | undefined {

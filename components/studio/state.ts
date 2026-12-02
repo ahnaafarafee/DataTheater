@@ -5,6 +5,7 @@ import { editExisting, failImport, startImport, withHeaderRow, withSheet, withSh
 /** What the side panel shows. `back` lets evidence return to the summary that opened it. */
 export type InspectorTarget =
   | { kind: "entity"; id: EntityId }
+  | { kind: "insight"; id: string }
   | { kind: "records"; title: string; recordIds: RecordId[]; back?: InspectorTarget };
 
 export interface ViewState {
@@ -43,6 +44,7 @@ export type StudioAction =
   | { type: "REPLAY" }
   | { type: "SELECT_ENTITY"; id: EntityId }
   | { type: "OPEN_RECORDS"; title: string; recordIds: RecordId[] }
+  | { type: "OPEN_INSIGHT"; id: string }
   | { type: "INSPECTOR_BACK" }
   | { type: "CLOSE_INSPECTOR" };
 
@@ -122,8 +124,11 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
       return withView(state, { cursor: 0, playing: last > 0, inspector: null });
     case "SELECT_ENTITY":
       return withView(state, { selection: action.id, inspector: { kind: "entity", id: action.id }, playing: false });
+    case "OPEN_INSIGHT":
+      return withView(state, { inspector: { kind: "insight", id: action.id }, playing: false });
     case "OPEN_RECORDS": {
-      const back = state.view.inspector?.kind === "entity" ? state.view.inspector : undefined;
+      const current = state.view.inspector;
+      const back = current && current.kind !== "records" ? current : undefined;
       return withView(state, {
         inspector: { kind: "records", title: action.title, recordIds: action.recordIds, back },
         playing: false,

@@ -14,7 +14,7 @@ describe("Fixture A: employee activity", () => {
   it("casts the employees as characters and departments as context areas", () => {
     expect(model.entities.map((e) => e.label)).toEqual(["Alice", "Bob"]);
     expect(model.contexts.map((e) => e.label)).toEqual(["Sales", "Finance", "Research"]);
-    expect(model.entities[0].roleLabel).toBe("Employee");
+    expect(model.entities[0].roleLabels).toEqual(["Employee"]);
     expect(model.moments.map((m) => m.time.label)).toEqual(["Jan 1, 2026", "Jan 2, 2026", "Jan 5, 2026"]);
   });
 

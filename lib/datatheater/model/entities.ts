@@ -11,16 +11,20 @@ export class EntityRegistry {
 
   add(kind: Entity["kind"], label: string, roleLabel: string, moment: number | null, record: RecordId): EntityId {
     const id = kind === "participant" ? participantId(label) : contextId(label);
-    if (!this.byId.has(id)) {
+    const existing = this.byId.get(id);
+    if (!existing) {
       this.byId.set(id, {
         id,
         label: label.trim(),
         kind,
         roleLabel,
+        roleLabels: [roleLabel],
         firstMoment: moment,
         firstRecord: record,
         style: styleFor(id),
       });
+    } else if (!existing.roleLabels.includes(roleLabel)) {
+      existing.roleLabels.push(roleLabel);
     }
     return id;
   }

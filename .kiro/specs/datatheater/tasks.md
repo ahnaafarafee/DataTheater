@@ -39,12 +39,12 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 ## Milestone 3: Relationships
 **Visible result:** The trade sample shows 100 then 230 and 80, and a +130 (130%) insight citing records 2 and 3. The partnership file opens as a static, undirected network.
 
-- [ ] 3.1 `adapters/relationship.ts`: directed and undirected link ids, observations, and optional periods. _R9.1–R9.2, R9.4, R9.7–R9.8_
-- [ ] 3.2 `insights/rules.ts`: `first_recorded_link` and `weight_change` (zero baseline, several observations, missing weight, unit mismatch). _R9.3, R9.5–R9.6_
+- [x] 3.1 `adapters/relationship.ts`: directed and undirected link ids, observations, and optional periods. _R9.1–R9.2, R9.4, R9.7–R9.8_
+- [x] 3.2 `insights/rules.ts`: `first_recorded_link` and `weight_change` (zero baseline, several observations, missing weight, unit mismatch). _R9.3, R9.5–R9.6_
   - Tests: fixture B and B2 criteria; zero baseline; duplicate observations in one period; missing weight.
-- [ ] 3.3 Stage links (arrows only when directed, weight labels) and the undated mode without controls. _R5.2, R9.1, R9.8_
-- [ ] 3.4 Insight evidence view with both sides and the arithmetic. _R7.4_
-- [ ] 3.5 Trade and partnership samples on Home.
+- [x] 3.3 Stage links (arrows only when directed, weight labels) and the undated mode without controls. _R5.2, R9.1, R9.8_
+- [x] 3.4 Insight evidence view with both sides and the arithmetic. _R7.4_
+- [x] 3.5 Trade and partnership samples on Home.
 
 ## Milestone 4: Transactions
 **Visible result:** Bob on Jan 2 shows Received 100 and Sent 60. Uploading the Dana edit shows Dana receiving 90.

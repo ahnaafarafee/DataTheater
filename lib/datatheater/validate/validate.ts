@@ -142,7 +142,8 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   const timeRole = roles.find((r) => TIME_ROLES.includes(r));
   let times = new Map<string, TimeValue>();
   if (timeRole) {
-    const result = analyzeTimeColumn(table.records, mapping.roles[timeRole]!, timeRole, mapping, required.has(timeRole));
+    // An assigned period is required on every row: a dated theater cannot place an undated row.
+    const result = analyzeTimeColumn(table.records, mapping.roles[timeRole]!, timeRole, mapping, true);
     times = result.values;
     issues.push(...result.issues);
   }

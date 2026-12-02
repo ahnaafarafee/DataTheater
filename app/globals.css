@@ -277,6 +277,75 @@ a {
   stroke-width: 5px;
 }
 
+.link {
+  cursor: pointer;
+  animation: fade-in 0.4s ease-out;
+}
+
+.link__hit {
+  fill: transparent;
+}
+
+.link__line {
+  stroke: #e9c58a;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.link__arrow {
+  fill: #e9c58a;
+}
+
+.link:hover .link__line,
+.link:focus-visible .link__line {
+  stroke: var(--focus);
+  opacity: 1;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link__label,
+.link__tag {
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: #120d10;
+  stroke-width: 5px;
+}
+
+.link__label {
+  fill: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.link__tag {
+  fill: var(--accent);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.caption__insights {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.caption__insight {
+  color: var(--accent);
+}
+
+.arithmetic {
+  list-style: none;
+  font-family: var(--font-geist-mono), monospace;
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
 .figure {
   cursor: pointer;
   animation: fade-in 0.4s ease-out;
@@ -363,8 +432,13 @@ a {
     font-size: 26px;
   }
 
-  .stage__connector-label {
+  .stage__connector-label,
+  .link__label {
     font-size: 22px;
+  }
+
+  .link__tag {
+    font-size: 18px;
   }
 }
 

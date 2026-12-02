@@ -1,9 +1,11 @@
 "use client";
 
 import type { KeyboardEvent } from "react";
+import { linkCaption, observationSummary } from "@/lib/datatheater/adapters/relationship";
 import { STAGE } from "@/lib/datatheater/layout/layout";
-import type { Entity, EntityId, TheaterModel } from "@/lib/datatheater/model/types";
-import type { Frame } from "@/lib/datatheater/playback/frame";
+import { linkId } from "@/lib/datatheater/model/ids";
+import type { Entity, EntityId, Link, Point, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
+import type { Frame, FrameLink } from "@/lib/datatheater/playback/frame";
 
 /** Stage palette. The engine picks an index deterministically from each entity id. */
 const PALETTE = ["#e8875b", "#6cb7c9", "#d9b44a", "#a98bd6", "#7cc08a", "#e07a9b", "#8fa3e0", "#c9a27c"];
@@ -26,9 +28,10 @@ interface Props {
   frame: Frame;
   selection: EntityId | null;
   onSelect: (id: EntityId) => void;
+  onOpenRecords: (title: string, recordIds: RecordId[]) => void;
 }
 
-export default function Stage({ model, frame, selection, onSelect }: Props) {
+export default function Stage({ model, frame, selection, onSelect, onOpenRecords }: Props) {
   const visible = new Set(frame.visibleEntities);
   const visibleContexts = new Set(frame.visibleContexts);
   const active = new Set(frame.activeEntities);
@@ -59,6 +62,18 @@ export default function Stage({ model, frame, selection, onSelect }: Props) {
             <stop offset="0%" stopColor="#4a0f18" />
             <stop offset="100%" stopColor="#7a1c28" />
           </linearGradient>
+          <marker
+            id="stage-arrow"
+            viewBox="0 0 10 10"
+            refX="9"
+            refY="5"
+            markerUnits="userSpaceOnUse"
+            markerWidth="16"
+            markerHeight="16"
+            orient="auto"
+          >
+            <path d="M0,0 L10,5 L0,10 z" className="link__arrow" />
+          </marker>
         </defs>
 
         {/* Backdrop and proscenium. Decorative only. */}
@@ -124,6 +139,9 @@ export default function Stage({ model, frame, selection, onSelect }: Props) {
             })}
         </g>
 
+        {/* Connections recorded in this frame's scope. */}
+        <LinkLayer model={model} frame={frame} onOpenRecords={onOpenRecords} />
+
         <g>
           {figures.map((e) => (
             <Figure
@@ -139,6 +157,125 @@ export default function Stage({ model, frame, selection, onSelect }: Props) {
         </g>
       </svg>
     </div>
+  );
+}
+
+/** Figures stand at their layout point; lines attach at mid-body. */
+const BODY_Y = 12;
+/** Keep line ends clear of the figure so arrowheads stay visible. */
+const END_PAD = 48;
+/** Half-width of a link's click and tap area. */
+const HIT = 12;
+
+function LinkLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame" | "onOpenRecords">) {
+  if (frame.links.length === 0) return null;
+  const byId = new Map(model.links.map((l) => [l.id, l]));
+  const present = new Set(frame.links.map((l) => l.id));
+  const maxWeight = Math.max(0, ...model.links.flatMap((l) => l.observations.map((o) => Math.abs(o.weight ?? 0))));
+  return (
+    <g>
+      {frame.links.map((fl) => {
+        const link = byId.get(fl.id)!;
+        if (link.a === link.b) return null; // self-links stay in captions and evidence
+        return (
+          <LinkLine
+            key={fl.id}
+            model={model}
+            link={link}
+            frameLink={fl}
+            from={model.layout[link.a]}
+            to={model.layout[link.b]}
+            // A→B and B→A both drawn: nudge each to its own side.
+            offset={link.directed && present.has(linkId(link.b, link.a, true)) ? 8 : 0}
+            maxWeight={maxWeight}
+            firstHere={frame.cursor !== null && frame.cursor > 0 && Math.min(...link.observations.map((o) => o.moment ?? 0)) === frame.cursor}
+            onOpen={() => onOpenRecords(linkCaption(model, link, fl.observations), fl.observations.map((o) => o.recordId))}
+          />
+        );
+      })}
+    </g>
+  );
+}
+
+interface LinkLineProps {
+  model: TheaterModel;
+  link: Link;
+  frameLink: FrameLink;
+  from: Point;
+  to: Point;
+  offset: number;
+  maxWeight: number;
+  firstHere: boolean;
+  onOpen: () => void;
+}
+
+function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, firstHere, onOpen }: LinkLineProps) {
+  const ax = from.x;
+  const ay = from.y + BODY_Y;
+  const bx = to.x;
+  const by = to.y + BODY_Y;
+  const len = Math.hypot(bx - ax, by - ay) || 1;
+  const ux = (bx - ax) / len;
+  const uy = (by - ay) / len;
+  const nx = -uy * offset;
+  const ny = ux * offset;
+  const x1 = ax + ux * END_PAD + nx;
+  const y1 = ay + uy * END_PAD + ny;
+  const x2 = bx - ux * END_PAD + nx;
+  const y2 = by - uy * END_PAD + ny;
+
+  const single = frameLink.observations.length === 1 ? frameLink.observations[0].weight : null;
+  const width = single !== null && maxWeight > 0 ? 2 + (6 * Math.abs(single)) / maxWeight : 2.5;
+  const summary = observationSummary(model, frameLink.observations);
+  const caption = linkCaption(model, link, frameLink.observations);
+  // Label sits beside the midpoint, on the side away from the reverse link.
+  const side = offset > 0 ? 1 : -1;
+  const mx = (x1 + x2) / 2 - uy * 16 * side;
+  const my = (y1 + y2) / 2 + ux * 16 * side;
+  const spoken = link.directed ? caption.replace(" → ", " to ") : caption.replace(" — ", " and ");
+
+  return (
+    <g
+      className="link"
+      role="button"
+      tabIndex={0}
+      aria-label={`${spoken}${firstHere ? ", first recorded here" : ""}. Show records`}
+      onClick={onOpen}
+      onKeyDown={onActivate(onOpen)}
+    >
+      <title>{caption}</title>
+      {/* A real hit area: a stroke alone gives a horizontal line a zero-height box. */}
+      <polygon
+        className="link__hit"
+        points={[
+          [x1 - uy * HIT, y1 + ux * HIT],
+          [x2 - uy * HIT, y2 + ux * HIT],
+          [x2 + uy * HIT, y2 - ux * HIT],
+          [x1 + uy * HIT, y1 - ux * HIT],
+        ]
+          .map(([x, y]) => `${x},${y}`)
+          .join(" ")}
+      />
+      <line
+        className="link__line"
+        x1={x1}
+        y1={y1}
+        x2={x2}
+        y2={y2}
+        strokeWidth={width}
+        markerEnd={link.directed ? "url(#stage-arrow)" : undefined}
+      />
+      {summary && (
+        <text className="link__label" x={mx} y={my}>
+          {shortLabel(summary, 24)}
+        </text>
+      )}
+      {firstHere && (
+        <text className="link__tag" x={mx} y={my + (summary ? 18 : 0)}>
+          first recorded here
+        </text>
+      )}
+    </g>
   );
 }
 
@@ -160,7 +297,7 @@ function Figure({ entity, x, y, active, selected, onSelect }: FigureProps) {
       transform={`translate(${x} ${y})`}
       role="button"
       tabIndex={0}
-      aria-label={`${entity.label}, ${entity.roleLabel}${state ? `, ${state}` : ""}`}
+      aria-label={`${entity.label}, ${entity.roleLabels.join(" and ")}${state ? `, ${state}` : ""}`}
       aria-pressed={selected}
       onClick={onSelect}
       onKeyDown={onActivate(onSelect)}

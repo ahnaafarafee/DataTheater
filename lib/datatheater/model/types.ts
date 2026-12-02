@@ -164,6 +164,8 @@ export interface Entity {
   kind: "participant" | "context";
   /** Header of the column that first named this entity, e.g. "Employee". */
   roleLabel: string;
+  /** Every column header that names this entity, in first-seen order (e.g. ["Exporter", "Importer"]). */
+  roleLabels: string[];
   /** Moment index of the first record naming it; null when the data is undated. */
   firstMoment: number | null;
   firstRecord: RecordId;

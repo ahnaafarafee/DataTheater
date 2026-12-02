@@ -45,12 +45,19 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping }
 
       <div className="theater__main">
         <section className="theater__stage-column" aria-label="Stage and playback">
-          <Stage model={model} frame={frame} selection={view.selection} onSelect={select} />
+          <Stage
+            model={model}
+            frame={frame}
+            selection={view.selection}
+            onSelect={select}
+            onOpenRecords={(title, recordIds) => dispatch({ type: "OPEN_RECORDS", title, recordIds })}
+          />
           <p className="scope-label">{frame.scope}</p>
           <Caption
             model={model}
             frame={frame}
             onOpenRecords={(title, recordIds) => dispatch({ type: "OPEN_RECORDS", title, recordIds })}
+            onOpenInsight={(id) => dispatch({ type: "OPEN_INSIGHT", id })}
           />
           {model.moments.length > 0 && <Controls model={model} view={view} dispatch={dispatch} />}
         </section>
