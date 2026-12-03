@@ -29,7 +29,10 @@ export default function ImportFlow({ pending, hasTheater, dispatch, onFile }: Pr
   return (
     <main className="import">
       <header className="import__bar">
-        <Link href="/" className="theater__home">
+        <Link href="/" className="brand theater__home">
+          <span className="mark" aria-hidden="true">
+            D
+          </span>
           DataTheater
         </Link>
         <h1 className="import__title">

@@ -51,8 +51,9 @@ test("a large cast is focused on stage while the full cast stays searchable", as
     buffer: Buffer.from(`Date,Sender,Receiver,Amount\n${rows.join("\n")}\n`),
   });
   await page.getByRole("button", { name: "Open theater" }).click();
-  await expect(page.getByText("Showing 24 of 60 names")).toBeVisible();
-  await expect(page.locator(".stage .figure")).toHaveCount(24);
+  // One moment, a 59-step chain: the scene draws its first 8 transfers and the 9 names they connect.
+  await expect(page.getByText("Showing 9 of 60 names and 8 of 59 records")).toBeVisible();
+  await expect(page.locator(".stage .figure")).toHaveCount(9);
   const panel = page.getByRole("complementary", { name: "Details" });
   await panel.getByLabel("Find a name").fill("P59");
   await panel.getByRole("button", { name: "P59" }).click();

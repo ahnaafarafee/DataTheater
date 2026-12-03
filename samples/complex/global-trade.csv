@@ -1,0 +1,1092 @@
+Year,Exporter,Importer,Containers,Route
+2022,Australia,India,2375,Rail
+2016,Portugal,Poland,4315,
+2020,Morocco,Vietnam,132,"Sea, then rail"
+2018,Brazil,Thailand,5221,"Sea, then rail"
+2016,Poland,Germany,3114,Transshipped via Singapore
+2025,Côte d'Ivoire,Spain,17458,"Sea, then rail"
+2024,Ethiopia,Australia,"5,238",Sea
+2018,Brazil,Germany,112,Second shipment
+2021,Poland,Australia,"1,433",Sea
+2016,Côte d'Ivoire,Malaysia,"2,718","Sea, then rail"
+2025,Malaysia,Netherlands,696,Air
+2023,Norway,Côte d'Ivoire,"6,870",Sea
+2024,Peru,Netherlands,1641,Rail
+2017,Chile,Ethiopia,7339,Transshipped via Singapore
+2017,Ghana,Chile,2042,
+2024,Ghana,Poland,2061,"Sea, then rail"
+2018,Spain,Poland,"10,626",Sea
+2019,Turkey,Canada,"3,315",
+2020,Australia,Germany,"5,741",Sea
+2025,Philippines,Kenya,21834,Rail
+2021,Bangladesh,Kenya,10171,Sea
+2021,Australia,Morocco,2615,Sea
+2014,Colombia,Brazil,6453,Rail
+2021,Bangladesh,Japan,3879,Sea
+2022,Côte d'Ivoire,Australia,"4,350",Rail
+2015,Turkey,Poland,568,Air
+2021,Turkey,Nigeria,9949,Sea
+2021,Chile,Ethiopia,6252,Rail
+2024,Nigeria,Sri Lanka,"11,471","Sea, then rail"
+2015,Norway,Côte d'Ivoire,10440,Rail
+2021,Canada,Vietnam,"3,270",Sea
+2021,Portugal,Ghana,3989,Transshipped via Singapore
+2019,Côte d'Ivoire,Peru,,"Sea, then rail"
+2016,South Korea,Colombia,3973,Sea
+2021,Côte d'Ivoire,Brazil,5611,"Sea, then rail"
+2019,Bangladesh,Morocco,7994,
+2023,Ethiopia,Germany,"1,083",Sea
+2019,Argentina,Kenya,7632,
+2015,Brazil,Poland,1424,
+2016,Netherlands,Sri Lanka,"6,985",
+2020,Ethiopia,Brazil,405,Sea
+2024,Philippines,Poland,4478,"Sea, then rail"
+2025,Ethiopia,Côte d'Ivoire,"8,386",Air
+2015,Australia,Argentina,"7,017",Air
+2019,Morocco,Mexico,4360,Air
+2025,Côte d'Ivoire,Brazil,5192,
+2018,Indonesia,Nigeria,"8,154",Rail
+2019,Canada,Vietnam,"4,278",Transshipped via Singapore
+2025,Peru,Philippines,"6,519","Sea, then rail"
+2025,Kenya,Netherlands,"2,587",Transshipped via Singapore
+2025,Ethiopia,Brazil,448,Sea
+2016,Colombia,Ethiopia,"8,630",Rail
+2019,Ethiopia,Egypt,4941,"Sea, then rail"
+2022,Côte d'Ivoire,Peru,45,Second shipment
+2020,Chile,Ethiopia,7835,Sea
+2016,Brazil,Sri Lanka,"1,877","Sea, then rail"
+2024,Peru,Philippines,6254,Sea
+2019,Japan,Bangladesh,"3,460",Sea
+2025,Brazil,Germany,7172,Rail
+2022,Nigeria,Sri Lanka,9625,Transshipped via Singapore
+2018,Mexico,Côte d'Ivoire,,
+2024,Brazil,Thailand,"4,735",
+2018,Brazil,Netherlands,"2,328",Rail
+2025,Malaysia,Brazil,2889,
+2017,Canada,India,"13,039",Sea
+2016,Poland,Germany,191,Second shipment
+2025,Ethiopia,Egypt,4650,Sea
+2022,Chile,Argentina,7342,Air
+2017,Bangladesh,Mexico,11268,
+2022,Bangladesh,Japan,4889,Air
+2018,Japan,Ethiopia,1969,Sea
+2025,Ghana,Poland,"1,898","Sea, then rail"
+2025,Colombia,Sri Lanka,3258,Sea
+2020,Philippines,Japan,"10,012",Air
+2016,Ghana,Poland,"3,064",Air
+2023,Bangladesh,Japan,"5,686",
+2016,India,Poland,"5,308",Sea
+2015,Ghana,Sri Lanka,3727,Sea
+2020,Kenya,Netherlands,"3,707",Rail
+2021,Chile,Sri Lanka,5487,Rail
+2018,Chile,Ethiopia,"6,542",Air
+2016,Philippines,Japan,8599,
+2021,India,Egypt,611,"Sea, then rail"
+2019,Indonesia,Argentina,"3,335",Rail
+2025,Norway,Portugal,827,Sea
+2022,Australia,Sri Lanka,"5,354","Sea, then rail"
+2021,Morocco,Vietnam,,Transshipped via Singapore
+2022,Thailand,Netherlands,"5,265",
+2016,Australia,Germany,,Sea
+2017,Egypt,Germany,"4,083",Air
+2018,Turkey,Poland,523,"Sea, then rail"
+2023,Thailand,Ethiopia,11236,Transshipped via Singapore
+2022,Mexico,Netherlands,"9,779","Sea, then rail"
+2022,Chile,Sri Lanka,"5,341",
+2020,Philippines,Kenya,14995,Rail
+2016,Portugal,Japan,,"Sea, then rail"
+2022,Brazil,Chile,2099,Transshipped via Singapore
+2024,Bangladesh,Kenya,"11,445",Air
+2017,Thailand,Mexico,"7,666",
+2023,Brazil,Thailand,4218,Air
+2018,Philippines,Poland,3994,Sea
+2020,Ghana,Kenya,"3,894",Transshipped via Singapore
+2016,Ethiopia,Côte d'Ivoire,7079,"Sea, then rail"
+2025,Ghana,Sri Lanka,"2,403","Sea, then rail"
+2018,Côte d'Ivoire,Spain,"6,375",Air
+2024,Peru,Morocco,185,Sea
+2014,Thailand,Ethiopia,,"Sea, then rail"
+2024,Chile,Côte d'Ivoire,217,
+2021,Japan,Ethiopia,"1,926",
+2019,Kenya,Malaysia,"3,755",Sea
+2025,Netherlands,Philippines,3755,Sea
+2022,Malaysia,Netherlands,871,
+2023,Australia,Canada,"3,112",Air
+2014,Netherlands,Indonesia,492,Air
+2020,Ghana,Netherlands,"4,492",Sea
+2018,Mexico,Netherlands,4632,Rail
+2025,Brazil,Ethiopia,7518,Sea
+2023,Brazil,Netherlands,184,Second shipment
+2021,Canada,Poland,"9,016",Sea
+2019,Vietnam,Australia,"4,559",Sea
+2025,Poland,Japan,10969,Sea
+2019,Sri Lanka,India,1656,Rail
+2020,Canada,India,9864,Sea
+2022,Ghana,Argentina,"2,941",Rail
+2020,Norway,Portugal,488,Transshipped via Singapore
+2019,Nigeria,Sri Lanka,10874,Sea
+2025,Kenya,Chile,"2,087",
+2014,Ghana,Netherlands,"6,487",Sea
+2015,Portugal,Japan,886,Sea
+2019,Mexico,South Korea,7631,
+2022,Sri Lanka,Vietnam,4556,Transshipped via Singapore
+2021,Ethiopia,Brazil,543,"Sea, then rail"
+2022,Ghana,Morocco,"6,018",Rail
+2020,Turkey,Nigeria,10329,
+2025,Portugal,Ghana,5289,Air
+2024,Thailand,Netherlands,"6,829",Sea
+2019,Morocco,Vietnam,127,Second shipment
+2018,Canada,Poland,5966,Rail
+2021,Spain,Poland,14432,"Sea, then rail"
+2021,Peru,Mexico,2843,
+2021,Portugal,Japan,"1,415",Rail
+2024,Vietnam,Australia,,Rail
+2025,Nigeria,Sri Lanka,13412,Sea
+2023,Colombia,Brazil,"7,261",
+2017,Netherlands,Sri Lanka,"5,251",
+2024,South Korea,Colombia,2996,"Sea, then rail"
+2021,Côte d'Ivoire,Peru,10573,Air
+2024,Mexico,South Korea,"8,949","Sea, then rail"
+2024,Canada,Vietnam,,"Sea, then rail"
+2025,Thailand,Japan,2388,
+2021,Norway,Japan,1442,Air
+2021,Kenya,Chile,,Air
+2022,Côte d'Ivoire,Malaysia,"5,493",Sea
+2019,Indonesia,Thailand,"5,844",Air
+2018,Côte d'Ivoire,Malaysia,3203,
+2016,Japan,Ghana,6962,Sea
+2023,Malaysia,South Korea,"5,858",
+2017,Ghana,Morocco,6368,"Sea, then rail"
+2015,Colombia,Brazil,"5,034",Air
+2024,Côte d'Ivoire,Peru,"14,632",
+2024,Côte d'Ivoire,Peru,255,Second shipment
+2025,Portugal,Japan,779,Rail
+2019,Argentina,Ethiopia,,Sea
+2020,Ghana,Sri Lanka,253,Second shipment
+2017,Australia,Germany,4791,Transshipped via Singapore
+2020,Chile,Sri Lanka,7356,Rail
+2023,Kenya,Netherlands,"3,546",Sea
+2015,Ghana,Poland,"2,995",Sea
+2018,Thailand,Colombia,10420,Air
+2020,Brazil,Germany,"4,649",Sea
+2024,Colombia,Sri Lanka,"4,602",Sea
+2024,Peru,Mexico,"4,219",Air
+2023,Turkey,Canada,4443,"Sea, then rail"
+2020,Norway,Japan,1697,Transshipped via Singapore
+2016,Norway,Côte d'Ivoire,"11,946",Sea
+2023,Mexico,Netherlands,7476,
+2019,Ghana,Thailand,2515,Sea
+2018,Mexico,South Korea,7279,Sea
+2024,Ghana,Kenya,3439,Transshipped via Singapore
+2018,Vietnam,Australia,"5,608",Rail
+2021,Philippines,Poland,"4,660",Rail
+2025,Australia,India,"2,930",Air
+2023,Malaysia,Netherlands,670,
+2025,Brazil,Chile,"2,566",Rail
+2016,Côte d'Ivoire,Australia,2731,Transshipped via Singapore
+2023,Spain,Poland,"13,610",Transshipped via Singapore
+2023,Kenya,Malaysia,5578,Transshipped via Singapore
+2024,Argentina,Bangladesh,820,Sea
+2015,South Korea,Colombia,3614,Sea
+2018,Ghana,Sri Lanka,"3,422",Air
+2014,Brazil,Poland,"1,732","Sea, then rail"
+2024,Ghana,Thailand,"2,982","Sea, then rail"
+2018,Colombia,Chile,2328,
+2020,Peru,Morocco,158,Transshipped via Singapore
+2018,Turkey,Brazil,,Transshipped via Singapore
+2024,Poland,Japan,13085,"Sea, then rail"
+2018,Philippines,Sri Lanka,"1,011",Air
+2025,Thailand,Ethiopia,"8,846",
+2025,Ghana,Morocco,"6,998",
+2024,Turkey,Poland,469,Air
+2022,Brazil,Ethiopia,7058,Rail
+2019,Poland,Japan,7054,
+2024,Australia,Sri Lanka,5940,
+2024,Malaysia,Peru,3945,Air
+2020,Colombia,Brazil,"5,705",
+2021,Colombia,Ethiopia,"11,328",
+2022,Spain,Poland,11176,Transshipped via Singapore
+2021,Mexico,Netherlands,7533,Transshipped via Singapore
+2018,Morocco,Mexico,"4,614",
+2021,Turkey,Canada,3635,Air
+2025,Norway,Colombia,2555,
+2019,Norway,Portugal,530,"Sea, then rail"
+2025,Argentina,Ethiopia,"3,112",Transshipped via Singapore
+2018,Norway,Portugal,756,"Sea, then rail"
+2024,Kenya,Netherlands,3668,Air
+2022,Netherlands,Egypt,8162,Transshipped via Singapore
+2024,Philippines,Japan,"14,412",Sea
+2022,Norway,Côte d'Ivoire,"5,715",Sea
+2024,Turkey,Canada,5171,"Sea, then rail"
+2024,Ethiopia,Egypt,4542,
+2025,Australia,Sri Lanka,"5,087",Sea
+2016,Indonesia,Argentina,"3,198",
+2024,Colombia,Ethiopia,"10,563",Rail
+2019,Ghana,Netherlands,"4,628","Sea, then rail"
+2020,Peru,Netherlands,1188,"Sea, then rail"
+2019,Poland,Kenya,"2,775",Rail
+2022,Poland,Japan,265,Second shipment
+2018,India,Poland,"6,492",Sea
+2019,Chile,Ethiopia,"6,278",Transshipped via Singapore
+2024,Côte d'Ivoire,Spain,13569,Sea
+2025,Japan,Ghana,388,Second shipment
+2020,Portugal,Poland,5379,
+2024,Norway,Côte d'Ivoire,"8,936",Sea
+2019,Turkey,Poland,705,Transshipped via Singapore
+2023,Netherlands,Sri Lanka,"4,253",Sea
+2019,Argentina,Nigeria,5092,Transshipped via Singapore
+2024,Sri Lanka,India,"1,420",
+2022,Canada,Vietnam,"4,252",Air
+2024,Poland,Kenya,"3,621",Transshipped via Singapore
+2024,Netherlands,Philippines,"4,349","Sea, then rail"
+2015,Thailand,Japan,"5,403","Sea, then rail"
+2024,Chile,Ghana,,
+2025,South Korea,Colombia,"2,804",Sea
+2016,Australia,Argentina,9053,
+2021,Bangladesh,Mexico,"13,648","Sea, then rail"
+2025,Ghana,Chile,2563,"Sea, then rail"
+2023,Poland,Japan,"10,662",Transshipped via Singapore
+2020,Malaysia,Peru,"7,125",Sea
+2016,Australia,Canada,"2,491",Air
+2025,Argentina,Mexico,297,Second shipment
+2020,Netherlands,Indonesia,470,
+2025,Thailand,Colombia,"6,780","Sea, then rail"
+2021,Poland,Turkey,"8,335",Transshipped via Singapore
+2022,Colombia,Ethiopia,10107,
+2022,Malaysia,Brazil,1237,Sea
+2023,Côte d'Ivoire,Malaysia,"4,206",
+2023,Canada,India,7574,
+2025,Indonesia,Thailand,5385,Air
+2024,Turkey,Nigeria,"7,134",Air
+2025,Philippines,Japan,"18,492",
+2019,Mexico,Côte d'Ivoire,4830,Sea
+2022,Norway,Portugal,591,Sea
+2019,Chile,Ghana,6095,Sea
+2022,Colombia,Chile,"1,976",Sea
+2022,Norway,Colombia,3573,Rail
+2020,Morocco,Mexico,3724,
+2020,Argentina,Mexico,738,"Sea, then rail"
+2016,Peru,Netherlands,"1,340",
+2014,Brazil,Chile,"1,816",
+2019,Ghana,Chile,"1,512",Transshipped via Singapore
+2021,Brazil,Sri Lanka,2517,Air
+2021,Morocco,Mexico,"2,688",Sea
+2021,Ghana,Thailand,2299,Sea
+2020,Argentina,Ethiopia,2450,Transshipped via Singapore
+2021,Ethiopia,Brazil,200,Second shipment
+2025,Portugal,Poland,6079,Transshipped via Singapore
+2025,Côte d'Ivoire,Australia,"4,791","Sea, then rail"
+2020,Ghana,Sri Lanka,3787,Sea
+2019,Ghana,Sri Lanka,81,Second shipment
+2019,Australia,Argentina,7047,Sea
+2014,Brazil,Thailand,5108,Transshipped via Singapore
+2024,Norway,Poland,"4,476",Transshipped via Singapore
+2019,Ghana,Sri Lanka,"2,819",
+2018,Peru,Mexico,"3,862",Sea
+2023,Brazil,Sri Lanka,"1,341",Transshipped via Singapore
+2021,Ethiopia,Germany,984,Transshipped via Singapore
+2020,Ghana,Poland,235,Second shipment
+2018,Colombia,Brazil,5627,"Sea, then rail"
+2021,Norway,Poland,"4,450",
+2023,South Korea,Egypt,4165,Sea
+2022,Ghana,Sri Lanka,3423,Air
+2018,Chile,Côte d'Ivoire,288,
+2025,Brazil,Netherlands,"3,721",Sea
+2025,Colombia,Chile,"3,530",Air
+2015,Turkey,Nigeria,"8,825",Transshipped via Singapore
+2019,Malaysia,Peru,7151,Sea
+2019,Brazil,Chile,1870,Transshipped via Singapore
+2021,Ghana,Kenya,2923,Air
+2019,Colombia,Chile,"1,919",Air
+2021,Colombia,Brazil,"6,426",Air
+2023,Turkey,Poland,402,Rail
+2023,Bangladesh,Kenya,8598,Transshipped via Singapore
+2017,Chile,Ghana,6952,
+2020,Thailand,Netherlands,6436,Rail
+2022,Australia,Morocco,"1,844",
+2019,Bangladesh,Mexico,"12,429",Sea
+2017,Brazil,Poland,2170,Sea
+2019,Malaysia,South Korea,"5,943",
+2020,Brazil,Sri Lanka,"3,372",Sea
+2018,Thailand,Japan,5803,
+2024,Morocco,Mexico,2133,"Sea, then rail"
+2019,Norway,Poland,4944,Air
+2021,Colombia,Chile,2572,Transshipped via Singapore
+2022,Australia,Canada,"3,346",Transshipped via Singapore
+2021,Thailand,Netherlands,5722,
+2020,Poland,Kenya,"3,730",
+2018,Malaysia,Brazil,1149,"Sea, then rail"
+2021,Ghana,Netherlands,"5,409",
+2023,Egypt,Germany,"6,496",Sea
+2015,Netherlands,Indonesia,602,Transshipped via Singapore
+2022,Vietnam,Morocco,"9,848",Sea
+2024,Malaysia,Brazil,"2,172",Air
+2014,Ghana,Morocco,"6,071",Air
+2021,Philippines,Sri Lanka,784,Sea
+2021,Brazil,Poland,5297,"Sea, then rail"
+2019,Thailand,Japan,4480,Air
+2020,Norway,Côte d'Ivoire,4963,
+2017,Indonesia,Argentina,"2,897",Air
+2017,Argentina,Bangladesh,"1,228",
+2022,Argentina,Mexico,,Rail
+2019,Peru,Philippines,"9,704",
+2015,Ghana,Netherlands,5105,Sea
+2019,Côte d'Ivoire,Brazil,"4,939",Air
+2024,Norway,Portugal,849,Sea
+2020,Brazil,Thailand,5881,Transshipped via Singapore
+2025,Indonesia,Argentina,2056,
+2020,Colombia,Chile,1909,Transshipped via Singapore
+2018,Ghana,Morocco,"6,185",Rail
+2018,Indonesia,Argentina,,Sea
+2023,Poland,Turkey,9172,Air
+2018,Australia,Argentina,"8,628",Sea
+2014,Portugal,Japan,728,
+2018,Poland,Kenya,2646,"Sea, then rail"
+2024,Canada,Poland,"5,535",Transshipped via Singapore
+2015,Thailand,Ethiopia,"5,659",
+2025,Netherlands,Egypt,15931,Sea
+2018,Argentina,Ethiopia,1955,Rail
+2020,Australia,Canada,3299,Transshipped via Singapore
+2025,Sri Lanka,Vietnam,"4,441",Sea
+2020,Ethiopia,Australia,5065,
+2016,Mexico,South Korea,373,Second shipment
+2019,Colombia,Brazil,4363,Transshipped via Singapore
+2020,Chile,Argentina,6909,Sea
+2021,Argentina,Mexico,805,Transshipped via Singapore
+2016,Argentina,Bangladesh,1152,Sea
+2019,Malaysia,Brazil,1345,Rail
+2022,Norway,Poland,"4,386",
+2025,Malaysia,Peru,"3,203",Rail
+2018,Argentina,Nigeria,"6,096",Rail
+2023,Brazil,Chile,2340,Air
+2023,South Korea,Colombia,3384,Sea
+2017,Vietnam,Morocco,"10,686",Sea
+2019,Morocco,Vietnam,153,
+2025,Ethiopia,Australia,"5,264",Sea
+2023,Bangladesh,Philippines,"10,640",
+2016,Chile,Ghana,"7,304",
+2024,Poland,Turkey,"8,228",Sea
+2022,Thailand,Mexico,20639,Rail
+2018,Portugal,Poland,"4,269",Rail
+2015,Norway,Netherlands,"9,419",
+2025,Bangladesh,Kenya,"8,315","Sea, then rail"
+2022,Philippines,Kenya,300,Second shipment
+2021,Bangladesh,Japan,167,Second shipment
+2025,Mexico,Côte d'Ivoire,"7,406","Sea, then rail"
+2016,Malaysia,Brazil,1614,"Sea, then rail"
+2023,Norway,Poland,"3,369",
+2022,Argentina,Bangladesh,916,Transshipped via Singapore
+2022,Thailand,Argentina,637,
+2023,Colombia,Ethiopia,"8,891",Sea
+2022,Vietnam,Poland,5626,
+2018,Ethiopia,Brazil,490,"Sea, then rail"
+2025,Japan,Ethiopia,1281,"Sea, then rail"
+2020,Brazil,Chile,,"Sea, then rail"
+2014,Indonesia,Argentina,2843,
+2016,Turkey,Nigeria,"9,305",
+2025,Vietnam,Australia,"4,392",Sea
+2017,Brazil,Thailand,4619,Sea
+2022,Philippines,Sri Lanka,,
+2022,Portugal,Indonesia,641,Air
+2025,Poland,Australia,"1,413",
+2018,Ghana,Kenya,4046,"Sea, then rail"
+2022,Vietnam,Egypt,"9,417",
+2017,Philippines,Poland,3231,
+2020,Mexico,Côte d'Ivoire,"4,839","Sea, then rail"
+2025,Japan,Bangladesh,"5,100",Rail
+2018,Ethiopia,Côte d'Ivoire,"6,080","Sea, then rail"
+2015,Australia,Egypt,"4,549",Sea
+2021,Netherlands,Philippines,3714,
+2014,Chile,Côte d'Ivoire,423,
+2019,Philippines,Japan,"8,058",Sea
+2025,Thailand,Colombia,73,Second shipment
+2023,Malaysia,Brazil,49,Second shipment
+2022,Canada,Philippines,10439,Transshipped via Singapore
+2023,Norway,Portugal,742,
+2020,Thailand,Japan,"5,469",Air
+2016,Egypt,Germany,"3,595",Sea
+2017,Argentina,Sri Lanka,"3,388",
+2022,Bangladesh,Philippines,"8,150",Sea
+2023,Bangladesh,Mexico,"9,499",Sea
+2019,Chile,Argentina,6778,Sea
+2021,Sri Lanka,Ethiopia,"4,869",Transshipped via Singapore
+2022,Portugal,Ghana,"4,246",Transshipped via Singapore
+2021,Kenya,Chile,26,Second shipment
+2023,Argentina,Bangladesh,738,
+2021,Kenya,Netherlands,2942,"Sea, then rail"
+2021,South Korea,Colombia,4343,Rail
+2022,Colombia,Brazil,6544,Rail
+2024,Netherlands,Sri Lanka,"4,049",
+2020,Sri Lanka,India,1809,"Sea, then rail"
+2021,Norway,Netherlands,174,Second shipment
+2023,Sri Lanka,Ethiopia,5081,
+2023,Côte d'Ivoire,Brazil,"4,087",Air
+2019,Côte d'Ivoire,Malaysia,"4,134",Sea
+2017,Ghana,Kenya,5196,Sea
+2024,Indonesia,Thailand,6428,
+2016,Norway,Netherlands,,Sea
+2023,Australia,India,"2,945",
+2024,Mexico,Côte d'Ivoire,"5,708",Sea
+2024,Chile,Ethiopia,"8,402",Transshipped via Singapore
+2022,Brazil,Netherlands,"3,107",Rail
+2017,Ghana,Netherlands,4730,Sea
+2020,South Korea,Nigeria,3698,Rail
+2018,Brazil,Sri Lanka,2135,Sea
+2022,South Korea,Nigeria,"3,543",Rail
+2021,Philippines,Mexico,676,"Sea, then rail"
+2021,Indonesia,Argentina,"2,813",Rail
+2020,Argentina,Nigeria,4259,Sea
+2023,Argentina,Sri Lanka,2279,Air
+2025,Kenya,Chile,245,Second shipment
+2016,Thailand,Japan,4721,"Sea, then rail"
+2014,Bangladesh,Morocco,172,Second shipment
+2019,Egypt,Germany,4504,"Sea, then rail"
+2024,Ghana,Morocco,"6,277",Sea
+2024,Brazil,Germany,6098,
+2024,Canada,Thailand,"12,243","Sea, then rail"
+2019,Japan,Ghana,5386,
+2025,Norway,Japan,"3,232",Sea
+2021,Japan,Ghana,4835,
+2016,Australia,Sri Lanka,4255,Sea
+2023,Ghana,Thailand,180,Second shipment
+2021,Poland,Kenya,2624,Rail
+2019,Philippines,Mexico,676,Air
+2023,Ghana,Poland,"1,974",Rail
+2016,Australia,Morocco,3550,Sea
+2018,Argentina,Kenya,6205,Air
+2019,Ghana,Morocco,"8,131",Sea
+2019,Ghana,Kenya,3327,
+2024,Norway,Colombia,"2,601",Sea
+2021,Ghana,Morocco,6756,"Sea, then rail"
+2023,Ghana,Argentina,"3,452","Sea, then rail"
+2016,Canada,India,10744,Rail
+2014,Colombia,Chile,3045,"Sea, then rail"
+2015,Chile,Côte d'Ivoire,339,"Sea, then rail"
+2021,Ethiopia,Côte d'Ivoire,"5,693",
+2022,Peru,Morocco,216,
+2021,Peru,Morocco,165,Rail
+2024,Brazil,Ethiopia,"6,247",Sea
+2023,Spain,Morocco,"3,584",Rail
+2020,Kenya,Chile,1965,Sea
+2016,Chile,Côte d'Ivoire,385,Sea
+2017,Brazil,Germany,,Sea
+2024,Australia,Argentina,"8,360",Rail
+2017,Vietnam,Egypt,8743,Transshipped via Singapore
+2021,Australia,Sri Lanka,,"Sea, then rail"
+2016,Thailand,Colombia,185,Second shipment
+2025,Poland,Turkey,8243,
+2019,Netherlands,Indonesia,478,Rail
+2023,Chile,Argentina,"5,806",
+2017,Turkey,Nigeria,"12,323",Transshipped via Singapore
+2018,Turkey,Canada,2901,Rail
+2020,Japan,Ghana,"4,429",Transshipped via Singapore
+2019,Canada,Poland,"6,973",Rail
+2018,Côte d'Ivoire,Australia,"3,399",
+2021,Ghana,Canada,"3,692",Transshipped via Singapore
+2024,Portugal,Ghana,4300,
+2019,Argentina,Bangladesh,"1,161",
+2019,Bangladesh,Philippines,6429,
+2023,Mexico,Côte d'Ivoire,7039,"Sea, then rail"
+2022,Turkey,Poland,529,Sea
+2021,South Korea,Egypt,4233,Rail
+2022,Indonesia,Nigeria,8079,Sea
+2019,Canada,India,"8,038",
+2024,South Korea,Nigeria,"2,765",Sea
+2014,Brazil,Germany,5030,
+2020,Ethiopia,Côte d'Ivoire,5477,Rail
+2022,Egypt,Germany,"5,670",Rail
+2021,Turkey,Poland,709,Air
+2017,Ghana,Poland,2875,"Sea, then rail"
+2023,Philippines,Mexico,488,
+2024,Portugal,Japan,885,"Sea, then rail"
+2024,Japan,Bangladesh,4843,Sea
+2023,Philippines,Kenya,17149,Sea
+2017,India,Poland,"6,603",Air
+2021,Portugal,Morocco,"1,779",Rail
+2018,Netherlands,Sri Lanka,"4,328",Transshipped via Singapore
+2016,Kenya,Malaysia,3656,Air
+2023,Japan,Ghana,"4,031",
+2022,Brazil,Poland,"5,905",
+2022,Mexico,South Korea,10924,
+2024,Ghana,Canada,4346,
+2021,Indonesia,Thailand,7008,Sea
+2021,India,Poland,"7,519","Sea, then rail"
+2022,Peru,Mexico,"3,435",Air
+2020,Brazil,Poland,"4,798",Transshipped via Singapore
+2021,Ghana,Chile,"2,241",Rail
+2022,Norway,Japan,"1,857",
+2017,Vietnam,Australia,"4,283",Transshipped via Singapore
+2018,Peru,Morocco,129,"Sea, then rail"
+2021,Argentina,Nigeria,"3,809",
+2022,Ethiopia,Brazil,634,
+2021,Peru,Netherlands,961,
+2025,Norway,Netherlands,5445,Air
+2020,Canada,Poland,"7,258",
+2021,Netherlands,Indonesia,334,"Sea, then rail"
+2022,India,Poland,8041,
+2022,Ethiopia,Germany,"1,183",Sea
+2019,Kenya,Netherlands,"3,009",Sea
+2024,Argentina,Sri Lanka,2002,Sea
+2019,Brazil,Germany,"3,706","Sea, then rail"
+2020,Thailand,Ethiopia,"15,710",Sea
+2019,Ethiopia,Côte d'Ivoire,"7,138",Sea
+2023,Argentina,Mexico,,Rail
+2018,Philippines,Kenya,10249,
+2025,Ghana,Argentina,2512,
+2025,Kenya,Mexico,320,Sea
+2023,Philippines,Japan,"11,360",Sea
+2024,Egypt,Germany,"6,418",Sea
+2019,Ghana,Poland,"1,664",
+2023,Indonesia,Nigeria,"8,172","Sea, then rail"
+2021,Norway,Portugal,545,Rail
+2023,Thailand,Netherlands,"6,515",Air
+2023,Kenya,Mexico,328,Sea
+2015,Japan,Ethiopia,1990,
+2023,Netherlands,Indonesia,370,Sea
+2021,Mexico,South Korea,8512,Air
+2021,Netherlands,Sri Lanka,3473,Sea
+2020,Argentina,Bangladesh,1134,Transshipped via Singapore
+2023,Philippines,Japan,239,Second shipment
+2017,South Korea,Colombia,5273,
+2023,Argentina,Ethiopia,2978,Rail
+2025,Philippines,Sri Lanka,478,Transshipped via Singapore
+2023,Portugal,Morocco,"2,175",Rail
+2018,Poland,Germany,"1,871",
+2016,Colombia,Chile,"2,119",
+2018,Portugal,Japan,"1,009",Rail
+2021,Brazil,Germany,,Transshipped via Singapore
+2024,Portugal,Poland,5310,Transshipped via Singapore
+2025,Côte d'Ivoire,Malaysia,5563,
+2014,Japan,Ghana,"5,088",Air
+2023,Portugal,Poland,"6,606",Transshipped via Singapore
+2020,India,Poland,6359,Sea
+2014,Turkey,Brazil,6042,Rail
+2025,Australia,Morocco,1109,
+2022,Netherlands,Sri Lanka,"3,503",Transshipped via Singapore
+2021,Brazil,Thailand,4506,
+2020,Australia,Argentina,"8,309",Sea
+2023,Côte d'Ivoire,Spain,"13,000","Sea, then rail"
+2020,Bangladesh,Philippines,142,Second shipment
+2020,Indonesia,Thailand,5817,
+2023,Netherlands,Philippines,4627,
+2023,Norway,Netherlands,4110,Sea
+2019,Thailand,Argentina,921,
+2022,Poland,Japan,12334,Sea
+2022,Canada,Thailand,"9,632","Sea, then rail"
+2024,Netherlands,Indonesia,481,Sea
+2022,Colombia,Sri Lanka,6347,Sea
+2022,Ethiopia,Australia,4727,
+2018,Australia,Sri Lanka,3981,Sea
+2019,Peru,Netherlands,93,Second shipment
+2018,Côte d'Ivoire,Peru,"8,292",
+2020,Ghana,Thailand,"1,777",Rail
+2020,Peru,Philippines,"8,549",Sea
+2024,Malaysia,South Korea,"5,557",Rail
+2017,Norway,Netherlands,7068,Air
+2022,Australia,Germany,5086,Rail
+2022,Australia,Egypt,"7,423",Rail
+2020,Côte d'Ivoire,Malaysia,"4,356",Sea
+2025,Thailand,Mexico,"43,350","Sea, then rail"
+2022,India,Egypt,769,
+2015,Argentina,Bangladesh,"1,115",Air
+2014,Argentina,Bangladesh,1560,Sea
+2020,Portugal,Indonesia,668,Sea
+2019,South Korea,Nigeria,5112,Sea
+2025,Vietnam,Morocco,5806,
+2015,Brazil,Netherlands,"4,516",
+2024,Brazil,Netherlands,"3,140","Sea, then rail"
+2018,Nigeria,Sri Lanka,8190,Rail
+2019,Philippines,Kenya,"12,414",Air
+2019,Thailand,Ethiopia,12816,Transshipped via Singapore
+2019,Kenya,Mexico,251,Rail
+2020,Canada,Thailand,293,Second shipment
+2023,Ghana,Thailand,"2,359",
+2017,Australia,Argentina,"8,307",Sea
+2018,Vietnam,Egypt,"6,774",Air
+2024,Australia,Morocco,"1,395",
+2018,Ghana,Poland,"2,235",
+2024,Ghana,Morocco,37,Second shipment
+2024,India,Egypt,1120,Sea
+2020,Thailand,Colombia,"7,018",Transshipped via Singapore
+2023,Poland,Turkey,11,Second shipment
+2021,Ghana,Sri Lanka,"3,158",
+2025,Mexico,South Korea,"9,415","Sea, then rail"
+2021,Canada,Thailand,9938,Sea
+2019,South Korea,Colombia,4469,Sea
+2019,Côte d'Ivoire,Australia,"3,297",Sea
+2019,Colombia,Ethiopia,12864,Air
+2021,Nigeria,Sri Lanka,8829,Rail
+2018,Norway,Netherlands,7155,Sea
+2021,Philippines,Kenya,16692,Sea
+2017,Ghana,Sri Lanka,"2,882",Rail
+2018,Kenya,Netherlands,2759,
+2022,Malaysia,South Korea,8128,Rail
+2022,Portugal,Japan,"1,252",Sea
+2020,Chile,Côte d'Ivoire,252,Sea
+2016,Argentina,Sri Lanka,"3,684",Transshipped via Singapore
+2024,Spain,Morocco,"3,615",Rail
+2019,Poland,Turkey,"9,770",Sea
+2015,Colombia,Chile,"2,862",
+2015,Thailand,Mexico,6858,"Sea, then rail"
+2025,India,Egypt,"1,138",
+2022,Indonesia,Thailand,"6,125",Sea
+2025,South Korea,Egypt,4310,Transshipped via Singapore
+2020,Ghana,Chile,1713,Sea
+2024,Côte d'Ivoire,Brazil,4254,
+2016,Mexico,Côte d'Ivoire,6664,"Sea, then rail"
+2017,Kenya,Netherlands,"2,805",Transshipped via Singapore
+2023,Vietnam,Poland,4593,
+2023,Australia,Morocco,1366,
+2018,Chile,Côte d'Ivoire,140,Second shipment
+2024,Bangladesh,Morocco,283,Second shipment
+2024,Canada,India,6254,Air
+2019,Ethiopia,Brazil,407,Sea
+2019,Vietnam,Morocco,11291,Rail
+2018,Turkey,Nigeria,12222,Transshipped via Singapore
+2020,Brazil,Netherlands,"3,127",Transshipped via Singapore
+2017,Philippines,Japan,9917,Sea
+2020,Vietnam,Morocco,8066,Sea
+2018,Canada,India,"10,519",Rail
+2024,Kenya,Mexico,260,Sea
+2015,Vietnam,Morocco,"10,420",Transshipped via Singapore
+2024,Colombia,Chile,"3,216",
+2024,Australia,Canada,2727,Air
+2020,Mexico,Netherlands,6746,Rail
+2023,Portugal,Indonesia,604,Sea
+2025,Brazil,Poland,"5,610",Sea
+2022,South Korea,Egypt,3656,Rail
+2020,Indonesia,Argentina,3988,Sea
+2021,Vietnam,Poland,"5,470",Sea
+2017,Japan,Ethiopia,"1,481",Rail
+2020,Portugal,Ghana,"3,577",Sea
+2016,Japan,Ethiopia,"1,487",Air
+2018,Canada,Vietnam,"3,944",Transshipped via Singapore
+2018,Malaysia,Peru,8972,
+2022,Thailand,Colombia,"7,806",Air
+2020,Netherlands,Philippines,3451,Rail
+2019,Bangladesh,Japan,4047,
+2015,Kenya,Netherlands,"3,623",Sea
+2022,Morocco,Mexico,2903,Sea
+2024,Brazil,Chile,2692,Sea
+2020,Egypt,Germany,"4,418","Sea, then rail"
+2024,Kenya,Malaysia,4100,"Sea, then rail"
+2016,Vietnam,Morocco,12954,"Sea, then rail"
+2023,Norway,Japan,"2,420",
+2019,Vietnam,Egypt,,"Sea, then rail"
+2020,Côte d'Ivoire,Brazil,4703,Rail
+2024,Brazil,Sri Lanka,353,Second shipment
+2018,South Korea,Colombia,108,Second shipment
+2025,Ghana,Canada,"5,532",
+2023,Sri Lanka,India,1184,Rail
+2023,Peru,Netherlands,"1,585",Rail
+2021,Malaysia,Netherlands,"1,196",
+2021,Kenya,Malaysia,"4,770",
+2017,Canada,Vietnam,"4,518",Sea
+2017,Australia,Canada,"2,461",Sea
+2022,Poland,Germany,2044,
+2022,Ethiopia,Côte d'Ivoire,"7,295",Sea
+2021,Chile,Ghana,"10,258",Transshipped via Singapore
+2016,Mexico,South Korea,8689,Rail
+2022,Philippines,Mexico,675,
+2023,Argentina,Kenya,"6,864",Rail
+2024,Ethiopia,Côte d'Ivoire,"6,304",
+2021,Kenya,Mexico,327,
+2023,Philippines,Poland,4155,Rail
+2016,Bangladesh,Mexico,9586,Air
+2025,Kenya,Malaysia,"4,547",Transshipped via Singapore
+2018,Kenya,Chile,44,Second shipment
+2017,Kenya,Chile,1255,Sea
+2022,Philippines,Kenya,21752,"Sea, then rail"
+2023,Kenya,Chile,1705,
+2019,Chile,Côte d'Ivoire,300,Air
+2023,Japan,Ethiopia,"1,196",Sea
+2017,Australia,Morocco,3543,Sea
+2025,Morocco,Vietnam,279,Air
+2024,Chile,Sri Lanka,4865,
+2024,Morocco,Vietnam,209,Sea
+2023,Peru,Mexico,3457,"Sea, then rail"
+2020,Japan,Ethiopia,1887,Air
+2019,Norway,Netherlands,"5,218",
+2025,Portugal,Morocco,"2,758",
+2014,Sri Lanka,Vietnam,3030,Transshipped via Singapore
+2025,Canada,India,"6,020",Sea
+2020,Chile,Côte d'Ivoire,218,Second shipment
+2020,India,Egypt,719,Air
+2019,Brazil,Sri Lanka,2733,"Sea, then rail"
+2019,Norway,Colombia,"3,640",
+2023,Ethiopia,Egypt,"6,451",Transshipped via Singapore
+2023,Canada,Poland,"7,345","Sea, then rail"
+2015,Côte d'Ivoire,Australia,"3,007",Sea
+2015,Bangladesh,Morocco,"6,418",Transshipped via Singapore
+2021,Norway,Colombia,4857,
+2021,Portugal,Indonesia,802,
+2015,Japan,Ghana,"6,149",
+2024,Bangladesh,Morocco,12980,
+2018,Vietnam,Morocco,9620,Rail
+2018,Norway,Côte d'Ivoire,"9,009",Sea
+2018,Ghana,Chile,"2,043",Air
+2018,Kenya,Malaysia,"4,689",Sea
+2022,Canada,Vietnam,213,Second shipment
+2020,Côte d'Ivoire,Peru,13599,Sea
+2022,Mexico,Côte d'Ivoire,"6,242",Air
+2025,Sri Lanka,Ethiopia,"6,803",
+2024,Argentina,Nigeria,"3,686","Sea, then rail"
+2024,Ghana,Netherlands,"8,816",Sea
+2017,Brazil,Netherlands,2596,Air
+2021,Argentina,Kenya,"9,912",
+2016,Bangladesh,Morocco,"6,079",
+2020,Indonesia,Nigeria,6161,Sea
+2019,Argentina,Sri Lanka,"3,152",Air
+2015,Brazil,Thailand,"5,627","Sea, then rail"
+2020,Vietnam,Australia,"5,056",Transshipped via Singapore
+2023,Australia,Sri Lanka,"4,425",Sea
+2021,Poland,Japan,"9,386",Air
+2023,Colombia,Chile,2409,Rail
+2022,Sri Lanka,India,1334,"Sea, then rail"
+2020,Philippines,Poland,"5,535",
+2018,Japan,Ghana,"7,253","Sea, then rail"
+2016,Kenya,Netherlands,2544,
+2019,Indonesia,Nigeria,7331,
+2019,Sri Lanka,Vietnam,"3,314",Air
+2024,Indonesia,Argentina,2599,"Sea, then rail"
+2021,Spain,Morocco,2826,Rail
+2016,Thailand,Mexico,"9,211","Sea, then rail"
+2025,Peru,Mexico,"4,419",Sea
+2018,Colombia,Ethiopia,9699,
+2019,Netherlands,Philippines,"2,972",Sea
+2021,Poland,Germany,1586,Transshipped via Singapore
+2024,Philippines,Kenya,"19,751",Sea
+2024,Canada,Philippines,"10,838",Transshipped via Singapore
+2018,Chile,Sri Lanka,"6,482",Air
+2024,Argentina,Kenya,5423,Air
+2024,Australia,Egypt,5862,
+2021,Malaysia,Peru,"5,922",
+2018,Australia,Egypt,7082,
+2025,Australia,Argentina,"8,581","Sea, then rail"
+2022,Bangladesh,Japan,65,Second shipment
+2020,Canada,Philippines,"7,405",Air
+2018,Netherlands,Indonesia,459,Transshipped via Singapore
+2019,India,Poland,5862,Sea
+2016,Philippines,Poland,"4,431",Transshipped via Singapore
+2018,Brazil,Chile,2313,"Sea, then rail"
+2020,Australia,Sri Lanka,"5,291",Air
+2020,Ghana,Argentina,3393,
+2022,Argentina,Kenya,7986,Rail
+2023,Australia,Argentina,"6,551",Rail
+2025,Spain,Poland,"15,868",
+2024,Philippines,Mexico,554,Sea
+2024,India,Poland,6842,
+2025,Peru,Morocco,167,
+2022,Spain,Morocco,"2,785",
+2021,Peru,Philippines,7089,
+2017,Turkey,Poland,574,Transshipped via Singapore
+2024,Thailand,Colombia,6007,"Sea, then rail"
+2020,Sri Lanka,Vietnam,4142,
+2016,Thailand,Colombia,,Rail
+2019,Norway,Côte d'Ivoire,6657,"Sea, then rail"
+2017,Philippines,Mexico,659,Transshipped via Singapore
+2017,Mexico,South Korea,9862,Rail
+2016,Côte d'Ivoire,Spain,5314,
+2020,Colombia,Ethiopia,"13,666",Rail
+2018,Thailand,Japan,96,Second shipment
+2021,Côte d'Ivoire,Spain,8115,
+2018,Philippines,Mexico,196,Second shipment
+2025,Bangladesh,Philippines,10345,Rail
+2025,Turkey,Canada,"6,094",Rail
+2021,Japan,Bangladesh,4224,Sea
+2018,Indonesia,Thailand,"5,520","Sea, then rail"
+2023,Poland,Kenya,2714,Sea
+2021,Ghana,Poland,"1,615",Air
+2022,Canada,India,"9,370",Air
+2025,Australia,Egypt,7354,Air
+2022,Netherlands,Indonesia,368,"Sea, then rail"
+2022,Chile,Ethiopia,"6,955",Sea
+2020,Norway,Netherlands,6546,Rail
+2018,Spain,Poland,345,Second shipment
+2023,Bangladesh,Morocco,11757,
+2024,Indonesia,Nigeria,8035,Air
+2025,Poland,Kenya,3384,Sea
+2021,Australia,Canada,3115,Sea
+2019,Philippines,Sri Lanka,1028,Rail
+2019,Canada,Philippines,6522,Sea
+2019,Spain,Poland,"12,172",Sea
+2021,Canada,Philippines,"8,060","Sea, then rail"
+2025,Portugal,Indonesia,956,Sea
+2019,Brazil,Thailand,"6,592",Transshipped via Singapore
+2017,Côte d'Ivoire,Peru,"8,282",Sea
+2021,Norway,Netherlands,"6,285",Sea
+2023,Côte d'Ivoire,Australia,"4,208",Transshipped via Singapore
+2017,Japan,Ghana,"8,809","Sea, then rail"
+2024,Portugal,Indonesia,,Sea
+2022,Chile,Côte d'Ivoire,231,Sea
+2024,Thailand,Argentina,826,Transshipped via Singapore
+2021,Mexico,Côte d'Ivoire,6027,Rail
+2024,Poland,Germany,2570,Transshipped via Singapore
+2023,Chile,Sri Lanka,,"Sea, then rail"
+2016,Peru,Morocco,122,
+2024,Ethiopia,Australia,205,Second shipment
+2024,Portugal,Morocco,"2,515",
+2023,Turkey,Brazil,,Transshipped via Singapore
+2025,Bangladesh,Japan,6752,Air
+2017,Thailand,Ethiopia,"7,219",Rail
+2017,Malaysia,Brazil,1204,Sea
+2019,Peru,Netherlands,"1,167","Sea, then rail"
+2016,Mexico,Netherlands,3986,Rail
+2024,Bangladesh,Mexico,,
+2019,Peru,Mexico,3639,Sea
+2020,Thailand,Argentina,857,Sea
+2020,Thailand,Mexico,256,Second shipment
+2022,Japan,Bangladesh,4941,Sea
+2017,Netherlands,Philippines,3171,Air
+2020,Peru,Mexico,,
+2022,Vietnam,Australia,"5,162",
+2019,Poland,Germany,1499,"Sea, then rail"
+2022,Ghana,Netherlands,5978,
+2023,Philippines,Sri Lanka,486,Sea
+2025,Chile,Sri Lanka,"5,488","Sea, then rail"
+2016,Ghana,Netherlands,"5,883",Rail
+2021,Portugal,Poland,5831,"Sea, then rail"
+2023,Morocco,Vietnam,216,
+2018,Australia,Canada,"2,606",Transshipped via Singapore
+2019,Turkey,Brazil,4876,Sea
+2023,Portugal,Ghana,3425,Sea
+2022,Netherlands,Philippines,"3,601",Sea
+2024,Turkey,Brazil,"7,250",Air
+2021,Bangladesh,Morocco,"12,803","Sea, then rail"
+2022,Portugal,Ghana,55,Second shipment
+2021,Turkey,Brazil,4848,
+2025,Canada,Philippines,10198,Transshipped via Singapore
+2022,Brazil,Germany,5054,Sea
+2019,Brazil,Poland,"3,743",Rail
+2022,Peru,Netherlands,"1,194",Sea
+2025,Indonesia,Nigeria,7292,"Sea, then rail"
+2025,Argentina,Kenya,"5,248",Air
+2020,Bangladesh,Morocco,9980,Sea
+2019,Australia,Germany,4915,Transshipped via Singapore
+2019,Chile,Sri Lanka,6916,"Sea, then rail"
+2025,Argentina,Mexico,415,Sea
+2017,Côte d'Ivoire,Australia,3398,Sea
+2023,India,Egypt,938,"Sea, then rail"
+2021,Vietnam,Egypt,9111,Sea
+2024,Bangladesh,Philippines,"10,489",Sea
+2025,Sri Lanka,India,340,Second shipment
+2022,Chile,Côte d'Ivoire,234,Second shipment
+2019,Portugal,Japan,924,Transshipped via Singapore
+2022,Norway,Netherlands,5147,
+2018,Bangladesh,Mexico,12063,Sea
+2024,Thailand,Mexico,33732,Sea
+2018,Norway,Japan,1896,
+2019,Netherlands,Sri Lanka,3815,
+2021,Norway,Côte d'Ivoire,4804,Transshipped via Singapore
+2018,Argentina,Bangladesh,"1,630","Sea, then rail"
+2024,Brazil,Sri Lanka,963,"Sea, then rail"
+2025,Turkey,Poland,596,Sea
+2019,Côte d'Ivoire,Spain,7651,Sea
+2022,Kenya,Mexico,391,"Sea, then rail"
+2023,India,Poland,"6,492",
+2020,Bangladesh,Philippines,"7,118",Rail
+2016,Brazil,Poland,340,Second shipment
+2022,Brazil,Sri Lanka,1829,"Sea, then rail"
+2023,Canada,Vietnam,3908,Transshipped via Singapore
+2022,Kenya,Chile,"1,575",Sea
+2025,Poland,Germany,3090,
+2021,Thailand,Mexico,17538,Transshipped via Singapore
+2020,Canada,Thailand,7599,Sea
+2023,Ghana,Netherlands,6744,Sea
+2025,Argentina,Nigeria,"4,948",Sea
+2018,Japan,Bangladesh,"4,842",Sea
+2025,Vietnam,Egypt,11204,Air
+2025,Norway,Côte d'Ivoire,"10,040",Sea
+2020,Ghana,Morocco,"5,956",Air
+2017,Côte d'Ivoire,Malaysia,"3,270",Rail
+2024,Sri Lanka,Ethiopia,5221,Rail
+2016,Brazil,Germany,3631,Transshipped via Singapore
+2022,Canada,Poland,8104,
+2018,Sri Lanka,Vietnam,"2,684",Air
+2022,Japan,Ethiopia,"1,498",Sea
+2020,Chile,Ghana,8148,Air
+2018,Thailand,Ethiopia,"9,604",Sea
+2023,Malaysia,Peru,"3,945",Sea
+2024,Netherlands,Egypt,"12,071",Sea
+2020,Portugal,Japan,1101,
+2023,Brazil,Germany,"4,758",Sea
+2023,Indonesia,Thailand,7739,
+2020,Philippines,Mexico,511,Sea
+2025,Sri Lanka,India,"1,250",Air
+2018,Philippines,Mexico,797,Air
+2025,Netherlands,Sri Lanka,"3,244",Sea
+2025,Vietnam,Poland,,Sea
+2015,Australia,Germany,5166,"Sea, then rail"
+2017,Australia,Egypt,"5,779",Rail
+2022,Argentina,Nigeria,3111,Air
+2024,Chile,Argentina,4160,
+2020,Poland,Japan,"7,081","Sea, then rail"
+2025,Canada,Thailand,10796,
+2025,Norway,Poland,5986,"Sea, then rail"
+2015,Ethiopia,Côte d'Ivoire,"5,412",Transshipped via Singapore
+2017,Mexico,Netherlands,5287,
+2020,Ethiopia,Germany,1090,
+2020,Thailand,Mexico,13278,Rail
+2014,Bangladesh,Morocco,5448,
+2021,Vietnam,Australia,4567,
+2022,Bangladesh,Mexico,"12,104",Sea
+2020,Turkey,Brazil,5372,Sea
+2024,Ghana,Argentina,2661,Sea
+2015,Mexico,Côte d'Ivoire,"5,415",Air
+2015,India,Poland,"4,353",Transshipped via Singapore
+2022,Thailand,Japan,4336,"Sea, then rail"
+2016,Brazil,Netherlands,3466,Sea
+2023,Brazil,Netherlands,4118,Sea
+2024,Poland,Australia,1887,Transshipped via Singapore
+2019,Vietnam,Poland,6449,
+2021,Philippines,Japan,13219,
+2017,Mexico,Côte d'Ivoire,"5,642",Sea
+2024,Vietnam,Egypt,"12,358","Sea, then rail"
+2022,Philippines,Japan,10647,
+2020,Argentina,Sri Lanka,2411,Rail
+2025,Morocco,Mexico,"2,805",Sea
+2022,Ghana,Chile,2188,Rail
+2018,Morocco,Vietnam,157,
+2017,Poland,Kenya,"3,458","Sea, then rail"
+2018,South Korea,Colombia,"3,883",Sea
+2023,Thailand,Argentina,614,Sea
+2021,Chile,Argentina,6271,
+2023,Canada,Thailand,12824,
+2017,Chile,Côte d'Ivoire,287,Rail
+2020,Turkey,Poland,588,Transshipped via Singapore
+2023,Chile,Côte d'Ivoire,198,Rail
+2022,Japan,Ghana,4847,
+2015,Brazil,Chile,2241,Transshipped via Singapore
+2018,Chile,Argentina,"6,524",
+2021,Bangladesh,Mexico,99,Second shipment
+2025,Mexico,Netherlands,6603,Sea
+2020,Kenya,Malaysia,4197,
+2019,Philippines,Poland,"4,235",Sea
+2018,Bangladesh,Morocco,"6,339",
+2020,Nigeria,Sri Lanka,"11,756",Rail
+2020,Vietnam,Egypt,"6,754",Transshipped via Singapore
+2017,Argentina,Kenya,5243,Sea
+2016,Brazil,Poland,"1,806",Transshipped via Singapore
+2016,Australia,Egypt,5904,"Sea, then rail"
+2021,Malaysia,South Korea,7823,Sea
+2021,Australia,Argentina,"8,445",
+2023,Portugal,Japan,1116,"Sea, then rail"
+2025,Japan,Ghana,4486,"Sea, then rail"
+2018,Philippines,Japan,8424,
+2020,Bangladesh,Mexico,"16,386","Sea, then rail"
+2022,Poland,Turkey,10048,Rail
+2023,Thailand,Japan,"3,122",Rail
+2020,Ghana,Poland,"2,030",Air
+2019,Mexico,Netherlands,"5,801",Air
+2019,India,Poland,301,Second shipment
+2017,Indonesia,Nigeria,8995,Sea
+2023,Vietnam,Morocco,"8,807",Rail
+2021,Sri Lanka,India,"1,728",
+2023,Spain,Morocco,253,Second shipment
+2024,Ghana,Chile,"2,180","Sea, then rail"
+2017,Thailand,Colombia,"9,095",
+2015,Argentina,Kenya,"4,204",Rail
+2021,Thailand,Japan,"5,925",
+2020,Vietnam,Poland,7050,"Sea, then rail"
+2018,Argentina,Sri Lanka,2517,Sea
+2025,Ghana,Kenya,"3,572",Air
+2024,Côte d'Ivoire,Australia,4828,Air
+2019,Thailand,Colombia,"7,456",Air
+2024,Colombia,Brazil,9438,
+2017,Colombia,Brazil,,Rail
+2021,Chile,Côte d'Ivoire,327,
+2019,Norway,Japan,"1,667","Sea, then rail"
+2020,South Korea,Colombia,"3,319",Rail
+2023,Ghana,Chile,2870,Sea
+2023,Indonesia,Argentina,2264,Sea
+2015,Bangladesh,Mexico,"10,070",Sea
+2025,Bangladesh,Mexico,8904,Sea
+2025,Argentina,Bangladesh,580,
+2020,Poland,Germany,"1,945",Transshipped via Singapore
+2025,Colombia,Brazil,10487,
+2023,Netherlands,Egypt,9518,
+2022,Côte d'Ivoire,Spain,"10,841",
+2021,Australia,Germany,"5,493",Sea
+2022,Ghana,Thailand,2460,Sea
+2018,Canada,India,359,Second shipment
+2020,Bangladesh,Japan,"4,342",Rail
+2018,Brazil,Germany,"3,055",Transshipped via Singapore
+2024,Thailand,Ethiopia,"9,399",Air
+2015,Peru,Netherlands,"1,212",Transshipped via Singapore
+2017,Australia,Sri Lanka,"5,093",Transshipped via Singapore
+2023,Malaysia,Brazil,"1,612",Sea
+2024,Ethiopia,Germany,933,Rail
+2022,Ghana,Poland,"1,716",Sea
+2016,Turkey,Brazil,"6,234",
+2016,Brazil,Chile,"2,822",Sea
+2018,Thailand,Mexico,"10,031",Sea
+2023,Côte d'Ivoire,Peru,11349,
+2025,Turkey,Brazil,"7,787",
+2019,Peru,Morocco,154,Air
+2025,Canada,Poland,6607,
+2015,Mexico,Netherlands,4055,
+2025,Philippines,Poland,"3,400",
+2017,Argentina,Nigeria,7360,
+2024,Australia,Germany,7680,Transshipped via Singapore
+2018,Chile,Ghana,8473,
+2023,Australia,Germany,5912,"Sea, then rail"
+2024,Spain,Poland,14890,"Sea, then rail"
+2017,Sri Lanka,Vietnam,"3,112",Air
+2021,Argentina,Sri Lanka,"2,290",Sea
+2020,Canada,Vietnam,4052,
+2025,Thailand,Netherlands,"7,506",Sea
+2025,Egypt,Germany,8043,Air
+2015,Brazil,Germany,4869,Sea
+2022,Thailand,Mexico,254,Second shipment
+2014,Netherlands,Sri Lanka,"8,330","Sea, then rail"
+2023,Chile,Ethiopia,6876,"Sea, then rail"
+2022,Côte d'Ivoire,Peru,11019,"Sea, then rail"
+2025,Chile,Côte d'Ivoire,212,
+2021,Netherlands,Egypt,"7,255",Transshipped via Singapore
+2021,Côte d'Ivoire,Malaysia,"4,648",Sea
+2025,India,Poland,364,Second shipment
+2025,Malaysia,South Korea,"4,399",Sea
+2023,Ghana,Sri Lanka,"3,261",
+2025,Chile,Ethiopia,8285,Sea
+2021,Thailand,Colombia,8828,Sea
+2019,Argentina,Mexico,574,Sea
+2023,Poland,Australia,"1,401",Sea
+2021,Indonesia,Nigeria,7812,
+2022,Poland,Kenya,2179,Air
+2020,Norway,Colombia,"4,634",Sea
+2021,Argentina,Ethiopia,"2,308",Rail
+2018,Canada,Philippines,"6,095",
+2022,Portugal,Poland,7713,
+2025,Australia,Canada,"3,043",Air
+2025,Ghana,Netherlands,"11,051",Sea
+2024,Vietnam,Morocco,,Transshipped via Singapore
+2024,South Korea,Egypt,"3,944",Rail
+2024,Brazil,Poland,"7,037",Transshipped via Singapore
+2018,Brazil,Poland,"2,873",
+2014,Australia,Germany,4423,Sea
+2015,Australia,Canada,"2,343",Air
+2023,Thailand,Mexico,"27,304",Rail
+2017,Colombia,Chile,2441,Sea
+2025,Philippines,Mexico,471,
+2017,Portugal,Poland,"5,741",Air
+2018,Kenya,Chile,"1,553",Sea
+2020,Malaysia,South Korea,8019,
+2025,Chile,Argentina,"4,150",Sea
+2025,India,Poland,"8,744",Transshipped via Singapore
+2022,Morocco,Vietnam,180,Sea
+2019,Turkey,Nigeria,,Transshipped via Singapore
+2022,Malaysia,Peru,5492,Air
+2025,Bangladesh,Morocco,"10,796",Air
+2020,Malaysia,Brazil,1420,
+2024,Ghana,Sri Lanka,"2,800","Sea, then rail"
+2023,Ghana,Argentina,237,Second shipment
+2019,Australia,Morocco,2701,
+2016,Colombia,Brazil,"3,533",Sea
+2024,Thailand,Japan,2441,"Sea, then rail"
+2025,South Korea,Nigeria,"3,581",Transshipped via Singapore
+2016,Canada,India,253,Second shipment
+2023,Morocco,Mexico,2912,Air
+2017,Poland,Germany,2516,"Sea, then rail"
+2022,Ghana,Kenya,3615,Air
+2015,Peru,Morocco,130,Transshipped via Singapore
+2021,Brazil,Chile,"2,083",

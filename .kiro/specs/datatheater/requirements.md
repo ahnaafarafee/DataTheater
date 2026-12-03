@@ -61,7 +61,7 @@ Requirements describe what a user can see or do. "Record N" means a CSV logical 
 3. A labeled figure is an entity, a line is a relationship, a moving token is a recorded transfer, and a highlight marks the active entity in an event.
 4. Desktop: the stage takes most of the width, playback controls and caption sit directly below it, and a side panel holds the cast list, facts, and evidence.
 5. Mobile: stage, caption, and controls are stacked. Details open in an accessible sheet without losing the current moment. Long labels have a full-text view. No control depends on hover.
-6. The same file and mapping produce the same positions on every load. Entity positions do not change between moments.
+6. The same file and mapping produce the same positions on every load. With up to 24 names, entity positions do not change between moments. Larger casts are arranged per moment so the scene stays readable, and the same moment and selection always give the same arrangement.
 7. Each entity's visual style is chosen deterministically from its ID.
 
 ## R6. Time and playback

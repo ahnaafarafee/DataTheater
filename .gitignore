@@ -45,3 +45,9 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# agent skills installed with `npx skills add` (kept local, not committed)
+/.agents/skills/
+/.claude/skills/
+/.kiro/skills/
+/skills-lock.json

@@ -1,0 +1,1409 @@
+Date,Employee,Activity,Department,Notes,Location,Ticket
+2024-11-05,Priya Haddad,Joined,Research,,Remote,HR-10000
+2024-11-25,Priya Haddad,Visited,People & Culture,,Remote,HR-10001
+2025-01-03,Priya Haddad,Shadowed,Design,"Asked for ""more time"" on the draft",Remote,HR-10002
+2025-01-14,Priya Haddad,Shadowed,Research,Notes kept in shared drive,Sylhet,HR-10003
+2025-02-16,Priya Haddad,Shadowed,People & Culture,,Remote,HR-10004
+2025-03-09,Priya Haddad,Shadowed,Research,,Remote,HR-10005
+2025-03-25,Priya Haddad,Mentored,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10006
+08/05/2025,Priya Haddad,Filed report,Research,"Covered for a colleague
+while they were away",Chattogram,HR-10007
+2025-06-05,Priya Haddad,Led workshop,Research,,Khulna,HR-10008
+2025-06-15,Priya Haddad,Audited,Research,"Two sessions, one cancelled",Sylhet,HR-10009
+2025-07-23,Priya Haddad,Left,Research,,,HR-10010
+2024-11-16,Sofia Haddad,Joined,Finance,,Chattogram,HR-10011
+2024-11-24,Sofia Haddad,Visited,Finance,"Covered for a colleague
+while they were away",Sylhet,HR-10012
+2024-12-27,Sofia Haddad,Led workshop,Research,,Sylhet,HR-10013
+2025-01-01,Sofia Haddad,Presented,Logistics,Notes kept in shared drive,Dhaka,HR-10014
+2025-01-27,Sofia Haddad,Reviewed,Finance,,Khulna,HR-10015
+2025-02-20,Sofia Haddad,Presented,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-10016
+2025-03-04,Sofia Haddad,Left,Finance,,,HR-10017
+2025-02-05,Zoë Haddad,Joined,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10018
+20/03/2025,Zoë Haddad,On leave,,,,HR-10019
+2025-06-07,Zoë Haddad,Returned,Legal,,Chattogram,HR-10020
+2025-06-14,Zoë Haddad,Led workshop,Legal,"Quarterly review, follow-up scheduled",Dhaka,HR-10021
+2025-07-25,Zoë Haddad,Reviewed,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10022
+2025-08-21,Zoë Haddad,Reviewed,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10023
+2025-09-11,Zoë Haddad,Audited,Legal,,Dhaka,HR-10024
+2025-10-16,Zoë Haddad,Mentored,Legal,"Two sessions, one cancelled",Sylhet,HR-10025
+2025-11-14,Zoë Haddad,Visited,Legal,Notes kept in shared drive,Chattogram,HR-10026
+2025-12-18,Zoë Haddad,On leave,,,,HR-10027
+2026-01-16,Zoë Haddad,Returned,Legal,,Remote,HR-10028
+2026-02-17,Zoë Haddad,Left,Legal,Notes kept in shared drive,,HR-10029
+2025-01-25,Chen Haddad,Joined,Finance,Notes kept in shared drive,Chattogram,HR-10030
+28/02/2025,Chen Haddad,Mentored,People & Culture,,Chattogram,HR-10031
+2025-04-03,Chen Haddad,Visited,Finance,,Remote,HR-10032
+2025-05-09,Chen Haddad,Led workshop,Support,,Dhaka,HR-10033
+2025-05-14,Chen Haddad,Audited,Finance,"Quarterly review, follow-up scheduled",Chattogram,HR-10034
+2025-06-17,Chen Haddad,Reviewed,Finance,"Asked for ""more time"" on the draft",Khulna,HR-10035
+2025-07-14,Chen Haddad,Reviewed,Finance,,Remote,HR-10036
+2025-08-06,Chen Haddad,Led workshop,Finance,"Covered for a colleague
+while they were away",Chattogram,HR-10037
+2025-08-23,Chen Haddad,Left,Finance,Notes kept in shared drive,,HR-10038
+2024-06-24,Sofia Kowalski,Joined,Sales,"Asked for ""more time"" on the draft",Remote,HR-10039
+2024-07-07,Sofia Kowalski,On leave,,,,HR-10040
+2024-07-31,Sofia Kowalski,Returned,Sales,,Chattogram,HR-10041
+2024-09-11,Sofia Kowalski,Mentored,Operations,"Covered for a colleague
+while they were away",Dhaka,HR-10042
+01/10/2024,Sofia Kowalski,Audited,Support,Notes kept in shared drive,Sylhet,HR-10043
+2024-10-12,Sofia Kowalski,On leave,,,,HR-10044
+2024-11-10,Sofia Kowalski,Returned,Sales,,Chattogram,HR-10045
+2024-12-19,Sofia Kowalski,Shadowed,Sales,"Two sessions, one cancelled",Sylhet,HR-10046
+2024-12-24,Sofia Kowalski,Filed report,Sales,"Two sessions, one cancelled",Remote,HR-10047
+2024-12-29,Sofia Kowalski,Transferred,Finance,"Quarterly review, follow-up scheduled",Remote,HR-10048
+2025-01-03,Sofia Kowalski,Mentored,Research,,Dhaka,HR-10049
+2025-01-09,Sofia Kowalski,Mentored,Support,Notes kept in shared drive,Remote,HR-10050
+2025-01-26,Sofia Kowalski,Audited,Finance,"Quarterly review, follow-up scheduled",Sylhet,HR-10051
+2025-02-19,Sofia Kowalski,Reviewed,Finance,"Quarterly review, follow-up scheduled",Sylhet,HR-10052
+2025-02-26,Sofia Kowalski,Audited,Finance,,Khulna,HR-10053
+2025-04-01,Sofia Kowalski,Mentored,Operations,,Dhaka,HR-10054
+12/05/2025,Sofia Kowalski,Trained,Finance,Notes kept in shared drive,Dhaka,HR-10055
+2025-06-23,Sofia Kowalski,Mentored,Finance,"Quarterly review, follow-up scheduled",Dhaka,HR-10056
+2025-06-29,Sofia Kowalski,Filed report,Finance,"Covered for a colleague
+while they were away",Remote,HR-10057
+2025-07-14,Sofia Kowalski,Visited,Finance,Notes kept in shared drive,Dhaka,HR-10058
+2025-08-05,Sofia Kowalski,Filed report,Finance,,Sylhet,HR-10059
+2025-08-20,Sofia Kowalski,Led workshop,Finance,,Chattogram,HR-10060
+2025-08-25,Sofia Kowalski,Left,Finance,,,HR-10061
+2024-05-23,Omar O'Brien,Joined,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10062
+2024-06-26,Omar O'Brien,Visited,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10063
+2024-07-16,Omar O'Brien,Filed report,Legal,Notes kept in shared drive,Chattogram,HR-10064
+2024-07-23,Omar O'Brien,Shadowed,Research,,Remote,HR-10065
+2024-07-29,Omar O'Brien,Presented,Support,,Khulna,HR-10066
+11/09/2024,Omar O'Brien,Filed report,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10067
+2024-10-19,Omar O'Brien,Filed report,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10068
+2024-11-17,Omar O'Brien,Audited,Legal,"Asked for ""more time"" on the draft",Remote,HR-10069
+2024-12-28,Omar O'Brien,Filed report,Finance,"Covered for a colleague
+while they were away",Sylhet,HR-10070
+2025-01-15,Omar O'Brien,Mentored,Legal,"Two sessions, one cancelled",Khulna,HR-10071
+2025-01-31,Omar O'Brien,Mentored,Legal,"Quarterly review, follow-up scheduled",Sylhet,HR-10072
+2025-02-09,Omar O'Brien,Reviewed,Legal,,Dhaka,HR-10073
+2025-03-09,Omar O'Brien,Trained,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10074
+2025-04-13,Omar O'Brien,Transferred,Sales,,Dhaka,HR-10075
+2025-04-18,Omar O'Brien,Audited,Support,"Covered for a colleague
+while they were away",Sylhet,HR-10076
+2025-05-03,Omar O'Brien,Transferred,Legal,,Chattogram,HR-10077
+2025-05-24,Omar O'Brien,Trained,Legal,"Asked for ""more time"" on the draft",Khulna,HR-10078
+27/06/2025,Omar O'Brien,Audited,Legal,,Chattogram,HR-10079
+2025-07-30,Omar O'Brien,Audited,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10080
+2025-08-27,Omar O'Brien,Shadowed,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10081
+2025-09-13,Omar O'Brien,Mentored,Operations,,Sylhet,HR-10082
+2025-10-05,Omar O'Brien,Shadowed,Legal,"Asked for ""more time"" on the draft",Dhaka,HR-10083
+2025-11-03,Omar O'Brien,Shadowed,Logistics,"Quarterly review, follow-up scheduled",Remote,HR-10084
+2025-11-19,Omar O'Brien,Audited,Finance,,Remote,HR-10085
+2025-12-18,Omar O'Brien,Presented,Legal,Notes kept in shared drive,Dhaka,HR-10086
+2026-01-21,Omar O'Brien,Visited,Design,"Asked for ""more time"" on the draft",Sylhet,HR-10087
+2026-01-26,Omar O'Brien,Audited,Legal,"Quarterly review, follow-up scheduled",Sylhet,HR-10088
+2026-02-23,Omar O'Brien,Visited,Sales,"Two sessions, one cancelled",Remote,HR-10089
+2026-03-23,Omar O'Brien,Presented,Legal,,Remote,HR-10090
+02/04/2024,Mateo Tanaka,Joined,Sales,"Quarterly review, follow-up scheduled",Sylhet,HR-10091
+2024-05-03,Mateo Tanaka,Led workshop,Sales,,Remote,HR-10092
+2024-06-16,Mateo Tanaka,Filed report,Sales,"Asked for ""more time"" on the draft",Dhaka,HR-10093
+2024-07-10,Mateo Tanaka,Mentored,Sales,,Sylhet,HR-10094
+2024-08-03,Mateo Tanaka,Led workshop,Sales,Notes kept in shared drive,Remote,HR-10095
+2024-08-17,Mateo Tanaka,Presented,Sales,"Two sessions, one cancelled",Khulna,HR-10096
+2024-08-30,Mateo Tanaka,Reviewed,Design,"Asked for ""more time"" on the draft",Khulna,HR-10097
+2024-09-18,Mateo Tanaka,On leave,,,,HR-10098
+2024-12-15,Mateo Tanaka,Returned,Sales,,Sylhet,HR-10099
+2024-12-24,Mateo Tanaka,Left,Sales,,,HR-10100
+2024-05-20,Uma Okafor,Joined,Support,"Covered for a colleague
+while they were away",Chattogram,HR-10101
+2024-06-17,Uma Okafor,Mentored,Support,,Khulna,HR-10102
+28/06/2024,Uma Okafor,Reviewed,Logistics,"Asked for ""more time"" on the draft",Chattogram,HR-10103
+2024-08-10,Uma Okafor,Led workshop,Logistics,,Sylhet,HR-10104
+2024-08-26,Uma Okafor,Presented,Support,Notes kept in shared drive,Chattogram,HR-10105
+2024-08-31,Uma Okafor,Audited,Support,Notes kept in shared drive,Dhaka,HR-10106
+2024-09-10,Uma Okafor,Filed report,Support,"Quarterly review, follow-up scheduled",Sylhet,HR-10107
+2024-10-13,Uma Okafor,Filed report,Support,,Dhaka,HR-10108
+2024-11-10,Uma Okafor,Visited,Support,"Quarterly review, follow-up scheduled",Dhaka,HR-10109
+2024-12-13,Uma Okafor,Filed report,Research,,Chattogram,HR-10110
+2025-01-16,Uma Okafor,Transferred,Legal,,Remote,HR-10111
+2025-02-25,Uma Okafor,Trained,Research,"Asked for ""more time"" on the draft",Remote,HR-10112
+2025-04-07,Uma Okafor,Trained,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10113
+2025-04-14,Uma Okafor,Reviewed,Legal,"Quarterly review, follow-up scheduled",Dhaka,HR-10114
+08/05/2025,Uma Okafor,Audited,Legal,Notes kept in shared drive,Remote,HR-10115
+2025-05-14,Uma Okafor,Led workshop,Legal,"Asked for ""more time"" on the draft",Sylhet,HR-10116
+2025-06-06,Uma Okafor,Filed report,Legal,,Sylhet,HR-10117
+2025-07-12,Uma Okafor,Audited,Legal,,Chattogram,HR-10118
+2025-07-27,Uma Okafor,Shadowed,Legal,Notes kept in shared drive,Dhaka,HR-10119
+2025-08-05,Uma Okafor,Shadowed,Legal,Notes kept in shared drive,Chattogram,HR-10120
+2025-08-19,Uma Okafor,Trained,Support,"Two sessions, one cancelled",Khulna,HR-10121
+2025-09-25,Uma Okafor,Mentored,Legal,"Two sessions, one cancelled",Chattogram,HR-10122
+2025-09-30,Uma Okafor,Filed report,Legal,,Remote,HR-10123
+2025-10-31,Uma Okafor,Left,Legal,Notes kept in shared drive,,HR-10124
+2024-07-09,Farah Rahman,Joined,Sales,"Quarterly review, follow-up scheduled",Dhaka,HR-10125
+2024-08-20,Farah Rahman,Presented,Sales,"Two sessions, one cancelled",Khulna,HR-10126
+27/08/2024,Farah Rahman,Mentored,Sales,Notes kept in shared drive,Chattogram,HR-10127
+2024-09-01,Farah Rahman,Presented,Sales,"Covered for a colleague
+while they were away",Sylhet,HR-10128
+2024-09-20,Farah Rahman,Presented,People & Culture,"Two sessions, one cancelled",Khulna,HR-10129
+2024-09-30,Farah Rahman,Trained,Sales,"Covered for a colleague
+while they were away",Sylhet,HR-10130
+2024-10-29,Farah Rahman,Presented,People & Culture,Notes kept in shared drive,Dhaka,HR-10131
+2024-11-05,Farah Rahman,Visited,Sales,,Chattogram,HR-10132
+2024-12-07,Farah Rahman,Trained,Operations,,Khulna,HR-10133
+2024-12-19,Farah Rahman,Reviewed,Operations,Notes kept in shared drive,Sylhet,HR-10134
+2025-01-16,Farah Rahman,Reviewed,Sales,"Two sessions, one cancelled",Remote,HR-10135
+2025-02-19,Farah Rahman,Visited,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10136
+2025-03-05,Farah Rahman,Reviewed,Sales,,Dhaka,HR-10137
+2025-03-30,Farah Rahman,Trained,Sales,"Two sessions, one cancelled",Khulna,HR-10138
+23/04/2025,Farah Rahman,Visited,Support,"Asked for ""more time"" on the draft",Remote,HR-10139
+2025-05-22,Farah Rahman,Visited,Sales,,Chattogram,HR-10140
+2025-06-22,Farah Rahman,Trained,Sales,,Khulna,HR-10141
+2025-07-21,Farah Rahman,Led workshop,Sales,Notes kept in shared drive,Dhaka,HR-10142
+2025-08-07,Farah Rahman,Trained,Sales,"Quarterly review, follow-up scheduled",Remote,HR-10143
+2025-09-17,Farah Rahman,Audited,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10144
+2025-10-11,Farah Rahman,Filed report,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10145
+2025-11-12,Farah Rahman,Filed report,Sales,Notes kept in shared drive,Khulna,HR-10146
+2025-12-06,Farah Rahman,Presented,Sales,,Remote,HR-10147
+2025-12-14,Farah Rahman,Left,Sales,"Asked for ""more time"" on the draft",,HR-10148
+2024-07-14,Leila Silva,Joined,Research,"Covered for a colleague
+while they were away",Remote,HR-10149
+2024-08-24,Leila Silva,Visited,Operations,Notes kept in shared drive,Remote,HR-10150
+12/09/2024,Leila Silva,Transferred,Support,"Asked for ""more time"" on the draft",Khulna,HR-10151
+2024-10-01,Leila Silva,Presented,Support,,Sylhet,HR-10152
+2024-11-13,Leila Silva,Transferred,Research,"Quarterly review, follow-up scheduled",Khulna,HR-10153
+2024-12-06,Leila Silva,Presented,Sales,"Asked for ""more time"" on the draft",Chattogram,HR-10154
+2024-12-15,Leila Silva,Shadowed,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10155
+2025-01-26,Leila Silva,Transferred,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10156
+2025-02-10,Leila Silva,Audited,Operations,"Asked for ""more time"" on the draft",Chattogram,HR-10157
+2025-03-08,Leila Silva,Reviewed,Research,Notes kept in shared drive,Remote,HR-10158
+2025-03-15,Leila Silva,Shadowed,Operations,Notes kept in shared drive,Chattogram,HR-10159
+2025-04-01,Leila Silva,Reviewed,Operations,,Khulna,HR-10160
+2025-04-12,Leila Silva,Trained,Research,Notes kept in shared drive,Chattogram,HR-10161
+2025-05-06,Leila Silva,Visited,Research,"Quarterly review, follow-up scheduled",Khulna,HR-10162
+17/05/2025,Leila Silva,Audited,People & Culture,"Quarterly review, follow-up scheduled",Sylhet,HR-10163
+2025-06-09,Leila Silva,Mentored,Operations,"Quarterly review, follow-up scheduled",Dhaka,HR-10164
+2025-07-04,Leila Silva,Filed report,Operations,"Two sessions, one cancelled",Dhaka,HR-10165
+2025-08-14,Leila Silva,Transferred,Sales,"Quarterly review, follow-up scheduled",Sylhet,HR-10166
+2025-08-19,Leila Silva,Transferred,Design,,Sylhet,HR-10167
+2025-08-27,Leila Silva,Presented,Support,,Sylhet,HR-10168
+2025-10-09,Leila Silva,Led workshop,Design,,Khulna,HR-10169
+2025-11-11,Leila Silva,Led workshop,Finance,"Quarterly review, follow-up scheduled",Remote,HR-10170
+2025-12-05,Leila Silva,Led workshop,Design,"Quarterly review, follow-up scheduled",Chattogram,HR-10171
+2025-12-26,Leila Silva,Mentored,Design,Notes kept in shared drive,Chattogram,HR-10172
+2026-02-09,Leila Silva,Left,Design,"Covered for a colleague
+while they were away",,HR-10173
+2024-07-23,Rafael Okafor,Joined,Support,"Covered for a colleague
+while they were away",Remote,HR-10174
+28/08/2024,Rafael Okafor,Led workshop,Design,Notes kept in shared drive,Remote,HR-10175
+2024-10-09,Rafael Okafor,Filed report,Support,"Quarterly review, follow-up scheduled",Remote,HR-10176
+2024-11-12,Rafael Okafor,Transferred,People & Culture,,Chattogram,HR-10177
+2024-12-09,Rafael Okafor,Shadowed,Support,,Dhaka,HR-10178
+2024-12-20,Rafael Okafor,Shadowed,People & Culture,Notes kept in shared drive,Sylhet,HR-10179
+2025-02-03,Rafael Okafor,Presented,People & Culture,Notes kept in shared drive,Sylhet,HR-10180
+2025-03-01,Rafael Okafor,Trained,People & Culture,"Two sessions, one cancelled",Sylhet,HR-10181
+2025-04-12,Rafael Okafor,Trained,Support,,Dhaka,HR-10182
+2025-04-20,Rafael Okafor,Led workshop,People & Culture,"Quarterly review, follow-up scheduled",Remote,HR-10183
+2025-05-15,Rafael Okafor,Led workshop,Research,,Remote,HR-10184
+2025-05-30,Rafael Okafor,Audited,Design,,Remote,HR-10185
+2025-06-21,Rafael Okafor,Shadowed,People & Culture,Notes kept in shared drive,Remote,HR-10186
+02/07/2025,Rafael Okafor,Filed report,People & Culture,,Dhaka,HR-10187
+2025-07-21,Rafael Okafor,Presented,People & Culture,"Covered for a colleague
+while they were away",Khulna,HR-10188
+2025-08-26,Rafael Okafor,Visited,People & Culture,"Quarterly review, follow-up scheduled",Khulna,HR-10189
+2025-09-13,Rafael Okafor,Shadowed,People & Culture,,Khulna,HR-10190
+2025-09-19,Rafael Okafor,Transferred,Logistics,Notes kept in shared drive,Khulna,HR-10191
+2025-10-07,Rafael Okafor,Reviewed,Logistics,"Two sessions, one cancelled",Sylhet,HR-10192
+2025-10-24,Rafael Okafor,Trained,Logistics,Notes kept in shared drive,Sylhet,HR-10193
+2025-11-10,Rafael Okafor,Transferred,Sales,"Two sessions, one cancelled",Sylhet,HR-10194
+2025-12-10,Rafael Okafor,Transferred,People & Culture,,Chattogram,HR-10195
+2025-12-30,Rafael Okafor,Shadowed,Sales,,Dhaka,HR-10196
+2026-01-09,Rafael Okafor,Presented,People & Culture,"Asked for ""more time"" on the draft",Khulna,HR-10197
+2026-01-27,Rafael Okafor,Presented,People & Culture,"Two sessions, one cancelled",Remote,HR-10198
+09/03/2026,Rafael Okafor,Mentored,People & Culture,,Khulna,HR-10199
+2024-04-01,Rafael Haddad,Joined,Legal,,Chattogram,HR-10200
+2024-05-03,Rafael Haddad,Visited,Legal,,Chattogram,HR-10201
+2024-05-28,Rafael Haddad,Trained,Finance,,Sylhet,HR-10202
+2024-06-26,Rafael Haddad,Led workshop,Legal,Notes kept in shared drive,Dhaka,HR-10203
+2024-07-27,Rafael Haddad,Visited,Legal,"Asked for ""more time"" on the draft",Dhaka,HR-10204
+2024-09-06,Rafael Haddad,Filed report,Legal,,Remote,HR-10205
+2024-10-21,Rafael Haddad,Led workshop,Support,"Two sessions, one cancelled",Chattogram,HR-10206
+2024-10-26,Rafael Haddad,Transferred,Logistics,,Khulna,HR-10207
+2024-11-01,Rafael Haddad,Led workshop,Logistics,"Covered for a colleague
+while they were away",Chattogram,HR-10208
+2024-12-15,Rafael Haddad,Presented,Logistics,"Quarterly review, follow-up scheduled",Sylhet,HR-10209
+2024-12-30,Rafael Haddad,Mentored,Research,"Asked for ""more time"" on the draft",Khulna,HR-10210
+28/01/2025,Rafael Haddad,Shadowed,Logistics,,Remote,HR-10211
+2025-02-15,Rafael Haddad,Transferred,Finance,"Two sessions, one cancelled",Khulna,HR-10212
+2025-03-06,Rafael Haddad,Presented,Finance,,Khulna,HR-10213
+2025-04-14,Rafael Haddad,On leave,,,,HR-10214
+2025-06-03,Rafael Haddad,Returned,Finance,,Dhaka,HR-10215
+2025-07-09,Rafael Haddad,Shadowed,Support,"Two sessions, one cancelled",Sylhet,HR-10216
+2025-08-09,Rafael Haddad,Mentored,Legal,,Remote,HR-10217
+2025-08-23,Rafael Haddad,Visited,Support,,Khulna,HR-10218
+2025-09-15,Rafael Haddad,Led workshop,Finance,,Khulna,HR-10219
+2025-09-28,Rafael Haddad,Reviewed,Finance,Notes kept in shared drive,Chattogram,HR-10220
+2025-10-13,Rafael Haddad,Visited,Finance,,Khulna,HR-10221
+2025-11-21,Rafael Haddad,Filed report,Finance,Notes kept in shared drive,Sylhet,HR-10222
+19/12/2025,Rafael Haddad,Reviewed,Finance,Notes kept in shared drive,Khulna,HR-10223
+2025-12-31,Rafael Haddad,Visited,Finance,,Sylhet,HR-10224
+2026-02-13,Rafael Haddad,Mentored,Finance,,Remote,HR-10225
+2026-02-19,Rafael Haddad,Filed report,Finance,Notes kept in shared drive,Dhaka,HR-10226
+2026-03-09,Rafael Haddad,Presented,Finance,"Covered for a colleague
+while they were away",Khulna,HR-10227
+2025-02-25,Mateo O'Brien,Joined,People & Culture,Notes kept in shared drive,Sylhet,HR-10228
+2025-03-15,Mateo O'Brien,Led workshop,People & Culture,Notes kept in shared drive,Chattogram,HR-10229
+2025-04-05,Mateo O'Brien,Led workshop,People & Culture,"Covered for a colleague
+while they were away",Dhaka,HR-10230
+2025-05-18,Mateo O'Brien,Trained,People & Culture,"Two sessions, one cancelled",Khulna,HR-10231
+2025-06-03,Mateo O'Brien,Reviewed,People & Culture,Notes kept in shared drive,Dhaka,HR-10232
+2025-07-06,Mateo O'Brien,Visited,Research,,Chattogram,HR-10233
+2025-07-17,Mateo O'Brien,Trained,People & Culture,"Covered for a colleague
+while they were away",Remote,HR-10234
+13/08/2025,Mateo O'Brien,Visited,People & Culture,,Remote,HR-10235
+2025-08-25,Mateo O'Brien,Visited,People & Culture,,Sylhet,HR-10236
+2025-09-02,Mateo O'Brien,Led workshop,People & Culture,"Asked for ""more time"" on the draft",Chattogram,HR-10237
+2025-09-08,Mateo O'Brien,Reviewed,People & Culture,"Quarterly review, follow-up scheduled",Dhaka,HR-10238
+2025-10-05,Mateo O'Brien,Led workshop,People & Culture,,Remote,HR-10239
+2025-11-14,Mateo O'Brien,Mentored,Support,,Remote,HR-10240
+2025-11-30,Mateo O'Brien,Visited,People & Culture,"Covered for a colleague
+while they were away",Dhaka,HR-10241
+2025-12-26,Mateo O'Brien,Visited,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10242
+2026-01-18,Mateo O'Brien,Led workshop,Research,"Two sessions, one cancelled",Chattogram,HR-10243
+2026-02-15,Mateo O'Brien,Led workshop,Finance,,Sylhet,HR-10244
+2026-03-22,Mateo O'Brien,Led workshop,People & Culture,"Covered for a colleague
+while they were away",Remote,HR-10245
+2024-03-29,Yusuf Müller,Joined,Design,"Asked for ""more time"" on the draft",Sylhet,HR-10246
+24/04/2024,Yusuf Müller,Led workshop,Design,,Dhaka,HR-10247
+2024-05-19,Yusuf Müller,Led workshop,Design,,Khulna,HR-10248
+2024-06-22,Yusuf Müller,Mentored,Design,Notes kept in shared drive,Remote,HR-10249
+2024-07-13,Yusuf Müller,Presented,Design,,Sylhet,HR-10250
+2024-08-10,Yusuf Müller,Filed report,Design,"Covered for a colleague
+while they were away",Chattogram,HR-10251
+2024-09-19,Yusuf Müller,Audited,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10252
+2024-09-30,Yusuf Müller,Mentored,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10253
+2024-10-05,Yusuf Müller,Reviewed,Design,Notes kept in shared drive,Chattogram,HR-10254
+2024-11-17,Yusuf Müller,Visited,Design,Notes kept in shared drive,Dhaka,HR-10255
+2024-11-23,Yusuf Müller,Presented,Design,Notes kept in shared drive,Khulna,HR-10256
+2024-12-11,Yusuf Müller,Led workshop,Design,Notes kept in shared drive,Khulna,HR-10257
+2025-01-20,Yusuf Müller,Transferred,Finance,,Remote,HR-10258
+25/02/2025,Yusuf Müller,Led workshop,Sales,Notes kept in shared drive,Remote,HR-10259
+2025-04-10,Yusuf Müller,Transferred,Operations,"Quarterly review, follow-up scheduled",Dhaka,HR-10260
+2025-05-20,Yusuf Müller,On leave,,,,HR-10261
+2025-06-09,Yusuf Müller,Returned,Operations,,Chattogram,HR-10262
+2025-06-21,Yusuf Müller,Visited,Operations,"Asked for ""more time"" on the draft",Remote,HR-10263
+2025-08-01,Yusuf Müller,Audited,Operations,"Asked for ""more time"" on the draft",Remote,HR-10264
+2025-09-14,Yusuf Müller,Reviewed,Operations,Notes kept in shared drive,Sylhet,HR-10265
+2025-10-08,Yusuf Müller,Trained,Operations,,Khulna,HR-10266
+2025-10-14,Yusuf Müller,Visited,Support,,Sylhet,HR-10267
+2025-10-21,Yusuf Müller,Visited,Operations,"Two sessions, one cancelled",Chattogram,HR-10268
+2025-11-22,Yusuf Müller,Reviewed,Operations,,Dhaka,HR-10269
+2025-12-22,Yusuf Müller,Transferred,Research,,Dhaka,HR-10270
+08/01/2026,Yusuf Müller,Shadowed,Research,Notes kept in shared drive,Khulna,HR-10271
+2026-02-08,Yusuf Müller,Visited,Research,"Covered for a colleague
+while they were away",Chattogram,HR-10272
+2026-03-13,Yusuf Müller,Audited,Research,,Remote,HR-10273
+2024-02-26,Jia Tanaka,Joined,Sales,"Asked for ""more time"" on the draft",Remote,HR-10274
+2024-03-20,Jia Tanaka,Presented,Sales,"Two sessions, one cancelled",Khulna,HR-10275
+2024-04-22,Jia Tanaka,Presented,Sales,"Covered for a colleague
+while they were away",Remote,HR-10276
+2024-05-03,Jia Tanaka,Mentored,Logistics,"Two sessions, one cancelled",Khulna,HR-10277
+2024-05-23,Jia Tanaka,Trained,Sales,"Quarterly review, follow-up scheduled",Remote,HR-10278
+2024-07-04,Jia Tanaka,Filed report,Sales,"Asked for ""more time"" on the draft",Chattogram,HR-10279
+2024-07-27,Jia Tanaka,Filed report,Sales,,Remote,HR-10280
+2024-08-09,Jia Tanaka,Presented,Sales,,Sylhet,HR-10281
+2024-09-12,Jia Tanaka,Led workshop,Research,"Two sessions, one cancelled",Remote,HR-10282
+26/09/2024,Jia Tanaka,Presented,Sales,,Dhaka,HR-10283
+2024-10-04,Jia Tanaka,Mentored,Research,,Remote,HR-10284
+2024-11-14,Jia Tanaka,Visited,Sales,,Chattogram,HR-10285
+2024-12-07,Jia Tanaka,Reviewed,Operations,,Khulna,HR-10286
+2025-01-10,Jia Tanaka,Led workshop,Finance,,Sylhet,HR-10287
+2025-02-18,Jia Tanaka,Reviewed,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10288
+2025-02-25,Jia Tanaka,Trained,Sales,,Khulna,HR-10289
+2025-03-26,Jia Tanaka,Left,Sales,,,HR-10290
+2024-12-27,Hana Nair,Joined,People & Culture,,Dhaka,HR-10291
+2025-02-05,Hana Nair,Presented,People & Culture,,Chattogram,HR-10292
+2025-02-12,Hana Nair,Led workshop,People & Culture,"Quarterly review, follow-up scheduled",Remote,HR-10293
+2025-03-20,Hana Nair,Trained,People & Culture,"Covered for a colleague
+while they were away",Khulna,HR-10294
+23/04/2025,Hana Nair,Visited,Sales,Notes kept in shared drive,Khulna,HR-10295
+2025-05-21,Hana Nair,Mentored,People & Culture,,Dhaka,HR-10296
+2025-06-10,Hana Nair,Audited,People & Culture,,Dhaka,HR-10297
+2025-07-13,Hana Nair,Transferred,Design,"Two sessions, one cancelled",Khulna,HR-10298
+2025-08-22,Hana Nair,Visited,Design,,Chattogram,HR-10299
+2025-09-05,Hana Nair,Presented,Legal,"Quarterly review, follow-up scheduled",Sylhet,HR-10300
+2025-09-28,Hana Nair,Mentored,Design,"Quarterly review, follow-up scheduled",Khulna,HR-10301
+2025-11-12,Hana Nair,Filed report,Design,"Covered for a colleague
+while they were away",Remote,HR-10302
+2025-12-17,Hana Nair,Audited,Logistics,Notes kept in shared drive,Khulna,HR-10303
+2026-01-09,Hana Nair,Trained,Design,"Asked for ""more time"" on the draft",Remote,HR-10304
+2026-02-09,Hana Nair,Audited,Design,"Asked for ""more time"" on the draft",Chattogram,HR-10305
+2026-03-03,Hana Nair,Audited,Design,"Two sessions, one cancelled",Remote,HR-10306
+27/11/2024,Wen Chowdhury,Joined,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10307
+2024-12-17,Wen Chowdhury,Reviewed,Design,"Covered for a colleague
+while they were away",Khulna,HR-10308
+2024-12-23,Wen Chowdhury,Trained,Design,"Covered for a colleague
+while they were away",Dhaka,HR-10309
+2025-01-03,Wen Chowdhury,Transferred,Logistics,"Quarterly review, follow-up scheduled",Chattogram,HR-10310
+2025-01-08,Wen Chowdhury,Transferred,Finance,,Remote,HR-10311
+2025-01-21,Wen Chowdhury,Filed report,Finance,,Khulna,HR-10312
+2025-02-28,Wen Chowdhury,Shadowed,Legal,,Remote,HR-10313
+2025-04-06,Wen Chowdhury,Transferred,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10314
+2025-04-22,Wen Chowdhury,Reviewed,Design,"Two sessions, one cancelled",Remote,HR-10315
+2025-05-02,Wen Chowdhury,Filed report,Design,"Asked for ""more time"" on the draft",Dhaka,HR-10316
+2025-06-11,Wen Chowdhury,Transferred,Logistics,,Sylhet,HR-10317
+2025-07-21,Wen Chowdhury,Led workshop,Logistics,"Quarterly review, follow-up scheduled",Sylhet,HR-10318
+17/08/2025,Wen Chowdhury,Visited,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10319
+2025-09-11,Wen Chowdhury,Transferred,Support,"Asked for ""more time"" on the draft",Chattogram,HR-10320
+2025-09-20,Wen Chowdhury,Visited,Support,"Covered for a colleague
+while they were away",Chattogram,HR-10321
+2025-10-13,Wen Chowdhury,Presented,Legal,,Remote,HR-10322
+2025-11-24,Wen Chowdhury,Led workshop,Support,,Chattogram,HR-10323
+2026-01-06,Wen Chowdhury,Led workshop,Support,"Asked for ""more time"" on the draft",Remote,HR-10324
+2026-01-13,Wen Chowdhury,Mentored,Support,"Two sessions, one cancelled",Sylhet,HR-10325
+2026-02-23,Wen Chowdhury,Led workshop,Logistics,,Chattogram,HR-10326
+2026-03-16,Wen Chowdhury,Mentored,Design,,Chattogram,HR-10327
+2024-02-16,Ivan Okafor,Joined,Operations,,Remote,HR-10328
+2024-03-22,Ivan Okafor,Presented,Operations,,Sylhet,HR-10329
+2024-04-08,Ivan Okafor,Visited,Legal,,Khulna,HR-10330
+16/04/2024,Ivan Okafor,Trained,People & Culture,"Asked for ""more time"" on the draft",Chattogram,HR-10331
+2024-05-06,Ivan Okafor,Audited,Operations,"Quarterly review, follow-up scheduled",Remote,HR-10332
+2024-06-10,Ivan Okafor,Visited,People & Culture,"Asked for ""more time"" on the draft",Chattogram,HR-10333
+2024-07-13,Ivan Okafor,Led workshop,Operations,Notes kept in shared drive,Dhaka,HR-10334
+2024-08-27,Ivan Okafor,Led workshop,Sales,"Quarterly review, follow-up scheduled",Chattogram,HR-10335
+2024-10-05,Ivan Okafor,Audited,Design,Notes kept in shared drive,Chattogram,HR-10336
+2024-11-12,Ivan Okafor,Visited,Operations,"Two sessions, one cancelled",Sylhet,HR-10337
+2024-12-26,Ivan Okafor,Visited,Design,"Quarterly review, follow-up scheduled",Chattogram,HR-10338
+2025-02-05,Ivan Okafor,Audited,Operations,,Dhaka,HR-10339
+2025-03-08,Ivan Okafor,Trained,Operations,"Asked for ""more time"" on the draft",Sylhet,HR-10340
+2025-03-20,Ivan Okafor,Filed report,Operations,,Sylhet,HR-10341
+2025-04-10,Ivan Okafor,Mentored,Operations,"Covered for a colleague
+while they were away",Remote,HR-10342
+19/05/2025,Ivan Okafor,Filed report,Operations,"Asked for ""more time"" on the draft",Chattogram,HR-10343
+2025-06-05,Ivan Okafor,Transferred,Finance,"Two sessions, one cancelled",Sylhet,HR-10344
+2025-06-29,Ivan Okafor,On leave,,,,HR-10345
+2025-08-13,Ivan Okafor,Returned,Finance,,Chattogram,HR-10346
+2025-09-17,Ivan Okafor,Filed report,Finance,"Quarterly review, follow-up scheduled",Chattogram,HR-10347
+2025-10-14,Ivan Okafor,Reviewed,Logistics,"Two sessions, one cancelled",Chattogram,HR-10348
+2025-11-23,Ivan Okafor,Filed report,Finance,"Covered for a colleague
+while they were away",Sylhet,HR-10349
+2025-12-14,Ivan Okafor,Reviewed,Finance,"Asked for ""more time"" on the draft",Dhaka,HR-10350
+2025-12-25,Ivan Okafor,Reviewed,Finance,Notes kept in shared drive,Sylhet,HR-10351
+2026-01-23,Ivan Okafor,Visited,Finance,"Asked for ""more time"" on the draft",Dhaka,HR-10352
+2026-02-27,Ivan Okafor,Filed report,Finance,Notes kept in shared drive,Khulna,HR-10353
+2026-03-17,Ivan Okafor,Filed report,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10354
+10/04/2024,Wen Silva,Joined,Legal,"Two sessions, one cancelled",Sylhet,HR-10355
+2024-04-27,Wen Silva,Shadowed,Legal,,Sylhet,HR-10356
+2024-05-11,Wen Silva,Led workshop,Legal,"Two sessions, one cancelled",Sylhet,HR-10357
+2024-06-14,Wen Silva,Mentored,Legal,,Remote,HR-10358
+2024-07-05,Wen Silva,Mentored,Legal,,Remote,HR-10359
+2024-07-27,Wen Silva,Led workshop,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10360
+2024-08-13,Wen Silva,Mentored,Legal,,Chattogram,HR-10361
+2024-09-25,Wen Silva,Audited,People & Culture,"Covered for a colleague
+while they were away",Chattogram,HR-10362
+2024-10-17,Wen Silva,Audited,Legal,,Khulna,HR-10363
+2024-10-30,Wen Silva,Filed report,People & Culture,,Dhaka,HR-10364
+2024-11-25,Wen Silva,Shadowed,Legal,"Asked for ""more time"" on the draft",Sylhet,HR-10365
+2024-12-12,Wen Silva,Visited,Legal,"Two sessions, one cancelled",Remote,HR-10366
+18/12/2024,Wen Silva,Visited,Operations,,Remote,HR-10367
+2025-01-12,Wen Silva,Mentored,Legal,"Two sessions, one cancelled",Sylhet,HR-10368
+2025-02-14,Wen Silva,Shadowed,Legal,"Covered for a colleague
+while they were away",Chattogram,HR-10369
+2025-02-21,Wen Silva,Reviewed,Logistics,"Quarterly review, follow-up scheduled",Chattogram,HR-10370
+2025-04-06,Wen Silva,Shadowed,Legal,,Khulna,HR-10371
+2025-04-22,Wen Silva,Transferred,Design,,Sylhet,HR-10372
+2025-05-11,Wen Silva,Reviewed,Operations,"Quarterly review, follow-up scheduled",Remote,HR-10373
+2025-05-20,Wen Silva,Visited,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10374
+2025-06-22,Wen Silva,Reviewed,Logistics,"Two sessions, one cancelled",Khulna,HR-10375
+2025-07-09,Wen Silva,Filed report,Design,"Covered for a colleague
+while they were away",Remote,HR-10376
+2025-08-19,Wen Silva,Visited,Design,"Covered for a colleague
+while they were away",Chattogram,HR-10377
+2025-09-05,Wen Silva,Reviewed,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10378
+20/09/2025,Wen Silva,Shadowed,Logistics,"Two sessions, one cancelled",Remote,HR-10379
+2025-10-31,Wen Silva,Filed report,Design,"Two sessions, one cancelled",Sylhet,HR-10380
+2025-11-23,Wen Silva,Audited,Design,"Two sessions, one cancelled",Chattogram,HR-10381
+2026-01-05,Wen Silva,Reviewed,Design,Notes kept in shared drive,Sylhet,HR-10382
+2026-02-02,Wen Silva,Mentored,Design,"Quarterly review, follow-up scheduled",Chattogram,HR-10383
+2026-03-03,Wen Silva,Led workshop,Design,,Dhaka,HR-10384
+2026-03-17,Wen Silva,Presented,Design,"Quarterly review, follow-up scheduled",Chattogram,HR-10385
+2024-01-22,Quinn Haddad,Joined,Design,,Remote,HR-10386
+2024-03-06,Quinn Haddad,Presented,Operations,"Quarterly review, follow-up scheduled",Sylhet,HR-10387
+2024-03-27,Quinn Haddad,Audited,Design,,Remote,HR-10388
+2024-05-09,Quinn Haddad,Led workshop,Support,Notes kept in shared drive,Remote,HR-10389
+2024-06-07,Quinn Haddad,Mentored,Design,Notes kept in shared drive,Khulna,HR-10390
+17/07/2024,Quinn Haddad,Shadowed,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10391
+2024-08-01,Quinn Haddad,Shadowed,Design,"Two sessions, one cancelled",Khulna,HR-10392
+2024-08-15,Quinn Haddad,Led workshop,Design,"Two sessions, one cancelled",Khulna,HR-10393
+2024-09-23,Quinn Haddad,Mentored,Design,"Asked for ""more time"" on the draft",Dhaka,HR-10394
+2024-10-18,Quinn Haddad,Shadowed,Design,"Two sessions, one cancelled",Dhaka,HR-10395
+2024-11-06,Quinn Haddad,Audited,Legal,"Covered for a colleague
+while they were away",Khulna,HR-10396
+2024-12-10,Quinn Haddad,Led workshop,Design,"Quarterly review, follow-up scheduled",Khulna,HR-10397
+2025-01-15,Quinn Haddad,Reviewed,Sales,,Dhaka,HR-10398
+2025-01-28,Quinn Haddad,On leave,,,,HR-10399
+2025-04-14,Quinn Haddad,Returned,Design,,Chattogram,HR-10400
+2025-05-15,Quinn Haddad,Filed report,People & Culture,"Two sessions, one cancelled",Khulna,HR-10401
+2025-06-01,Quinn Haddad,Presented,Design,,Sylhet,HR-10402
+19/06/2025,Quinn Haddad,Filed report,Design,,Remote,HR-10403
+2025-07-23,Quinn Haddad,Shadowed,Design,"Two sessions, one cancelled",Khulna,HR-10404
+2025-08-18,Quinn Haddad,Trained,Logistics,"Asked for ""more time"" on the draft",Remote,HR-10405
+2025-08-31,Quinn Haddad,Shadowed,Design,Notes kept in shared drive,Remote,HR-10406
+2025-09-29,Quinn Haddad,Reviewed,Design,,Dhaka,HR-10407
+2025-11-06,Quinn Haddad,Trained,Design,"Asked for ""more time"" on the draft",Remote,HR-10408
+2025-11-15,Quinn Haddad,Led workshop,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10409
+2025-12-22,Quinn Haddad,Mentored,Design,,Khulna,HR-10410
+2026-01-04,Quinn Haddad,Mentored,Logistics,,Remote,HR-10411
+2026-01-31,Quinn Haddad,Visited,Design,"Two sessions, one cancelled",Dhaka,HR-10412
+2026-03-16,Quinn Haddad,Presented,Design,,Khulna,HR-10413
+2024-07-12,Zoë Okafor,Joined,Logistics,,Remote,HR-10414
+12/08/2024,Zoë Okafor,Trained,Legal,"Asked for ""more time"" on the draft",Dhaka,HR-10415
+2024-09-25,Zoë Okafor,Presented,Logistics,"Quarterly review, follow-up scheduled",Dhaka,HR-10416
+2024-10-23,Zoë Okafor,Audited,Logistics,,Remote,HR-10417
+2024-12-07,Zoë Okafor,Transferred,Finance,"Asked for ""more time"" on the draft",Dhaka,HR-10418
+2024-12-16,Zoë Okafor,Trained,Logistics,Notes kept in shared drive,Chattogram,HR-10419
+2024-12-28,Zoë Okafor,Reviewed,Sales,"Two sessions, one cancelled",Dhaka,HR-10420
+2025-01-30,Zoë Okafor,Shadowed,Finance,,Remote,HR-10421
+2025-02-22,Zoë Okafor,Audited,Research,,Dhaka,HR-10422
+2025-04-07,Zoë Okafor,Reviewed,Finance,,Remote,HR-10423
+2025-05-11,Zoë Okafor,Audited,Finance,"Quarterly review, follow-up scheduled",Dhaka,HR-10424
+2025-05-30,Zoë Okafor,Transferred,Design,"Asked for ""more time"" on the draft",Sylhet,HR-10425
+2025-07-07,Zoë Okafor,Led workshop,Design,,Khulna,HR-10426
+24/07/2025,Zoë Okafor,Reviewed,Research,,Remote,HR-10427
+2025-08-25,Zoë Okafor,Audited,Design,,Chattogram,HR-10428
+2025-09-16,Zoë Okafor,Presented,Design,Notes kept in shared drive,Dhaka,HR-10429
+2025-10-10,Zoë Okafor,Presented,Design,,Remote,HR-10430
+2025-11-23,Zoë Okafor,Trained,Design,"Two sessions, one cancelled",Khulna,HR-10431
+2025-12-23,Zoë Okafor,Shadowed,Design,"Two sessions, one cancelled",Chattogram,HR-10432
+2026-02-03,Zoë Okafor,Reviewed,Design,"Asked for ""more time"" on the draft",Dhaka,HR-10433
+2026-03-14,Zoë Okafor,Transferred,Support,"Asked for ""more time"" on the draft",Dhaka,HR-10434
+2025-02-26,Zoë O'Brien,Joined,Design,"Asked for ""more time"" on the draft",Chattogram,HR-10435
+2025-03-08,Zoë O'Brien,Filed report,Design,,Dhaka,HR-10436
+2025-03-24,Zoë O'Brien,Shadowed,Design,"Two sessions, one cancelled",Remote,HR-10437
+2025-04-07,Zoë O'Brien,Trained,Design,"Asked for ""more time"" on the draft",Chattogram,HR-10438
+14/05/2025,Zoë O'Brien,Audited,Sales,"Quarterly review, follow-up scheduled",Dhaka,HR-10439
+2025-06-23,Zoë O'Brien,Shadowed,Design,"Asked for ""more time"" on the draft",Remote,HR-10440
+2025-07-06,Zoë O'Brien,Mentored,Research,,Sylhet,HR-10441
+2025-07-27,Zoë O'Brien,Trained,People & Culture,"Asked for ""more time"" on the draft",Chattogram,HR-10442
+2025-08-01,Zoë O'Brien,Audited,Design,"Covered for a colleague
+while they were away",Khulna,HR-10443
+2025-08-07,Zoë O'Brien,Filed report,Design,,Dhaka,HR-10444
+2025-09-17,Zoë O'Brien,Led workshop,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10445
+2025-10-08,Zoë O'Brien,Led workshop,Design,Notes kept in shared drive,Dhaka,HR-10446
+2025-10-27,Zoë O'Brien,Trained,Design,Notes kept in shared drive,Dhaka,HR-10447
+2025-12-03,Zoë O'Brien,Shadowed,Design,"Quarterly review, follow-up scheduled",Chattogram,HR-10448
+2026-01-10,Zoë O'Brien,Led workshop,Design,"Two sessions, one cancelled",Remote,HR-10449
+2026-02-04,Zoë O'Brien,Led workshop,Design,,Chattogram,HR-10450
+23/02/2026,Zoë O'Brien,Filed report,Design,"Quarterly review, follow-up scheduled",Khulna,HR-10451
+2026-03-03,Zoë O'Brien,Visited,Design,,Dhaka,HR-10452
+2026-03-15,Zoë O'Brien,Visited,Design,Notes kept in shared drive,Dhaka,HR-10453
+2024-04-23,Leila Nair,Joined,Design,"Covered for a colleague
+while they were away",Chattogram,HR-10454
+2024-05-03,Leila Nair,Led workshop,Design,Notes kept in shared drive,Dhaka,HR-10455
+2024-06-14,Leila Nair,Presented,Design,,Remote,HR-10456
+2024-07-16,Leila Nair,Audited,Design,"Covered for a colleague
+while they were away",Remote,HR-10457
+2024-08-29,Leila Nair,Shadowed,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10458
+2024-09-07,Leila Nair,Led workshop,Design,,Sylhet,HR-10459
+2024-10-19,Leila Nair,Audited,Support,"Quarterly review, follow-up scheduled",Chattogram,HR-10460
+2024-11-28,Leila Nair,Presented,Design,"Two sessions, one cancelled",Chattogram,HR-10461
+2025-01-11,Leila Nair,Filed report,Design,,Chattogram,HR-10462
+13/02/2025,Leila Nair,Filed report,Sales,"Quarterly review, follow-up scheduled",Remote,HR-10463
+2025-03-18,Leila Nair,Trained,Finance,,Remote,HR-10464
+2025-04-11,Leila Nair,Trained,Design,"Covered for a colleague
+while they were away",Dhaka,HR-10465
+2025-04-30,Leila Nair,Transferred,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10466
+2025-06-09,Leila Nair,Led workshop,Research,,Khulna,HR-10467
+2025-06-25,Leila Nair,Presented,Finance,"Quarterly review, follow-up scheduled",Sylhet,HR-10468
+2025-07-20,Leila Nair,Presented,Research,,Sylhet,HR-10469
+2025-08-20,Leila Nair,Presented,Research,"Quarterly review, follow-up scheduled",Remote,HR-10470
+2025-09-11,Leila Nair,Transferred,People & Culture,"Asked for ""more time"" on the draft",Remote,HR-10471
+2025-09-21,Leila Nair,Trained,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10472
+2025-10-31,Leila Nair,Transferred,Operations,,Sylhet,HR-10473
+2025-12-04,Leila Nair,Visited,Operations,"Covered for a colleague
+while they were away",Khulna,HR-10474
+04/01/2026,Leila Nair,Transferred,Design,,Sylhet,HR-10475
+2026-01-25,Leila Nair,Led workshop,Legal,Notes kept in shared drive,Chattogram,HR-10476
+2026-01-31,Leila Nair,Visited,Design,"Asked for ""more time"" on the draft",Sylhet,HR-10477
+2026-02-06,Leila Nair,Shadowed,Design,,Chattogram,HR-10478
+2026-02-15,Leila Nair,Shadowed,Design,,Khulna,HR-10479
+2026-02-22,Leila Nair,Reviewed,Design,,Sylhet,HR-10480
+2024-11-10,Chen O'Brien,Joined,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10481
+2024-12-05,Chen O'Brien,Mentored,Logistics,"Two sessions, one cancelled",Chattogram,HR-10482
+2024-12-23,Chen O'Brien,Trained,Logistics,,Sylhet,HR-10483
+2024-12-28,Chen O'Brien,Trained,Legal,,Sylhet,HR-10484
+2025-02-08,Chen O'Brien,Filed report,Logistics,"Quarterly review, follow-up scheduled",Chattogram,HR-10485
+2025-02-17,Chen O'Brien,Presented,Logistics,,Remote,HR-10486
+28/03/2025,Chen O'Brien,Filed report,Logistics,"Covered for a colleague
+while they were away",Khulna,HR-10487
+2025-05-10,Chen O'Brien,Presented,Support,"Asked for ""more time"" on the draft",Chattogram,HR-10488
+2025-06-08,Chen O'Brien,Presented,Logistics,"Covered for a colleague
+while they were away",Remote,HR-10489
+2025-07-18,Chen O'Brien,Mentored,Sales,"Asked for ""more time"" on the draft",Dhaka,HR-10490
+2025-07-30,Chen O'Brien,Trained,Logistics,"Quarterly review, follow-up scheduled",Dhaka,HR-10491
+2025-08-15,Chen O'Brien,Reviewed,Research,,Sylhet,HR-10492
+2025-09-09,Chen O'Brien,Shadowed,Logistics,Notes kept in shared drive,Sylhet,HR-10493
+2025-10-06,Chen O'Brien,Filed report,Logistics,,Dhaka,HR-10494
+2025-10-22,Chen O'Brien,Led workshop,Logistics,,Chattogram,HR-10495
+2025-11-11,Chen O'Brien,Reviewed,Logistics,Notes kept in shared drive,Khulna,HR-10496
+2025-12-11,Chen O'Brien,Visited,Logistics,"Covered for a colleague
+while they were away",Dhaka,HR-10497
+2026-01-18,Chen O'Brien,Trained,Sales,"Asked for ""more time"" on the draft",Khulna,HR-10498
+04/03/2026,Chen O'Brien,Visited,Logistics,"Quarterly review, follow-up scheduled",Remote,HR-10499
+2025-01-10,Omar Haddad,Joined,Finance,,Remote,HR-10500
+2025-02-03,Omar Haddad,Mentored,Support,"Two sessions, one cancelled",Khulna,HR-10501
+2025-03-02,Omar Haddad,Audited,Finance,,Dhaka,HR-10502
+2025-03-25,Omar Haddad,Trained,Finance,,Khulna,HR-10503
+2025-04-17,Omar Haddad,Led workshop,Finance,,Chattogram,HR-10504
+2025-05-10,Omar Haddad,Reviewed,Finance,Notes kept in shared drive,Dhaka,HR-10505
+2025-06-09,Omar Haddad,Mentored,Finance,"Asked for ""more time"" on the draft",Sylhet,HR-10506
+2025-07-15,Omar Haddad,Filed report,Logistics,"Quarterly review, follow-up scheduled",Dhaka,HR-10507
+2025-07-24,Omar Haddad,Shadowed,Sales,,Sylhet,HR-10508
+2025-09-01,Omar Haddad,Audited,Finance,Notes kept in shared drive,Dhaka,HR-10509
+2025-10-11,Omar Haddad,Mentored,Finance,Notes kept in shared drive,Remote,HR-10510
+25/10/2025,Omar Haddad,Shadowed,Finance,,Sylhet,HR-10511
+2025-11-21,Omar Haddad,Audited,Research,,Remote,HR-10512
+2025-12-09,Omar Haddad,Presented,Support,,Dhaka,HR-10513
+2026-01-21,Omar Haddad,Audited,Finance,,Chattogram,HR-10514
+2026-02-07,Omar Haddad,Filed report,Finance,"Quarterly review, follow-up scheduled",Dhaka,HR-10515
+2026-02-25,Omar Haddad,Filed report,Finance,"Quarterly review, follow-up scheduled",Chattogram,HR-10516
+2026-03-17,Omar Haddad,Transferred,Design,"Covered for a colleague
+while they were away",Dhaka,HR-10517
+2024-10-29,Ivan Haddad,Joined,Sales,,Sylhet,HR-10518
+2024-11-12,Ivan Haddad,Audited,Support,,Sylhet,HR-10519
+2024-11-18,Ivan Haddad,Visited,Sales,"Covered for a colleague
+while they were away",Khulna,HR-10520
+2024-12-16,Ivan Haddad,Visited,Sales,"Covered for a colleague
+while they were away",Sylhet,HR-10521
+2025-01-06,Ivan Haddad,Mentored,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10522
+28/01/2025,Ivan Haddad,Audited,Sales,"Two sessions, one cancelled",Khulna,HR-10523
+2025-02-21,Ivan Haddad,Transferred,Finance,,Sylhet,HR-10524
+2025-02-26,Ivan Haddad,On leave,,,,HR-10525
+2025-05-18,Ivan Haddad,Returned,Finance,,Khulna,HR-10526
+2025-06-25,Ivan Haddad,Shadowed,Sales,Notes kept in shared drive,Khulna,HR-10527
+2025-07-03,Ivan Haddad,Visited,Finance,"Asked for ""more time"" on the draft",Chattogram,HR-10528
+2025-08-07,Ivan Haddad,Visited,Operations,,Chattogram,HR-10529
+2025-09-17,Ivan Haddad,Presented,Finance,Notes kept in shared drive,Khulna,HR-10530
+2025-09-22,Ivan Haddad,Audited,Finance,Notes kept in shared drive,Dhaka,HR-10531
+2025-11-06,Ivan Haddad,Presented,Finance,Notes kept in shared drive,Dhaka,HR-10532
+2025-12-09,Ivan Haddad,Led workshop,Logistics,"Covered for a colleague
+while they were away",Sylhet,HR-10533
+2026-01-09,Ivan Haddad,Mentored,Design,"Asked for ""more time"" on the draft",Khulna,HR-10534
+26/01/2026,Ivan Haddad,On leave,,,,HR-10535
+2024-07-17,Wen Nair,Joined,Logistics,,Sylhet,HR-10536
+2024-07-27,Wen Nair,Audited,Logistics,"Two sessions, one cancelled",Remote,HR-10537
+2024-08-11,Wen Nair,Led workshop,Logistics,Notes kept in shared drive,Dhaka,HR-10538
+2024-09-01,Wen Nair,Shadowed,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10539
+2024-09-10,Wen Nair,Shadowed,Logistics,"Quarterly review, follow-up scheduled",Dhaka,HR-10540
+2024-09-25,Wen Nair,Filed report,Sales,"Quarterly review, follow-up scheduled",Khulna,HR-10541
+2024-10-22,Wen Nair,Shadowed,Sales,,Sylhet,HR-10542
+2024-12-01,Wen Nair,On leave,,,,HR-10543
+2024-12-26,Wen Nair,Returned,Logistics,,Sylhet,HR-10544
+2025-01-06,Wen Nair,Reviewed,Logistics,"Two sessions, one cancelled",Dhaka,HR-10545
+2025-02-13,Wen Nair,Audited,Finance,"Covered for a colleague
+while they were away",Remote,HR-10546
+09/03/2025,Wen Nair,Filed report,Logistics,,Sylhet,HR-10547
+2025-03-23,Wen Nair,Shadowed,Logistics,"Asked for ""more time"" on the draft",Sylhet,HR-10548
+2025-03-29,Wen Nair,Presented,Logistics,"Asked for ""more time"" on the draft",Dhaka,HR-10549
+2025-04-25,Wen Nair,Mentored,Logistics,,Remote,HR-10550
+2025-05-21,Wen Nair,Filed report,Logistics,Notes kept in shared drive,Khulna,HR-10551
+2025-07-05,Wen Nair,Reviewed,Design,"Covered for a colleague
+while they were away",Remote,HR-10552
+2025-08-07,Wen Nair,Led workshop,Logistics,,Sylhet,HR-10553
+2025-09-14,Wen Nair,Shadowed,Sales,Notes kept in shared drive,Dhaka,HR-10554
+2025-09-24,Wen Nair,Filed report,Logistics,"Covered for a colleague
+while they were away",Remote,HR-10555
+2025-10-31,Wen Nair,Visited,Logistics,,Khulna,HR-10556
+2025-11-13,Wen Nair,Presented,People & Culture,"Quarterly review, follow-up scheduled",Khulna,HR-10557
+2025-12-15,Wen Nair,Mentored,Support,"Covered for a colleague
+while they were away",Dhaka,HR-10558
+24/12/2025,Wen Nair,Presented,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10559
+2026-02-04,Wen Nair,Mentored,Finance,Notes kept in shared drive,Khulna,HR-10560
+2026-03-09,Wen Nair,Mentored,Logistics,"Asked for ""more time"" on the draft",Dhaka,HR-10561
+2026-03-16,Wen Nair,Visited,Legal,,Khulna,HR-10562
+2024-07-24,Tariq Nair,Joined,Research,"Two sessions, one cancelled",Dhaka,HR-10563
+2024-09-05,Tariq Nair,Presented,Research,Notes kept in shared drive,Dhaka,HR-10564
+2024-09-17,Tariq Nair,Visited,Legal,,Remote,HR-10565
+2024-10-20,Tariq Nair,Presented,Research,"Asked for ""more time"" on the draft",Khulna,HR-10566
+2024-11-22,Tariq Nair,Led workshop,Research,Notes kept in shared drive,Chattogram,HR-10567
+2024-12-25,Tariq Nair,Transferred,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10568
+2025-01-29,Tariq Nair,Reviewed,Operations,,Chattogram,HR-10569
+2025-02-13,Tariq Nair,Visited,Research,"Two sessions, one cancelled",Khulna,HR-10570
+22/02/2025,Tariq Nair,Presented,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10571
+2025-04-04,Tariq Nair,Left,Operations,"Quarterly review, follow-up scheduled",,HR-10572
+2024-04-23,Nadia Tanaka,Joined,Legal,Notes kept in shared drive,Khulna,HR-10573
+2024-05-02,Nadia Tanaka,Filed report,Legal,,Sylhet,HR-10574
+2024-06-02,Nadia Tanaka,Trained,Legal,"Covered for a colleague
+while they were away",Khulna,HR-10575
+2024-07-09,Nadia Tanaka,Presented,Research,Notes kept in shared drive,Chattogram,HR-10576
+2024-07-22,Nadia Tanaka,Audited,Support,,Khulna,HR-10577
+2024-08-21,Nadia Tanaka,Visited,Logistics,,Sylhet,HR-10578
+2024-10-01,Nadia Tanaka,Transferred,Finance,,Dhaka,HR-10579
+2024-10-28,Nadia Tanaka,Shadowed,Sales,"Asked for ""more time"" on the draft",Chattogram,HR-10580
+2024-11-22,Nadia Tanaka,Presented,Finance,"Asked for ""more time"" on the draft",Chattogram,HR-10581
+2024-12-19,Nadia Tanaka,Trained,Finance,Notes kept in shared drive,Sylhet,HR-10582
+21/01/2025,Nadia Tanaka,Led workshop,Finance,"Covered for a colleague
+while they were away",Dhaka,HR-10583
+2025-02-17,Nadia Tanaka,Reviewed,Finance,"Asked for ""more time"" on the draft",Chattogram,HR-10584
+2025-03-03,Nadia Tanaka,Filed report,Finance,,Remote,HR-10585
+2025-03-09,Nadia Tanaka,Trained,Finance,,Chattogram,HR-10586
+2025-03-25,Nadia Tanaka,Audited,Finance,,Remote,HR-10587
+2025-04-13,Nadia Tanaka,Trained,Finance,Notes kept in shared drive,Remote,HR-10588
+2025-05-08,Nadia Tanaka,Mentored,Finance,"Asked for ""more time"" on the draft",Khulna,HR-10589
+2025-05-19,Nadia Tanaka,Transferred,People & Culture,Notes kept in shared drive,Remote,HR-10590
+2025-06-29,Nadia Tanaka,Shadowed,People & Culture,"Two sessions, one cancelled",Remote,HR-10591
+2025-07-29,Nadia Tanaka,Left,People & Culture,"Two sessions, one cancelled",,HR-10592
+2024-07-25,Mei Kowalski,Joined,Sales,,Dhaka,HR-10593
+2024-08-04,Mei Kowalski,Transferred,People & Culture,"Quarterly review, follow-up scheduled",Khulna,HR-10594
+16/08/2024,Mei Kowalski,Trained,People & Culture,"Two sessions, one cancelled",Sylhet,HR-10595
+2024-09-29,Mei Kowalski,Shadowed,Support,"Quarterly review, follow-up scheduled",Dhaka,HR-10596
+2024-10-15,Mei Kowalski,Transferred,Operations,Notes kept in shared drive,Remote,HR-10597
+2024-11-09,Mei Kowalski,Shadowed,People & Culture,Notes kept in shared drive,Dhaka,HR-10598
+2024-12-14,Mei Kowalski,Mentored,Operations,,Remote,HR-10599
+2024-12-27,Mei Kowalski,Led workshop,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10600
+2025-01-06,Mei Kowalski,Led workshop,Operations,Notes kept in shared drive,Khulna,HR-10601
+2025-01-31,Mei Kowalski,Mentored,Operations,,Sylhet,HR-10602
+2025-02-22,Mei Kowalski,Reviewed,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-10603
+2025-03-23,Mei Kowalski,Trained,Operations,"Asked for ""more time"" on the draft",Chattogram,HR-10604
+2025-04-15,Mei Kowalski,Transferred,Design,Notes kept in shared drive,Remote,HR-10605
+2025-05-23,Mei Kowalski,Reviewed,Design,"Asked for ""more time"" on the draft",Khulna,HR-10606
+07/07/2025,Mei Kowalski,Filed report,Sales,,Chattogram,HR-10607
+2025-07-28,Mei Kowalski,Audited,Design,"Two sessions, one cancelled",Sylhet,HR-10608
+2025-09-10,Mei Kowalski,Filed report,Design,,Chattogram,HR-10609
+2025-10-20,Mei Kowalski,Shadowed,Research,,Sylhet,HR-10610
+2025-11-01,Mei Kowalski,Trained,Design,,Khulna,HR-10611
+2025-12-13,Mei Kowalski,Transferred,People & Culture,,Dhaka,HR-10612
+2026-01-05,Mei Kowalski,Reviewed,People & Culture,Notes kept in shared drive,Chattogram,HR-10613
+2026-01-19,Mei Kowalski,Filed report,Operations,"Covered for a colleague
+while they were away",Khulna,HR-10614
+2026-02-06,Mei Kowalski,Reviewed,People & Culture,,Dhaka,HR-10615
+2026-03-11,Mei Kowalski,Transferred,Research,"Two sessions, one cancelled",Khulna,HR-10616
+2026-03-24,Mei Kowalski,Trained,Research,,Chattogram,HR-10617
+2024-02-26,Nadia Silva,Joined,Logistics,,Chattogram,HR-10618
+17/03/2024,Nadia Silva,Audited,Support,"Covered for a colleague
+while they were away",Chattogram,HR-10619
+2024-04-07,Nadia Silva,Mentored,Logistics,,Remote,HR-10620
+2024-04-21,Nadia Silva,On leave,,,,HR-10621
+2024-07-01,Nadia Silva,Returned,Logistics,,Khulna,HR-10622
+2024-08-14,Nadia Silva,Transferred,Support,Notes kept in shared drive,Chattogram,HR-10623
+2024-09-14,Nadia Silva,Transferred,Operations,Notes kept in shared drive,Dhaka,HR-10624
+2024-10-06,Nadia Silva,Presented,Operations,"Quarterly review, follow-up scheduled",Dhaka,HR-10625
+2024-10-21,Nadia Silva,Mentored,Operations,"Covered for a colleague
+while they were away",Sylhet,HR-10626
+2024-11-21,Nadia Silva,Visited,Operations,"Asked for ""more time"" on the draft",Sylhet,HR-10627
+2024-12-24,Nadia Silva,On leave,,,,HR-10628
+2025-03-19,Nadia Silva,Returned,Operations,,Remote,HR-10629
+2025-03-25,Nadia Silva,Reviewed,Operations,,Remote,HR-10630
+11/04/2025,Nadia Silva,Audited,Operations,"Two sessions, one cancelled",Sylhet,HR-10631
+2025-05-14,Nadia Silva,Trained,People & Culture,,Sylhet,HR-10632
+2025-05-20,Nadia Silva,Audited,Operations,,Sylhet,HR-10633
+2025-06-09,Nadia Silva,Audited,Legal,,Sylhet,HR-10634
+2025-07-17,Nadia Silva,Presented,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-10635
+2025-08-02,Nadia Silva,Visited,Operations,"Quarterly review, follow-up scheduled",Sylhet,HR-10636
+2025-09-03,Nadia Silva,Presented,Operations,,Remote,HR-10637
+2025-10-14,Nadia Silva,Reviewed,Legal,"Covered for a colleague
+while they were away",Chattogram,HR-10638
+2025-11-24,Nadia Silva,Led workshop,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-10639
+2026-01-03,Nadia Silva,Presented,Operations,"Two sessions, one cancelled",Remote,HR-10640
+2026-01-17,Nadia Silva,Reviewed,Operations,"Covered for a colleague
+while they were away",Dhaka,HR-10641
+2026-02-03,Nadia Silva,Reviewed,Sales,"Asked for ""more time"" on the draft",Chattogram,HR-10642
+19/03/2026,Nadia Silva,Presented,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-10643
+2024-07-07,Bob Müller,Joined,Sales,"Two sessions, one cancelled",Dhaka,HR-10644
+2024-08-21,Bob Müller,Transferred,Research,Notes kept in shared drive,Sylhet,HR-10645
+2024-09-16,Bob Müller,Trained,Research,Notes kept in shared drive,Dhaka,HR-10646
+2024-10-02,Bob Müller,Audited,Legal,"Quarterly review, follow-up scheduled",Sylhet,HR-10647
+2024-10-26,Bob Müller,Audited,Legal,"Two sessions, one cancelled",Dhaka,HR-10648
+2024-11-29,Bob Müller,Shadowed,Finance,"Covered for a colleague
+while they were away",Khulna,HR-10649
+2024-12-14,Bob Müller,Mentored,Research,Notes kept in shared drive,Khulna,HR-10650
+2025-01-21,Bob Müller,Led workshop,Research,"Two sessions, one cancelled",Remote,HR-10651
+2025-02-03,Bob Müller,Filed report,People & Culture,"Covered for a colleague
+while they were away",Sylhet,HR-10652
+2025-03-18,Bob Müller,Audited,Research,"Covered for a colleague
+while they were away",Chattogram,HR-10653
+2025-04-07,Bob Müller,Shadowed,Research,"Two sessions, one cancelled",Khulna,HR-10654
+10/05/2025,Bob Müller,Visited,Research,"Asked for ""more time"" on the draft",Sylhet,HR-10655
+2025-06-23,Bob Müller,Visited,Operations,,Remote,HR-10656
+2025-07-30,Bob Müller,Filed report,Research,Notes kept in shared drive,Sylhet,HR-10657
+2025-08-20,Bob Müller,Trained,Research,Notes kept in shared drive,Remote,HR-10658
+2025-08-25,Bob Müller,Presented,Research,"Two sessions, one cancelled",Khulna,HR-10659
+2025-09-10,Bob Müller,Mentored,Research,"Covered for a colleague
+while they were away",Remote,HR-10660
+2025-10-06,Bob Müller,Left,Research,,,HR-10661
+2025-01-11,Mateo Müller,Joined,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10662
+2025-01-22,Mateo Müller,Reviewed,Sales,"Asked for ""more time"" on the draft",Dhaka,HR-10663
+2025-02-08,Mateo Müller,Visited,Design,,Dhaka,HR-10664
+2025-02-16,Mateo Müller,Trained,Design,,Sylhet,HR-10665
+2025-02-25,Mateo Müller,Audited,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10666
+27/03/2025,Mateo Müller,Audited,Design,"Two sessions, one cancelled",Remote,HR-10667
+2025-05-05,Mateo Müller,Transferred,Research,"Covered for a colleague
+while they were away",Sylhet,HR-10668
+2025-05-17,Mateo Müller,Mentored,Legal,,Khulna,HR-10669
+2025-05-31,Mateo Müller,Shadowed,Research,"Two sessions, one cancelled",Chattogram,HR-10670
+2025-06-07,Mateo Müller,Filed report,Research,,Remote,HR-10671
+2025-06-21,Mateo Müller,Reviewed,Research,,Khulna,HR-10672
+2025-07-27,Mateo Müller,Led workshop,Research,"Two sessions, one cancelled",Remote,HR-10673
+2025-08-21,Mateo Müller,Led workshop,Research,"Asked for ""more time"" on the draft",Remote,HR-10674
+2025-08-26,Mateo Müller,Mentored,Research,,Remote,HR-10675
+2025-09-07,Mateo Müller,Filed report,Support,"Asked for ""more time"" on the draft",Dhaka,HR-10676
+2025-10-12,Mateo Müller,Reviewed,Research,"Asked for ""more time"" on the draft",Khulna,HR-10677
+2025-11-25,Mateo Müller,Reviewed,Operations,"Two sessions, one cancelled",Chattogram,HR-10678
+12/12/2025,Mateo Müller,Shadowed,Research,,Chattogram,HR-10679
+2026-01-16,Mateo Müller,On leave,,,,HR-10680
+2026-02-13,Mateo Müller,Returned,Research,,Remote,HR-10681
+2026-02-27,Mateo Müller,Shadowed,Operations,"Asked for ""more time"" on the draft",Khulna,HR-10682
+2026-03-11,Mateo Müller,Trained,Research,Notes kept in shared drive,Chattogram,HR-10683
+2024-11-08,Jia Haddad,Joined,Logistics,"Asked for ""more time"" on the draft",Remote,HR-10684
+2024-12-09,Jia Haddad,Reviewed,Support,,Sylhet,HR-10685
+2024-12-24,Jia Haddad,Presented,Logistics,,Remote,HR-10686
+2025-01-02,Jia Haddad,Transferred,Research,"Quarterly review, follow-up scheduled",Khulna,HR-10687
+2025-02-10,Jia Haddad,Led workshop,Research,,Khulna,HR-10688
+2025-03-06,Jia Haddad,Reviewed,Research,"Covered for a colleague
+while they were away",Khulna,HR-10689
+2025-03-14,Jia Haddad,Visited,Research,,Remote,HR-10690
+19/04/2025,Jia Haddad,Mentored,Research,"Quarterly review, follow-up scheduled",Khulna,HR-10691
+2025-05-26,Jia Haddad,Reviewed,Legal,Notes kept in shared drive,Khulna,HR-10692
+2025-06-16,Jia Haddad,Filed report,Research,,Dhaka,HR-10693
+2025-07-02,Jia Haddad,Audited,Support,,Chattogram,HR-10694
+2025-08-01,Jia Haddad,Trained,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10695
+2025-09-13,Jia Haddad,Presented,Research,,Khulna,HR-10696
+2025-10-04,Jia Haddad,Mentored,Research,Notes kept in shared drive,Remote,HR-10697
+2025-11-12,Jia Haddad,Mentored,Research,"Two sessions, one cancelled",Remote,HR-10698
+2025-12-13,Jia Haddad,Mentored,Research,,Chattogram,HR-10699
+2026-01-21,Jia Haddad,On leave,,,,HR-10700
+2026-03-23,Jia Haddad,Returned,Research,,Chattogram,HR-10701
+2024-02-19,Kofi O'Brien,Joined,Sales,"Two sessions, one cancelled",Khulna,HR-10702
+18/03/2024,Kofi O'Brien,Filed report,Sales,Notes kept in shared drive,Sylhet,HR-10703
+2024-04-06,Kofi O'Brien,Led workshop,Support,"Two sessions, one cancelled",Khulna,HR-10704
+2024-05-13,Kofi O'Brien,Shadowed,Finance,,Khulna,HR-10705
+2024-06-12,Kofi O'Brien,Mentored,Sales,"Two sessions, one cancelled",Khulna,HR-10706
+2024-07-16,Kofi O'Brien,Transferred,Support,"Two sessions, one cancelled",Chattogram,HR-10707
+2024-07-21,Kofi O'Brien,Shadowed,Support,"Asked for ""more time"" on the draft",Dhaka,HR-10708
+2024-08-03,Kofi O'Brien,Trained,Support,"Covered for a colleague
+while they were away",Sylhet,HR-10709
+2024-08-20,Kofi O'Brien,Audited,Support,Notes kept in shared drive,Chattogram,HR-10710
+2024-08-25,Kofi O'Brien,Visited,Support,,Dhaka,HR-10711
+2024-09-09,Kofi O'Brien,Led workshop,Operations,"Asked for ""more time"" on the draft",Remote,HR-10712
+2024-10-13,Kofi O'Brien,Audited,Support,,Chattogram,HR-10713
+2024-11-12,Kofi O'Brien,Transferred,Sales,"Quarterly review, follow-up scheduled",Dhaka,HR-10714
+20/12/2024,Kofi O'Brien,Shadowed,Sales,"Quarterly review, follow-up scheduled",Khulna,HR-10715
+2024-12-30,Kofi O'Brien,Presented,Finance,"Two sessions, one cancelled",Dhaka,HR-10716
+2025-01-23,Kofi O'Brien,Audited,Sales,,Dhaka,HR-10717
+2025-02-15,Kofi O'Brien,Led workshop,Sales,Notes kept in shared drive,Khulna,HR-10718
+2025-02-28,Kofi O'Brien,Mentored,Sales,Notes kept in shared drive,Dhaka,HR-10719
+2025-03-05,Kofi O'Brien,Visited,Sales,"Quarterly review, follow-up scheduled",Dhaka,HR-10720
+2025-03-27,Kofi O'Brien,Shadowed,Sales,"Asked for ""more time"" on the draft",Khulna,HR-10721
+2025-04-04,Kofi O'Brien,Presented,Sales,,Sylhet,HR-10722
+2025-04-09,Kofi O'Brien,Trained,Sales,"Covered for a colleague
+while they were away",Khulna,HR-10723
+2025-04-27,Kofi O'Brien,Filed report,Sales,Notes kept in shared drive,Sylhet,HR-10724
+2025-05-20,Kofi O'Brien,Filed report,Finance,,Khulna,HR-10725
+2025-06-12,Kofi O'Brien,Filed report,Sales,,Chattogram,HR-10726
+27/07/2025,Kofi O'Brien,Filed report,Sales,,Chattogram,HR-10727
+2025-08-23,Kofi O'Brien,Transferred,Research,Notes kept in shared drive,Khulna,HR-10728
+2025-10-01,Kofi O'Brien,Trained,Research,,Khulna,HR-10729
+2025-10-18,Kofi O'Brien,Mentored,Research,Notes kept in shared drive,Khulna,HR-10730
+2025-11-27,Kofi O'Brien,Reviewed,Support,"Quarterly review, follow-up scheduled",Remote,HR-10731
+2025-12-17,Kofi O'Brien,Reviewed,Research,Notes kept in shared drive,Chattogram,HR-10732
+2025-12-25,Kofi O'Brien,Audited,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10733
+2026-01-30,Kofi O'Brien,Reviewed,Research,"Covered for a colleague
+while they were away",Dhaka,HR-10734
+2026-02-24,Kofi O'Brien,Visited,Research,"Asked for ""more time"" on the draft",Chattogram,HR-10735
+2026-03-06,Kofi O'Brien,Audited,Finance,,Dhaka,HR-10736
+2024-06-26,Emeka Okafor,Joined,Research,"Asked for ""more time"" on the draft",Khulna,HR-10737
+2024-07-04,Emeka Okafor,Filed report,Research,"Covered for a colleague
+while they were away",Sylhet,HR-10738
+30/07/2024,Emeka Okafor,Reviewed,Research,Notes kept in shared drive,Khulna,HR-10739
+2024-09-08,Emeka Okafor,Led workshop,Research,Notes kept in shared drive,Chattogram,HR-10740
+2024-10-03,Emeka Okafor,Trained,Research,"Covered for a colleague
+while they were away",Khulna,HR-10741
+2024-11-16,Emeka Okafor,Led workshop,Research,,Sylhet,HR-10742
+2024-12-11,Emeka Okafor,Visited,Research,"Two sessions, one cancelled",Chattogram,HR-10743
+2024-12-30,Emeka Okafor,On leave,,,,HR-10744
+2025-03-01,Emeka Okafor,Returned,Research,,Dhaka,HR-10745
+2025-04-14,Emeka Okafor,Presented,Research,Notes kept in shared drive,Khulna,HR-10746
+2025-05-10,Emeka Okafor,Mentored,Research,,Dhaka,HR-10747
+2025-06-22,Emeka Okafor,Reviewed,Legal,"Two sessions, one cancelled",Dhaka,HR-10748
+2025-07-25,Emeka Okafor,Transferred,Sales,,Dhaka,HR-10749
+2025-08-25,Emeka Okafor,Audited,Support,"Two sessions, one cancelled",Sylhet,HR-10750
+22/09/2025,Emeka Okafor,Reviewed,Sales,"Quarterly review, follow-up scheduled",Sylhet,HR-10751
+2025-10-16,Emeka Okafor,Reviewed,Sales,,Chattogram,HR-10752
+2025-11-10,Emeka Okafor,Audited,Legal,,Remote,HR-10753
+2025-11-16,Emeka Okafor,Audited,People & Culture,"Asked for ""more time"" on the draft",Khulna,HR-10754
+2025-11-30,Emeka Okafor,Shadowed,Sales,Notes kept in shared drive,Remote,HR-10755
+2026-01-02,Emeka Okafor,Transferred,Logistics,Notes kept in shared drive,Sylhet,HR-10756
+2026-01-21,Emeka Okafor,Audited,Logistics,"Two sessions, one cancelled",Khulna,HR-10757
+2026-01-29,Emeka Okafor,Audited,Logistics,,Sylhet,HR-10758
+2026-02-14,Emeka Okafor,Shadowed,Design,,Sylhet,HR-10759
+2026-02-26,Emeka Okafor,Filed report,Legal,"Asked for ""more time"" on the draft",Khulna,HR-10760
+2026-03-28,Emeka Okafor,Shadowed,Logistics,"Quarterly review, follow-up scheduled",Remote,HR-10761
+2024-12-04,Sofia Tanaka,Joined,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10762
+03/01/2025,Sofia Tanaka,Led workshop,Legal,"Quarterly review, follow-up scheduled",Remote,HR-10763
+2025-01-11,Sofia Tanaka,Reviewed,Logistics,,Chattogram,HR-10764
+2025-01-21,Sofia Tanaka,Led workshop,Legal,,Khulna,HR-10765
+2025-01-28,Sofia Tanaka,Led workshop,Finance,,Chattogram,HR-10766
+2025-03-03,Sofia Tanaka,Mentored,Legal,"Covered for a colleague
+while they were away",Chattogram,HR-10767
+2025-03-26,Sofia Tanaka,Presented,Legal,"Asked for ""more time"" on the draft",Dhaka,HR-10768
+2025-05-01,Sofia Tanaka,Reviewed,Legal,"Two sessions, one cancelled",Chattogram,HR-10769
+2025-05-19,Sofia Tanaka,Presented,Research,"Two sessions, one cancelled",Sylhet,HR-10770
+2025-05-25,Sofia Tanaka,Mentored,Legal,"Asked for ""more time"" on the draft",Khulna,HR-10771
+2025-06-22,Sofia Tanaka,Presented,Logistics,,Remote,HR-10772
+2025-07-06,Sofia Tanaka,Shadowed,Legal,"Two sessions, one cancelled",Chattogram,HR-10773
+2025-08-18,Sofia Tanaka,Presented,Legal,Notes kept in shared drive,Dhaka,HR-10774
+29/08/2025,Sofia Tanaka,Filed report,Legal,"Asked for ""more time"" on the draft",Khulna,HR-10775
+2025-09-30,Sofia Tanaka,Visited,Logistics,"Covered for a colleague
+while they were away",Sylhet,HR-10776
+2025-10-17,Sofia Tanaka,Presented,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-10777
+2025-11-01,Sofia Tanaka,Visited,Legal,"Two sessions, one cancelled",Chattogram,HR-10778
+2025-12-13,Sofia Tanaka,Shadowed,People & Culture,Notes kept in shared drive,Khulna,HR-10779
+2026-01-17,Sofia Tanaka,Filed report,Logistics,,Dhaka,HR-10780
+2026-02-20,Sofia Tanaka,Visited,Research,"Asked for ""more time"" on the draft",Remote,HR-10781
+2026-03-28,Sofia Tanaka,Mentored,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10782
+2024-12-23,Dana Silva,Joined,Logistics,"Covered for a colleague
+while they were away",Dhaka,HR-10783
+2025-01-09,Dana Silva,Reviewed,Logistics,"Covered for a colleague
+while they were away",Dhaka,HR-10784
+2025-02-21,Dana Silva,Reviewed,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10785
+2025-02-26,Dana Silva,Mentored,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10786
+09/04/2025,Dana Silva,Presented,Sales,,Remote,HR-10787
+2025-05-22,Dana Silva,Visited,Logistics,"Quarterly review, follow-up scheduled",Remote,HR-10788
+2025-06-14,Dana Silva,Trained,Sales,"Covered for a colleague
+while they were away",Khulna,HR-10789
+2025-06-29,Dana Silva,Shadowed,Sales,"Asked for ""more time"" on the draft",Sylhet,HR-10790
+2025-07-24,Dana Silva,Reviewed,Logistics,"Quarterly review, follow-up scheduled",Remote,HR-10791
+2025-08-23,Dana Silva,Presented,Logistics,"Asked for ""more time"" on the draft",Dhaka,HR-10792
+2025-09-20,Dana Silva,Trained,Logistics,"Covered for a colleague
+while they were away",Dhaka,HR-10793
+2025-10-08,Dana Silva,Audited,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10794
+2025-11-02,Dana Silva,Trained,Logistics,"Two sessions, one cancelled",Khulna,HR-10795
+2025-11-10,Dana Silva,Visited,Logistics,"Quarterly review, follow-up scheduled",Khulna,HR-10796
+2025-11-30,Dana Silva,Filed report,Logistics,,Chattogram,HR-10797
+2025-12-24,Dana Silva,Shadowed,Research,"Two sessions, one cancelled",Chattogram,HR-10798
+30/12/2025,Dana Silva,Mentored,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10799
+2026-01-09,Dana Silva,Reviewed,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10800
+2026-01-14,Dana Silva,Mentored,Finance,Notes kept in shared drive,Remote,HR-10801
+2026-02-26,Dana Silva,Mentored,Logistics,Notes kept in shared drive,Remote,HR-10802
+2026-03-14,Dana Silva,Audited,Logistics,Notes kept in shared drive,Sylhet,HR-10803
+2026-03-26,Dana Silva,Trained,Logistics,,Chattogram,HR-10804
+2024-04-20,Leila Chowdhury,Joined,People & Culture,"Quarterly review, follow-up scheduled",Khulna,HR-10805
+2024-05-03,Leila Chowdhury,Reviewed,Finance,Notes kept in shared drive,Chattogram,HR-10806
+2024-06-08,Leila Chowdhury,Led workshop,Design,"Covered for a colleague
+while they were away",Remote,HR-10807
+2024-07-12,Leila Chowdhury,Audited,People & Culture,Notes kept in shared drive,Remote,HR-10808
+2024-07-25,Leila Chowdhury,Presented,Sales,Notes kept in shared drive,Khulna,HR-10809
+2024-08-22,Leila Chowdhury,Presented,People & Culture,"Asked for ""more time"" on the draft",Khulna,HR-10810
+06/10/2024,Leila Chowdhury,Left,People & Culture,"Covered for a colleague
+while they were away",,HR-10811
+2024-05-11,Zoë Tanaka,Joined,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10812
+2024-06-07,Zoë Tanaka,Shadowed,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10813
+2024-07-21,Zoë Tanaka,Shadowed,Research,"Quarterly review, follow-up scheduled",Remote,HR-10814
+2024-08-10,Zoë Tanaka,Mentored,Design,"Two sessions, one cancelled",Dhaka,HR-10815
+2024-08-24,Zoë Tanaka,Trained,Research,Notes kept in shared drive,Remote,HR-10816
+2024-08-31,Zoë Tanaka,Led workshop,Research,"Two sessions, one cancelled",Sylhet,HR-10817
+2024-09-11,Zoë Tanaka,Presented,Research,,Sylhet,HR-10818
+2024-10-22,Zoë Tanaka,Visited,People & Culture,"Asked for ""more time"" on the draft",Khulna,HR-10819
+2024-11-14,Zoë Tanaka,Led workshop,Research,"Two sessions, one cancelled",Chattogram,HR-10820
+2024-12-02,Zoë Tanaka,Transferred,Logistics,"Covered for a colleague
+while they were away",Remote,HR-10821
+2025-01-04,Zoë Tanaka,Mentored,Logistics,"Two sessions, one cancelled",Chattogram,HR-10822
+12/01/2025,Zoë Tanaka,Reviewed,Logistics,,Chattogram,HR-10823
+2025-01-19,Zoë Tanaka,Audited,Operations,"Quarterly review, follow-up scheduled",Dhaka,HR-10824
+2025-01-25,Zoë Tanaka,Audited,Operations,,Chattogram,HR-10825
+2025-03-07,Zoë Tanaka,Reviewed,Logistics,,Remote,HR-10826
+2025-03-30,Zoë Tanaka,Shadowed,Logistics,"Two sessions, one cancelled",Chattogram,HR-10827
+2025-05-07,Zoë Tanaka,Filed report,Logistics,,Dhaka,HR-10828
+2025-06-15,Zoë Tanaka,Reviewed,Logistics,,Khulna,HR-10829
+2025-07-17,Zoë Tanaka,Presented,Logistics,Notes kept in shared drive,Dhaka,HR-10830
+2025-08-04,Zoë Tanaka,Presented,People & Culture,"Asked for ""more time"" on the draft",Remote,HR-10831
+2025-08-18,Zoë Tanaka,Filed report,Logistics,,Chattogram,HR-10832
+2025-09-10,Zoë Tanaka,Mentored,Finance,"Covered for a colleague
+while they were away",Remote,HR-10833
+2025-09-24,Zoë Tanaka,Led workshop,Logistics,,Sylhet,HR-10834
+04/10/2025,Zoë Tanaka,Shadowed,Logistics,,Sylhet,HR-10835
+2025-10-10,Zoë Tanaka,Presented,Logistics,Notes kept in shared drive,Remote,HR-10836
+2025-10-20,Zoë Tanaka,Presented,Logistics,,Sylhet,HR-10837
+2025-12-04,Zoë Tanaka,Visited,Sales,Notes kept in shared drive,Sylhet,HR-10838
+2026-01-08,Zoë Tanaka,Shadowed,People & Culture,,Khulna,HR-10839
+2026-01-29,Zoë Tanaka,Presented,Sales,Notes kept in shared drive,Remote,HR-10840
+2026-02-28,Zoë Tanaka,Filed report,Logistics,"Quarterly review, follow-up scheduled",Sylhet,HR-10841
+2024-03-25,Mateo Chowdhury,Joined,Logistics,"Covered for a colleague
+while they were away",Sylhet,HR-10842
+2024-05-01,Mateo Chowdhury,Visited,Logistics,,Sylhet,HR-10843
+2024-05-22,Mateo Chowdhury,Presented,Logistics,"Quarterly review, follow-up scheduled",Dhaka,HR-10844
+2024-06-14,Mateo Chowdhury,Presented,Research,"Asked for ""more time"" on the draft",Remote,HR-10845
+2024-07-25,Mateo Chowdhury,Mentored,Logistics,Notes kept in shared drive,Dhaka,HR-10846
+31/07/2024,Mateo Chowdhury,Led workshop,Logistics,Notes kept in shared drive,Khulna,HR-10847
+2024-09-11,Mateo Chowdhury,Reviewed,Logistics,"Covered for a colleague
+while they were away",Remote,HR-10848
+2024-10-13,Mateo Chowdhury,Left,Logistics,"Asked for ""more time"" on the draft",,HR-10849
+2024-12-06,Rafael Kowalski,Joined,Design,"Two sessions, one cancelled",Sylhet,HR-10850
+2024-12-20,Rafael Kowalski,Audited,Design,"Covered for a colleague
+while they were away",Sylhet,HR-10851
+2025-01-12,Rafael Kowalski,Filed report,Sales,"Two sessions, one cancelled",Remote,HR-10852
+2025-02-11,Rafael Kowalski,Visited,Design,"Covered for a colleague
+while they were away",Remote,HR-10853
+2025-03-11,Rafael Kowalski,Visited,Design,"Asked for ""more time"" on the draft",Chattogram,HR-10854
+2025-04-09,Rafael Kowalski,Trained,Research,,Chattogram,HR-10855
+2025-05-17,Rafael Kowalski,Filed report,Design,"Quarterly review, follow-up scheduled",Remote,HR-10856
+2025-05-26,Rafael Kowalski,Filed report,Design,,Dhaka,HR-10857
+2025-06-16,Rafael Kowalski,Filed report,Design,"Asked for ""more time"" on the draft",Remote,HR-10858
+05/07/2025,Rafael Kowalski,Presented,Design,"Covered for a colleague
+while they were away",Khulna,HR-10859
+2025-07-30,Rafael Kowalski,Presented,Sales,"Two sessions, one cancelled",Dhaka,HR-10860
+2025-08-09,Rafael Kowalski,Led workshop,Sales,"Covered for a colleague
+while they were away",Sylhet,HR-10861
+2025-09-11,Rafael Kowalski,Filed report,Design,"Quarterly review, follow-up scheduled",Dhaka,HR-10862
+2025-10-08,Rafael Kowalski,Transferred,Support,"Asked for ""more time"" on the draft",Sylhet,HR-10863
+2025-10-16,Rafael Kowalski,Reviewed,Design,,Sylhet,HR-10864
+2025-11-29,Rafael Kowalski,Left,Support,,,HR-10865
+2024-12-29,Alice O'Brien,Joined,Research,"Asked for ""more time"" on the draft",Sylhet,HR-10866
+2025-01-06,Alice O'Brien,Audited,Research,"Asked for ""more time"" on the draft",Remote,HR-10867
+2025-01-16,Alice O'Brien,Shadowed,Research,Notes kept in shared drive,Dhaka,HR-10868
+2025-02-22,Alice O'Brien,Filed report,People & Culture,,Remote,HR-10869
+2025-03-23,Alice O'Brien,Shadowed,Research,"Asked for ""more time"" on the draft",Remote,HR-10870
+03/05/2025,Alice O'Brien,Presented,Research,,Chattogram,HR-10871
+2025-05-31,Alice O'Brien,Audited,Research,"Quarterly review, follow-up scheduled",Dhaka,HR-10872
+2025-06-22,Alice O'Brien,Audited,Research,,Khulna,HR-10873
+2025-07-21,Alice O'Brien,Presented,Research,"Quarterly review, follow-up scheduled",Remote,HR-10874
+2025-08-05,Alice O'Brien,Led workshop,Research,"Covered for a colleague
+while they were away",Khulna,HR-10875
+2025-09-17,Alice O'Brien,Audited,Research,,Khulna,HR-10876
+2025-10-26,Alice O'Brien,Reviewed,Research,"Quarterly review, follow-up scheduled",Chattogram,HR-10877
+2025-11-06,Alice O'Brien,Reviewed,Research,"Quarterly review, follow-up scheduled",Remote,HR-10878
+2025-12-02,Alice O'Brien,Presented,Research,Notes kept in shared drive,Dhaka,HR-10879
+2026-01-12,Alice O'Brien,Led workshop,Research,"Quarterly review, follow-up scheduled",Sylhet,HR-10880
+2026-02-23,Alice O'Brien,Led workshop,Research,"Covered for a colleague
+while they were away",Khulna,HR-10881
+2026-03-15,Alice O'Brien,Trained,Research,"Covered for a colleague
+while they were away",Sylhet,HR-10882
+21/01/2025,Jia Kowalski,Joined,Logistics,"Asked for ""more time"" on the draft",Remote,HR-10883
+2025-02-06,Jia Kowalski,Visited,Design,"Two sessions, one cancelled",Sylhet,HR-10884
+2025-03-15,Jia Kowalski,Presented,Logistics,,Sylhet,HR-10885
+2025-04-20,Jia Kowalski,Mentored,Logistics,"Covered for a colleague
+while they were away",Chattogram,HR-10886
+2025-06-03,Jia Kowalski,Trained,Support,,Chattogram,HR-10887
+2025-06-18,Jia Kowalski,Visited,Sales,Notes kept in shared drive,Dhaka,HR-10888
+2025-07-06,Jia Kowalski,Shadowed,Logistics,,Sylhet,HR-10889
+2025-07-24,Jia Kowalski,Shadowed,Logistics,"Asked for ""more time"" on the draft",Khulna,HR-10890
+2025-09-06,Jia Kowalski,Visited,Legal,"Two sessions, one cancelled",Khulna,HR-10891
+2025-09-18,Jia Kowalski,Visited,Logistics,"Two sessions, one cancelled",Remote,HR-10892
+2025-10-03,Jia Kowalski,Mentored,Logistics,,Remote,HR-10893
+2025-10-15,Jia Kowalski,Reviewed,Logistics,Notes kept in shared drive,Sylhet,HR-10894
+28/11/2025,Jia Kowalski,Trained,Design,"Asked for ""more time"" on the draft",Chattogram,HR-10895
+2025-12-22,Jia Kowalski,Presented,Legal,Notes kept in shared drive,Dhaka,HR-10896
+2026-01-29,Jia Kowalski,Transferred,Operations,,Remote,HR-10897
+2026-02-24,Jia Kowalski,Shadowed,Operations,"Asked for ""more time"" on the draft",Sylhet,HR-10898
+2024-02-02,Dana Nair,Joined,Support,"Asked for ""more time"" on the draft",Khulna,HR-10899
+2024-03-01,Dana Nair,Visited,Support,,Dhaka,HR-10900
+2024-03-26,Dana Nair,Presented,Support,"Two sessions, one cancelled",Chattogram,HR-10901
+2024-04-24,Dana Nair,Filed report,People & Culture,,Remote,HR-10902
+2024-05-11,Dana Nair,Trained,Support,"Two sessions, one cancelled",Chattogram,HR-10903
+2024-05-27,Dana Nair,Presented,People & Culture,"Asked for ""more time"" on the draft",Chattogram,HR-10904
+2024-07-08,Dana Nair,Mentored,Support,Notes kept in shared drive,Dhaka,HR-10905
+2024-08-07,Dana Nair,Left,Support,"Quarterly review, follow-up scheduled",,HR-10906
+08/01/2025,Wen Haddad,Joined,Legal,,Remote,HR-10907
+2025-01-17,Wen Haddad,Presented,Legal,"Covered for a colleague
+while they were away",Chattogram,HR-10908
+2025-02-21,Wen Haddad,Shadowed,Logistics,,Chattogram,HR-10909
+2025-03-02,Wen Haddad,Audited,Legal,"Asked for ""more time"" on the draft",Sylhet,HR-10910
+2025-03-07,Wen Haddad,Led workshop,Legal,,Chattogram,HR-10911
+2025-04-09,Wen Haddad,Led workshop,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10912
+2025-05-06,Wen Haddad,Reviewed,Legal,"Quarterly review, follow-up scheduled",Khulna,HR-10913
+2025-05-25,Wen Haddad,Filed report,Legal,Notes kept in shared drive,Sylhet,HR-10914
+2025-06-02,Wen Haddad,Audited,Legal,"Asked for ""more time"" on the draft",Remote,HR-10915
+2025-07-16,Wen Haddad,Mentored,Legal,Notes kept in shared drive,Remote,HR-10916
+2025-08-04,Wen Haddad,Visited,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10917
+2025-09-11,Wen Haddad,Visited,Design,,Chattogram,HR-10918
+22/10/2025,Wen Haddad,Mentored,Legal,,Remote,HR-10919
+2025-11-16,Wen Haddad,Filed report,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10920
+2025-12-22,Wen Haddad,Mentored,Legal,"Covered for a colleague
+while they were away",Remote,HR-10921
+2026-01-19,Wen Haddad,Filed report,Legal,,Chattogram,HR-10922
+2026-02-03,Wen Haddad,Visited,Legal,"Two sessions, one cancelled",Remote,HR-10923
+2026-02-23,Wen Haddad,Shadowed,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10924
+2024-02-06,Priya Okafor,Joined,Legal,,Chattogram,HR-10925
+2024-02-22,Priya Okafor,Led workshop,Design,Notes kept in shared drive,Dhaka,HR-10926
+2024-03-26,Priya Okafor,On leave,,,,HR-10927
+2024-05-04,Priya Okafor,Returned,Legal,,Chattogram,HR-10928
+2024-05-17,Priya Okafor,Filed report,Design,"Covered for a colleague
+while they were away",Khulna,HR-10929
+2024-06-04,Priya Okafor,Trained,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-10930
+21/06/2024,Priya Okafor,Led workshop,Legal,,Chattogram,HR-10931
+2024-07-27,Priya Okafor,Visited,Support,,Remote,HR-10932
+2024-08-19,Priya Okafor,Filed report,Finance,Notes kept in shared drive,Chattogram,HR-10933
+2024-08-30,Priya Okafor,Led workshop,Support,"Quarterly review, follow-up scheduled",Dhaka,HR-10934
+2024-09-10,Priya Okafor,Audited,Design,,Dhaka,HR-10935
+2024-09-15,Priya Okafor,Audited,Legal,"Covered for a colleague
+while they were away",Sylhet,HR-10936
+2024-09-27,Priya Okafor,Audited,Legal,"Covered for a colleague
+while they were away",Sylhet,HR-10937
+2024-11-10,Priya Okafor,Mentored,Legal,Notes kept in shared drive,Khulna,HR-10938
+2024-11-23,Priya Okafor,Presented,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10939
+2025-01-06,Priya Okafor,Presented,Finance,"Two sessions, one cancelled",Dhaka,HR-10940
+2025-02-11,Priya Okafor,Shadowed,Legal,"Covered for a colleague
+while they were away",Sylhet,HR-10941
+2025-03-25,Priya Okafor,Transferred,Logistics,Notes kept in shared drive,Dhaka,HR-10942
+16/04/2025,Priya Okafor,On leave,,,,HR-10943
+2025-05-28,Priya Okafor,Returned,Logistics,,Dhaka,HR-10944
+2025-06-14,Priya Okafor,Transferred,Finance,"Asked for ""more time"" on the draft",Khulna,HR-10945
+2025-07-11,Priya Okafor,Filed report,Operations,"Quarterly review, follow-up scheduled",Sylhet,HR-10946
+2025-08-04,Priya Okafor,Reviewed,Operations,"Asked for ""more time"" on the draft",Sylhet,HR-10947
+2025-09-13,Priya Okafor,Audited,Finance,"Quarterly review, follow-up scheduled",Dhaka,HR-10948
+2025-09-30,Priya Okafor,Shadowed,Sales,"Asked for ""more time"" on the draft",Remote,HR-10949
+2025-10-25,Priya Okafor,Shadowed,Legal,"Covered for a colleague
+while they were away",Sylhet,HR-10950
+2025-11-09,Priya Okafor,Visited,Operations,"Two sessions, one cancelled",Dhaka,HR-10951
+2025-12-23,Priya Okafor,Reviewed,Finance,,Sylhet,HR-10952
+2026-02-03,Priya Okafor,Visited,Finance,"Two sessions, one cancelled",Remote,HR-10953
+2026-03-04,Priya Okafor,Audited,Finance,"Quarterly review, follow-up scheduled",Dhaka,HR-10954
+18/03/2026,Priya Okafor,Transferred,Legal,"Covered for a colleague
+while they were away",Remote,HR-10955
+2024-07-14,Quinn Tanaka,Joined,Sales,Notes kept in shared drive,Remote,HR-10956
+2024-08-16,Quinn Tanaka,Transferred,Logistics,Notes kept in shared drive,Khulna,HR-10957
+2024-09-29,Quinn Tanaka,Reviewed,Logistics,"Quarterly review, follow-up scheduled",Chattogram,HR-10958
+2024-10-31,Quinn Tanaka,Transferred,People & Culture,Notes kept in shared drive,Dhaka,HR-10959
+2024-11-17,Quinn Tanaka,Audited,People & Culture,"Two sessions, one cancelled",Remote,HR-10960
+2024-12-04,Quinn Tanaka,Trained,Finance,"Two sessions, one cancelled",Khulna,HR-10961
+2025-01-02,Quinn Tanaka,Mentored,Design,,Khulna,HR-10962
+2025-01-10,Quinn Tanaka,Reviewed,Legal,"Two sessions, one cancelled",Chattogram,HR-10963
+2025-02-17,Quinn Tanaka,Filed report,People & Culture,Notes kept in shared drive,Chattogram,HR-10964
+2025-03-07,Quinn Tanaka,Presented,Sales,,Dhaka,HR-10965
+2025-03-21,Quinn Tanaka,Audited,People & Culture,Notes kept in shared drive,Remote,HR-10966
+18/04/2025,Quinn Tanaka,Presented,People & Culture,,Dhaka,HR-10967
+2025-05-20,Quinn Tanaka,Reviewed,People & Culture,Notes kept in shared drive,Chattogram,HR-10968
+2025-06-17,Quinn Tanaka,Mentored,People & Culture,Notes kept in shared drive,Sylhet,HR-10969
+2025-07-14,Quinn Tanaka,Transferred,Research,"Two sessions, one cancelled",Remote,HR-10970
+2025-07-30,Quinn Tanaka,Presented,Research,,Chattogram,HR-10971
+2025-08-05,Quinn Tanaka,Shadowed,Finance,"Quarterly review, follow-up scheduled",Sylhet,HR-10972
+2025-08-30,Quinn Tanaka,Mentored,Research,,Remote,HR-10973
+2025-10-08,Quinn Tanaka,Visited,Finance,Notes kept in shared drive,Dhaka,HR-10974
+2025-11-11,Quinn Tanaka,Shadowed,Research,"Two sessions, one cancelled",Remote,HR-10975
+2025-12-16,Quinn Tanaka,Presented,Research,"Covered for a colleague
+while they were away",Chattogram,HR-10976
+2025-12-25,Quinn Tanaka,Trained,Support,"Quarterly review, follow-up scheduled",Chattogram,HR-10977
+2026-01-29,Quinn Tanaka,Filed report,Research,,Remote,HR-10978
+09/02/2026,Quinn Tanaka,Led workshop,Research,"Covered for a colleague
+while they were away",Khulna,HR-10979
+2026-02-25,Quinn Tanaka,Transferred,Sales,,Sylhet,HR-10980
+2026-03-11,Quinn Tanaka,Audited,Sales,"Asked for ""more time"" on the draft",Remote,HR-10981
+2026-03-20,Quinn Tanaka,Led workshop,People & Culture,"Quarterly review, follow-up scheduled",Dhaka,HR-10982
+2024-12-25,José Chowdhury,Joined,Finance,,Chattogram,HR-10983
+2025-01-23,José Chowdhury,Mentored,Finance,Notes kept in shared drive,Remote,HR-10984
+2025-02-16,José Chowdhury,Mentored,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-10985
+2025-03-26,José Chowdhury,Filed report,Finance,"Covered for a colleague
+while they were away",Remote,HR-10986
+2025-04-09,José Chowdhury,Audited,Finance,"Covered for a colleague
+while they were away",Khulna,HR-10987
+2025-04-23,José Chowdhury,Audited,Legal,"Two sessions, one cancelled",Dhaka,HR-10988
+2025-05-17,José Chowdhury,Audited,Finance,,Chattogram,HR-10989
+2025-06-01,José Chowdhury,Mentored,Finance,"Two sessions, one cancelled",Remote,HR-10990
+20/06/2025,José Chowdhury,Audited,Operations,"Covered for a colleague
+while they were away",Sylhet,HR-10991
+2025-06-30,José Chowdhury,Mentored,Finance,,Remote,HR-10992
+2025-08-10,José Chowdhury,Presented,Finance,Notes kept in shared drive,Sylhet,HR-10993
+2025-08-17,José Chowdhury,Led workshop,Design,,Khulna,HR-10994
+2025-08-24,José Chowdhury,Led workshop,Design,,Sylhet,HR-10995
+2025-09-18,José Chowdhury,Visited,Finance,Notes kept in shared drive,Sylhet,HR-10996
+2025-10-26,José Chowdhury,Led workshop,Support,"Quarterly review, follow-up scheduled",Khulna,HR-10997
+2025-11-15,José Chowdhury,Audited,Finance,"Covered for a colleague
+while they were away",Khulna,HR-10998
+2025-12-27,José Chowdhury,Filed report,Finance,Notes kept in shared drive,Chattogram,HR-10999
+2026-01-27,José Chowdhury,Trained,Finance,,Sylhet,HR-11000
+2026-02-10,José Chowdhury,Led workshop,Finance,"Covered for a colleague
+while they were away",Sylhet,HR-11001
+2026-03-01,José Chowdhury,Presented,Finance,"Quarterly review, follow-up scheduled",Sylhet,HR-11002
+17/03/2026,José Chowdhury,Filed report,Finance,Notes kept in shared drive,Remote,HR-11003
+2026-03-22,José Chowdhury,Visited,Finance,"Two sessions, one cancelled",Sylhet,HR-11004
+2025-01-09,Rafael Tanaka,Joined,Design,"Asked for ""more time"" on the draft",Khulna,HR-11005
+2025-01-29,Rafael Tanaka,Transferred,Research,Notes kept in shared drive,Sylhet,HR-11006
+2025-02-20,Rafael Tanaka,Presented,Research,"Asked for ""more time"" on the draft",Sylhet,HR-11007
+2025-03-03,Rafael Tanaka,Presented,Finance,"Asked for ""more time"" on the draft",Chattogram,HR-11008
+2025-03-14,Rafael Tanaka,Mentored,Research,,Sylhet,HR-11009
+2025-04-22,Rafael Tanaka,Mentored,Design,"Asked for ""more time"" on the draft",Chattogram,HR-11010
+2025-05-15,Rafael Tanaka,Mentored,Research,"Covered for a colleague
+while they were away",Khulna,HR-11011
+2025-06-12,Rafael Tanaka,Filed report,Sales,"Two sessions, one cancelled",Dhaka,HR-11012
+2025-06-25,Rafael Tanaka,Reviewed,Research,"Covered for a colleague
+while they were away",Dhaka,HR-11013
+2025-07-20,Rafael Tanaka,Shadowed,Research,"Asked for ""more time"" on the draft",Dhaka,HR-11014
+02/08/2025,Rafael Tanaka,Shadowed,Research,,Dhaka,HR-11015
+2025-09-08,Rafael Tanaka,Reviewed,Operations,,Khulna,HR-11016
+2025-09-26,Rafael Tanaka,Mentored,Research,"Asked for ""more time"" on the draft",Dhaka,HR-11017
+2025-10-28,Rafael Tanaka,Filed report,Research,"Covered for a colleague
+while they were away",Chattogram,HR-11018
+2025-11-29,Rafael Tanaka,Visited,Design,"Covered for a colleague
+while they were away",Khulna,HR-11019
+2025-12-22,Rafael Tanaka,Shadowed,Research,,Chattogram,HR-11020
+2026-01-06,Rafael Tanaka,Presented,Finance,,Remote,HR-11021
+2026-02-10,Rafael Tanaka,Visited,People & Culture,,Chattogram,HR-11022
+2026-02-17,Rafael Tanaka,Mentored,Support,,Remote,HR-11023
+2026-03-11,Rafael Tanaka,Presented,Research,,Chattogram,HR-11024
+2024-03-28,Chen Tanaka,Joined,Operations,"Covered for a colleague
+while they were away",Sylhet,HR-11025
+2024-05-07,Chen Tanaka,Visited,Operations,Notes kept in shared drive,Khulna,HR-11026
+20/06/2024,Chen Tanaka,Left,Operations,"Two sessions, one cancelled",,HR-11027
+2024-04-12,Tariq Chowdhury,Joined,Research,"Covered for a colleague
+while they were away",Chattogram,HR-11028
+2024-04-25,Tariq Chowdhury,Transferred,Sales,"Covered for a colleague
+while they were away",Dhaka,HR-11029
+2024-05-26,Tariq Chowdhury,Reviewed,Sales,Notes kept in shared drive,Dhaka,HR-11030
+2024-05-31,Tariq Chowdhury,Mentored,Sales,"Two sessions, one cancelled",Dhaka,HR-11031
+2024-07-14,Tariq Chowdhury,Shadowed,Sales,"Asked for ""more time"" on the draft",Chattogram,HR-11032
+2024-07-20,Tariq Chowdhury,Led workshop,Sales,"Asked for ""more time"" on the draft",Remote,HR-11033
+2024-08-17,Tariq Chowdhury,Mentored,Sales,,Sylhet,HR-11034
+2024-09-12,Tariq Chowdhury,Shadowed,Sales,"Two sessions, one cancelled",Chattogram,HR-11035
+2024-09-25,Tariq Chowdhury,Visited,Sales,"Quarterly review, follow-up scheduled",Chattogram,HR-11036
+2024-09-30,Tariq Chowdhury,Reviewed,Sales,"Quarterly review, follow-up scheduled",Chattogram,HR-11037
+2024-10-20,Tariq Chowdhury,Led workshop,Finance,,Khulna,HR-11038
+20/11/2024,Tariq Chowdhury,Filed report,Sales,"Covered for a colleague
+while they were away",Dhaka,HR-11039
+2024-12-10,Tariq Chowdhury,On leave,,,,HR-11040
+2025-02-18,Tariq Chowdhury,Returned,Sales,,Khulna,HR-11041
+2025-02-25,Tariq Chowdhury,Filed report,Legal,"Quarterly review, follow-up scheduled",Sylhet,HR-11042
+2025-03-19,Tariq Chowdhury,Transferred,Support,,Remote,HR-11043
+2025-04-13,Tariq Chowdhury,On leave,,,,HR-11044
+2025-05-04,Tariq Chowdhury,Returned,Support,,Dhaka,HR-11045
+2025-06-10,Tariq Chowdhury,Trained,Support,,Remote,HR-11046
+2025-07-20,Tariq Chowdhury,Presented,Sales,"Asked for ""more time"" on the draft",Sylhet,HR-11047
+2025-07-31,Tariq Chowdhury,Audited,Support,"Covered for a colleague
+while they were away",Remote,HR-11048
+2025-08-28,Tariq Chowdhury,Transferred,Legal,"Asked for ""more time"" on the draft",Chattogram,HR-11049
+2025-10-08,Tariq Chowdhury,Left,Legal,"Quarterly review, follow-up scheduled",,HR-11050
+01/02/2025,Viktor Okafor,Joined,Design,"Quarterly review, follow-up scheduled",Sylhet,HR-11051
+2025-02-07,Viktor Okafor,Filed report,Design,,Chattogram,HR-11052
+2025-03-08,Viktor Okafor,Filed report,Legal,"Asked for ""more time"" on the draft",Khulna,HR-11053
+2025-04-15,Viktor Okafor,Visited,Design,"Quarterly review, follow-up scheduled",Khulna,HR-11054
+2025-04-24,Viktor Okafor,Filed report,Research,,Chattogram,HR-11055
+2025-05-10,Viktor Okafor,Transferred,Support,"Two sessions, one cancelled",Khulna,HR-11056
+2025-05-31,Viktor Okafor,Trained,Finance,,Dhaka,HR-11057
+2025-06-06,Viktor Okafor,Visited,Support,Notes kept in shared drive,Dhaka,HR-11058
+2025-06-20,Viktor Okafor,Reviewed,Support,Notes kept in shared drive,Remote,HR-11059
+2025-06-26,Viktor Okafor,Visited,Research,,Remote,HR-11060
+2025-08-06,Viktor Okafor,Mentored,People & Culture,"Covered for a colleague
+while they were away",Remote,HR-11061
+2025-08-25,Viktor Okafor,Led workshop,Support,,Khulna,HR-11062
+08/09/2025,Viktor Okafor,Presented,Support,"Asked for ""more time"" on the draft",Sylhet,HR-11063
+2025-10-15,Viktor Okafor,Audited,Support,"Two sessions, one cancelled",Dhaka,HR-11064
+2025-10-21,Viktor Okafor,Presented,Support,"Quarterly review, follow-up scheduled",Khulna,HR-11065
+2025-10-31,Viktor Okafor,Filed report,Support,Notes kept in shared drive,Chattogram,HR-11066
+2025-11-22,Viktor Okafor,Visited,Support,,Sylhet,HR-11067
+2025-11-29,Viktor Okafor,Filed report,Support,Notes kept in shared drive,Dhaka,HR-11068
+2025-12-15,Viktor Okafor,Trained,Sales,"Asked for ""more time"" on the draft",Remote,HR-11069
+2026-01-10,Viktor Okafor,Visited,Support,,Chattogram,HR-11070
+2026-02-24,Viktor Okafor,Shadowed,Support,,Khulna,HR-11071
+2026-03-12,Viktor Okafor,Led workshop,Support,"Two sessions, one cancelled",Sylhet,HR-11072
+2024-04-26,Emeka Tanaka,Joined,Research,Notes kept in shared drive,Chattogram,HR-11073
+2024-05-23,Emeka Tanaka,Shadowed,Research,"Quarterly review, follow-up scheduled",Chattogram,HR-11074
+28/05/2024,Emeka Tanaka,Shadowed,Research,"Quarterly review, follow-up scheduled",Khulna,HR-11075
+2024-06-04,Emeka Tanaka,Shadowed,Legal,,Khulna,HR-11076
+2024-06-20,Emeka Tanaka,Audited,Finance,"Covered for a colleague
+while they were away",Sylhet,HR-11077
+2024-07-23,Emeka Tanaka,Presented,Research,Notes kept in shared drive,Remote,HR-11078
+2024-09-03,Emeka Tanaka,Led workshop,Research,"Covered for a colleague
+while they were away",Sylhet,HR-11079
+2024-09-27,Emeka Tanaka,Visited,Research,Notes kept in shared drive,Sylhet,HR-11080
+2024-10-21,Emeka Tanaka,Led workshop,Research,Notes kept in shared drive,Dhaka,HR-11081
+2024-11-19,Emeka Tanaka,Presented,Research,,Khulna,HR-11082
+2024-12-16,Emeka Tanaka,Left,Research,,,HR-11083
+2025-02-16,Mei Silva,Joined,Operations,,Dhaka,HR-11084
+2025-02-25,Mei Silva,Visited,People & Culture,"Two sessions, one cancelled",Sylhet,HR-11085
+2025-03-05,Mei Silva,Presented,Legal,"Asked for ""more time"" on the draft",Khulna,HR-11086
+30/03/2025,Mei Silva,Filed report,Operations,,Remote,HR-11087
+2025-04-30,Mei Silva,Trained,Logistics,"Two sessions, one cancelled",Chattogram,HR-11088
+2025-06-14,Mei Silva,Visited,Operations,,Sylhet,HR-11089
+2025-07-20,Mei Silva,Mentored,Operations,"Quarterly review, follow-up scheduled",Sylhet,HR-11090
+2025-08-25,Mei Silva,Visited,Operations,,Dhaka,HR-11091
+2025-09-08,Mei Silva,Presented,People & Culture,,Sylhet,HR-11092
+2025-10-21,Mei Silva,Reviewed,Operations,"Asked for ""more time"" on the draft",Khulna,HR-11093
+2025-11-06,Mei Silva,Led workshop,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-11094
+2025-12-20,Mei Silva,Led workshop,Sales,,Sylhet,HR-11095
+2026-01-26,Mei Silva,Led workshop,Operations,"Asked for ""more time"" on the draft",Khulna,HR-11096
+2026-02-27,Mei Silva,Shadowed,Operations,Notes kept in shared drive,Khulna,HR-11097
+2026-03-08,Mei Silva,Led workshop,Operations,"Covered for a colleague
+while they were away",Dhaka,HR-11098
+03/12/2024,Ayesha Silva,Joined,Logistics,,Sylhet,HR-11099
+2024-12-10,Ayesha Silva,Presented,Logistics,Notes kept in shared drive,Remote,HR-11100
+2025-01-02,Ayesha Silva,Transferred,Legal,,Khulna,HR-11101
+2025-01-15,Ayesha Silva,Visited,Legal,"Quarterly review, follow-up scheduled",Chattogram,HR-11102
+2025-02-04,Ayesha Silva,Mentored,Legal,"Two sessions, one cancelled",Dhaka,HR-11103
+2025-02-25,Ayesha Silva,Presented,Legal,,Khulna,HR-11104
+2025-03-20,Ayesha Silva,Visited,Finance,"Two sessions, one cancelled",Sylhet,HR-11105
+2025-04-14,Ayesha Silva,Trained,Legal,,Khulna,HR-11106
+2025-05-02,Ayesha Silva,Presented,Legal,,Khulna,HR-11107
+2025-05-08,Ayesha Silva,Led workshop,Legal,"Asked for ""more time"" on the draft",Dhaka,HR-11108
+2025-06-21,Ayesha Silva,Shadowed,Legal,"Two sessions, one cancelled",Dhaka,HR-11109
+2025-07-21,Ayesha Silva,Filed report,Legal,Notes kept in shared drive,Remote,HR-11110
+04/08/2025,Ayesha Silva,Reviewed,Legal,Notes kept in shared drive,Khulna,HR-11111
+2025-08-10,Ayesha Silva,Presented,Operations,"Quarterly review, follow-up scheduled",Chattogram,HR-11112
+2025-08-25,Ayesha Silva,Led workshop,Legal,,Dhaka,HR-11113
+2025-09-29,Ayesha Silva,Shadowed,Sales,"Quarterly review, follow-up scheduled",Remote,HR-11114
+2025-10-19,Ayesha Silva,Led workshop,Design,"Covered for a colleague
+while they were away",Khulna,HR-11115
+2025-12-01,Ayesha Silva,Reviewed,Legal,"Covered for a colleague
+while they were away",Dhaka,HR-11116
+2026-01-14,Ayesha Silva,Shadowed,Legal,"Asked for ""more time"" on the draft",Khulna,HR-11117
+2026-02-01,Ayesha Silva,Reviewed,Legal,,Khulna,HR-11118
+2026-02-16,Ayesha Silva,Reviewed,Legal,,Remote,HR-11119
+2026-03-14,Ayesha Silva,Shadowed,Legal,"Quarterly review, follow-up scheduled",Chattogram,HR-11120
+2024-11-04,Wen Tanaka,Joined,Operations,"Two sessions, one cancelled",Remote,HR-11121
+2024-11-28,Wen Tanaka,Presented,Operations,"Two sessions, one cancelled",Remote,HR-11122
+03/01/2025,Wen Tanaka,Presented,Finance,Notes kept in shared drive,Remote,HR-11123
+2025-01-31,Wen Tanaka,Shadowed,Operations,"Quarterly review, follow-up scheduled",Chattogram,HR-11124
+2025-02-25,Wen Tanaka,Audited,Support,"Covered for a colleague
+while they were away",Sylhet,HR-11125
+2025-04-09,Wen Tanaka,Trained,Operations,"Covered for a colleague
+while they were away",Remote,HR-11126
+2025-05-22,Wen Tanaka,Shadowed,Operations,"Two sessions, one cancelled",Khulna,HR-11127
+2025-06-13,Wen Tanaka,Presented,Operations,,Chattogram,HR-11128
+2025-07-06,Wen Tanaka,Filed report,Operations,,Khulna,HR-11129
+2025-08-06,Wen Tanaka,Reviewed,Operations,,Remote,HR-11130
+2025-08-22,Wen Tanaka,Visited,Operations,,Khulna,HR-11131
+2025-09-01,Wen Tanaka,Reviewed,Operations,"Asked for ""more time"" on the draft",Chattogram,HR-11132
+2025-10-09,Wen Tanaka,Led workshop,People & Culture,Notes kept in shared drive,Khulna,HR-11133
+2025-10-18,Wen Tanaka,Trained,Operations,"Covered for a colleague
+while they were away",Chattogram,HR-11134
+30/10/2025,Wen Tanaka,Led workshop,Operations,"Two sessions, one cancelled",Dhaka,HR-11135
+2025-11-25,Wen Tanaka,Led workshop,Operations,Notes kept in shared drive,Dhaka,HR-11136
+2025-12-30,Wen Tanaka,Reviewed,Finance,"Quarterly review, follow-up scheduled",Remote,HR-11137
+2026-01-16,Wen Tanaka,Audited,Operations,"Asked for ""more time"" on the draft",Sylhet,HR-11138
+2026-01-31,Wen Tanaka,Trained,Operations,"Quarterly review, follow-up scheduled",Remote,HR-11139
+2026-02-23,Wen Tanaka,Presented,Design,"Two sessions, one cancelled",Khulna,HR-11140
+2026-03-21,Wen Tanaka,Trained,Operations,"Quarterly review, follow-up scheduled",Sylhet,HR-11141
+2024-03-26,Chen Rahman,Joined,People & Culture,"Quarterly review, follow-up scheduled",Remote,HR-11142
+2024-04-26,Chen Rahman,Led workshop,People & Culture,"Covered for a colleague
+while they were away",Sylhet,HR-11143
+2024-05-06,Chen Rahman,Audited,People & Culture,,Remote,HR-11144
+2024-05-23,Chen Rahman,Visited,People & Culture,,Dhaka,HR-11145
+2024-06-10,Chen Rahman,Mentored,People & Culture,,Khulna,HR-11146
+08/07/2024,Chen Rahman,Shadowed,Operations,"Asked for ""more time"" on the draft",Dhaka,HR-11147
+2024-07-27,Chen Rahman,Trained,People & Culture,,Chattogram,HR-11148
+2024-08-03,Chen Rahman,Shadowed,People & Culture,"Covered for a colleague
+while they were away",Dhaka,HR-11149
+2024-08-19,Chen Rahman,Visited,People & Culture,"Two sessions, one cancelled",Dhaka,HR-11150
+2024-08-27,Chen Rahman,Visited,People & Culture,"Asked for ""more time"" on the draft",Dhaka,HR-11151
+2024-09-23,Chen Rahman,Visited,Finance,"Two sessions, one cancelled",Khulna,HR-11152
+2024-10-11,Chen Rahman,Filed report,People & Culture,,Remote,HR-11153
+2024-10-23,Chen Rahman,Trained,Logistics,,Chattogram,HR-11154
+2024-12-04,Chen Rahman,Filed report,People & Culture,,Dhaka,HR-11155
+2025-01-09,Chen Rahman,Audited,People & Culture,,Remote,HR-11156
+2025-01-30,Chen Rahman,Trained,People & Culture,Notes kept in shared drive,Khulna,HR-11157
+2025-03-08,Chen Rahman,Filed report,People & Culture,,Khulna,HR-11158
+20/03/2025,Chen Rahman,Led workshop,People & Culture,"Covered for a colleague
+while they were away",Dhaka,HR-11159
+2025-04-27,Chen Rahman,Filed report,Support,"Covered for a colleague
+while they were away",Dhaka,HR-11160
+2025-06-05,Chen Rahman,Filed report,People & Culture,"Two sessions, one cancelled",Sylhet,HR-11161
+2025-06-10,Chen Rahman,Led workshop,Sales,"Quarterly review, follow-up scheduled",Sylhet,HR-11162
+2025-07-15,Chen Rahman,Mentored,People & Culture,Notes kept in shared drive,Dhaka,HR-11163
+2025-08-05,Chen Rahman,Transferred,Operations,"Two sessions, one cancelled",Sylhet,HR-11164
+2025-08-23,Chen Rahman,Mentored,Operations,"Covered for a colleague
+while they were away",Sylhet,HR-11165
+2025-09-08,Chen Rahman,Reviewed,People & Culture,,Dhaka,HR-11166
+2025-09-23,Chen Rahman,Filed report,Operations,Notes kept in shared drive,Chattogram,HR-11167
+2025-10-09,Chen Rahman,Trained,Finance,"Quarterly review, follow-up scheduled",Khulna,HR-11168
+2025-11-02,Chen Rahman,Visited,Support,"Quarterly review, follow-up scheduled",Remote,HR-11169
+2025-11-15,Chen Rahman,On leave,,,,HR-11170
+01/01/2026,Chen Rahman,Returned,Operations,,Khulna,HR-11171
+2026-01-11,Chen Rahman,Filed report,Research,,Chattogram,HR-11172
+2026-02-13,Chen Rahman,Presented,Support,"Two sessions, one cancelled",Dhaka,HR-11173
+2026-03-16,Chen Rahman,Presented,Operations,Notes kept in shared drive,Remote,HR-11174
+2024-08-15,Tariq Kowalski,Joined,Support,"Covered for a colleague
+while they were away",Remote,HR-11175
+2024-09-04,Tariq Kowalski,Trained,Finance,"Asked for ""more time"" on the draft",Chattogram,HR-11176
+2024-09-10,Tariq Kowalski,Left,Support,Notes kept in shared drive,,HR-11177
+2024-07-06,Sofia Rahman,Joined,Sales,Notes kept in shared drive,Dhaka,HR-11178
+2024-08-03,Sofia Rahman,Filed report,Sales,"Covered for a colleague
+while they were away",Dhaka,HR-11179
+2024-09-10,Sofia Rahman,Led workshop,Sales,,Sylhet,HR-11180
+2024-10-22,Sofia Rahman,Mentored,Sales,"Quarterly review, follow-up scheduled",Sylhet,HR-11181
+2024-11-30,Sofia Rahman,Filed report,Sales,Notes kept in shared drive,Dhaka,HR-11182
+08/12/2024,Sofia Rahman,Reviewed,Finance,"Asked for ""more time"" on the draft",Khulna,HR-11183
+2025-01-10,Sofia Rahman,Filed report,Sales,"Asked for ""more time"" on the draft",Remote,HR-11184
+2025-02-11,Sofia Rahman,Led workshop,Legal,,Remote,HR-11185
+2025-03-19,Sofia Rahman,Shadowed,Sales,"Two sessions, one cancelled",Remote,HR-11186
+2025-04-24,Sofia Rahman,On leave,,,,HR-11187
+2025-06-20,Sofia Rahman,Returned,Sales,,Chattogram,HR-11188
+2025-07-29,Sofia Rahman,Filed report,Sales,"Two sessions, one cancelled",Chattogram,HR-11189
+2025-09-02,Sofia Rahman,Audited,Sales,"Asked for ""more time"" on the draft",Dhaka,HR-11190
+2025-09-20,Sofia Rahman,Transferred,Finance,"Covered for a colleague
+while they were away",Dhaka,HR-11191
+2025-10-09,Sofia Rahman,Led workshop,Logistics,"Two sessions, one cancelled",Sylhet,HR-11192
+2025-10-15,Sofia Rahman,Reviewed,Sales,"Covered for a colleague
+while they were away",Remote,HR-11193
+2025-11-11,Sofia Rahman,Presented,Finance,"Asked for ""more time"" on the draft",Remote,HR-11194
+09/12/2025,Sofia Rahman,Presented,Finance,,Sylhet,HR-11195
+2026-01-11,Sofia Rahman,Presented,Support,"Two sessions, one cancelled",Khulna,HR-11196
+2026-02-02,Sofia Rahman,Reviewed,Operations,,Remote,HR-11197
+2026-02-08,Sofia Rahman,Led workshop,Logistics,"Quarterly review, follow-up scheduled",Chattogram,HR-11198
+2026-02-24,Sofia Rahman,Visited,Support,"Asked for ""more time"" on the draft",Khulna,HR-11199
+2026-03-04,Sofia Rahman,Led workshop,Finance,Notes kept in shared drive,Remote,HR-11200
+2025-03-17,Priya Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11201
+2025-03-17,Sofia Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11202
+2025-03-17,Zoë Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11203
+2025-03-17,Chen Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11204
+2025-03-17,Sofia Kowalski,Attended all-hands,People & Culture,,Dhaka,HR-11205
+2025-03-17,Omar O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11206
+17/03/2025,Mateo Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11207
+2025-03-17,Uma Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11208
+2025-03-17,Farah Rahman,Attended all-hands,People & Culture,,Dhaka,HR-11209
+2025-03-17,Leila Silva,Attended all-hands,People & Culture,,Dhaka,HR-11210
+2025-03-17,Rafael Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11211
+2025-03-17,Rafael Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11212
+2025-03-17,Mateo O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11213
+2025-03-17,Yusuf Müller,Attended all-hands,People & Culture,,Dhaka,HR-11214
+2025-03-17,Jia Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11215
+2025-03-17,Hana Nair,Attended all-hands,People & Culture,,Dhaka,HR-11216
+2025-03-17,Wen Chowdhury,Attended all-hands,People & Culture,,Dhaka,HR-11217
+2025-03-17,Ivan Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11218
+23/09/2025,Priya Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11219
+2025-09-23,Sofia Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11220
+2025-09-23,Zoë Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11221
+2025-09-23,Chen Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11222
+2025-09-23,Sofia Kowalski,Attended all-hands,People & Culture,,Dhaka,HR-11223
+2025-09-23,Omar O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11224
+2025-09-23,Mateo Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11225
+2025-09-23,Uma Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11226
+2025-09-23,Farah Rahman,Attended all-hands,People & Culture,,Dhaka,HR-11227
+2025-09-23,Leila Silva,Attended all-hands,People & Culture,,Dhaka,HR-11228
+2025-09-23,Rafael Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11229
+2025-09-23,Rafael Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11230
+23/09/2025,Mateo O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11231
+2025-09-23,Yusuf Müller,Attended all-hands,People & Culture,,Dhaka,HR-11232
+2025-09-23,Jia Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11233
+2025-09-23,Hana Nair,Attended all-hands,People & Culture,,Dhaka,HR-11234
+2025-09-23,Wen Chowdhury,Attended all-hands,People & Culture,,Dhaka,HR-11235
+2025-09-23,Ivan Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11236
+2026-01-14,Priya Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11237
+2026-01-14,Sofia Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11238
+2026-01-14,Zoë Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11239
+2026-01-14,Chen Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11240
+2026-01-14,Sofia Kowalski,Attended all-hands,People & Culture,,Dhaka,HR-11241
+2026-01-14,Omar O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11242
+14/01/2026,Mateo Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11243
+2026-01-14,Uma Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11244
+2026-01-14,Farah Rahman,Attended all-hands,People & Culture,,Dhaka,HR-11245
+2026-01-14,Leila Silva,Attended all-hands,People & Culture,,Dhaka,HR-11246
+2026-01-14,Rafael Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11247
+2026-01-14,Rafael Haddad,Attended all-hands,People & Culture,,Dhaka,HR-11248
+2026-01-14,Mateo O'Brien,Attended all-hands,People & Culture,,Dhaka,HR-11249
+2026-01-14,Yusuf Müller,Attended all-hands,People & Culture,,Dhaka,HR-11250
+2026-01-14,Jia Tanaka,Attended all-hands,People & Culture,,Dhaka,HR-11251
+2026-01-14,Hana Nair,Attended all-hands,People & Culture,,Dhaka,HR-11252
+2026-01-14,Wen Chowdhury,Attended all-hands,People & Culture,,Dhaka,HR-11253
+2026-01-14,Ivan Okafor,Attended all-hands,People & Culture,,Dhaka,HR-11254
+20/05/2025,chen haddad,Filed report,Finance,,Remote,HR-11255
+2025-03-09,Priya Haddad,Shadowed,Research,,Remote,HR-11256

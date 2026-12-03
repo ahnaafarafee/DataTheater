@@ -7,9 +7,10 @@ import { LARGE_CAST, STAGE } from "@/lib/datatheater/layout/layout";
 import { linkId } from "@/lib/datatheater/model/ids";
 import type { Entity, EntityId, Link, Point, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
 import type { Frame, FrameLink } from "@/lib/datatheater/playback/frame";
+import { emphasisFor, labelLengths, onStageFrame, type Emphasis } from "./declutter";
 
-/** Stage palette. The engine picks an index deterministically from each entity id. */
-const PALETTE = ["#e8875b", "#6cb7c9", "#d9b44a", "#a98bd6", "#7cc08a", "#e07a9b", "#8fa3e0", "#c9a27c"];
+/** Stage palette: mid-tone colors that read on the light stage. The engine picks an index deterministically from each entity id. */
+const PALETTE = ["#e07856", "#3f9fd0", "#e3b23c", "#5fae80", "#d8668a", "#4f74b8", "#c4956a", "#97a83f"];
 
 export function shortLabel(label: string, max = 16): string {
   return label.length > max ? `${label.slice(0, max - 1)}…` : label;
@@ -27,32 +28,34 @@ function onActivate(handler: () => void) {
 interface Props {
   model: TheaterModel;
   frame: Frame;
-  /** Participants to draw (all visible ones, or a focused subset for large casts). */
+  /** Participants to draw (all visible ones, or a large cast's scene). */
   drawn: EntityId[];
+  /** Where each drawn participant and context area stands (see `focusEntities`). */
+  positions: Record<EntityId, Point>;
   selection: EntityId | null;
+  /** Too many lines to label them all (see `isBusyStage`). */
+  busy: boolean;
   onSelect: (id: EntityId) => void;
   onOpenRecords: (title: string, recordIds: RecordId[]) => void;
 }
 
-export default function Stage({ model, frame, drawn, selection, onSelect, onOpenRecords }: Props) {
+export default function Stage({ model, frame, drawn, positions, selection, busy, onSelect, onOpenRecords }: Props) {
   const visible = new Set(drawn);
   const visibleContexts = new Set(frame.visibleContexts);
   const active = new Set(frame.activeEntities);
   const activeContexts = new Set(frame.activeContexts);
-  const at = (id: EntityId) => model.layout[id];
-  const small = model.entities.length > LARGE_CAST;
+  const at = (id: EntityId) => positions[id];
+  // A large cast's transfer or connection scene draws only active names, so spotlights would mark everyone.
+  const spotlights = model.entities.length <= LARGE_CAST || model.type === "event";
+  const idleTag = frame.cursor === null ? null : `no record in this ${model.type === "relationship" ? "period" : "moment"}`;
 
   const figures = model.entities.filter((e) => visible.has(e.id));
   const areas = model.contexts.filter((e) => visibleContexts.has(e.id));
   // Lines and parcels are drawn only between figures that are on stage; captions and lists keep them all.
-  const onStage: Frame = {
-    ...frame,
-    links: frame.links.filter((fl) => {
-      const link = model.links.find((l) => l.id === fl.id);
-      return link !== undefined && visible.has(link.a) && visible.has(link.b);
-    }),
-    transfers: frame.transfers.filter((t) => t.from !== undefined && t.to !== undefined && visible.has(t.from) && visible.has(t.to)),
-  };
+  const onStage = onStageFrame(model, frame, drawn);
+  // A busy stage drops line labels (hover, focus, or select a name to see them). The facts stay in captions and lists.
+  const labelMax = labelLengths(positions, drawn, 1);
+  const layer = { model, positions, busy, selection, onOpenRecords };
 
   return (
     <div className="stage">
@@ -63,18 +66,9 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
         className="stage__svg"
       >
         <defs>
-          <radialGradient id="stage-wash" cx="50%" cy="45%" r="65%">
-            <stop offset="0%" stopColor="#3a2a24" />
-            <stop offset="100%" stopColor="#120d10" />
-          </radialGradient>
-          <linearGradient id="stage-beam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffe2a8" stopOpacity="0.02" />
-            <stop offset="100%" stopColor="#ffe2a8" stopOpacity="0.28" />
-          </linearGradient>
-          <linearGradient id="stage-curtain" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#4a0f18" />
-            <stop offset="100%" stopColor="#7a1c28" />
-          </linearGradient>
+          <pattern id="stage-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="1.2" className="stage__dot" />
+          </pattern>
           <marker
             id="stage-arrow"
             viewBox="0 0 10 10"
@@ -89,32 +83,19 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
           </marker>
         </defs>
 
-        {/* Backdrop and proscenium. Decorative only. */}
+        {/* Backdrop: a plain canvas with a faint dot grid. Decorative only. */}
         <g aria-hidden="true">
-          <rect width={STAGE.width} height={STAGE.height} fill="url(#stage-wash)" />
-          <ellipse cx={500} cy={600} rx={520} ry={120} fill="#2a1d18" opacity={0.7} />
-          <path d="M0 0 H34 C30 200 40 420 22 600 H0 Z" fill="url(#stage-curtain)" />
-          <path d="M1000 0 H966 C970 200 960 420 978 600 H1000 Z" fill="url(#stage-curtain)" />
-          <path
-            d="M0 0 H1000 V26 Q975 46 950 26 Q925 46 900 26 Q875 46 850 26 Q825 46 800 26 Q775 46 750 26 Q725 46 700 26 Q675 46 650 26 Q625 46 600 26 Q575 46 550 26 Q525 46 500 26 Q475 46 450 26 Q425 46 400 26 Q375 46 350 26 Q325 46 300 26 Q275 46 250 26 Q225 46 200 26 Q175 46 150 26 Q125 46 100 26 Q75 46 50 26 Q25 46 0 26 Z"
-            fill="#5e1520"
-          />
+          <rect width={STAGE.width} height={STAGE.height} className="stage__ground" />
+          <rect width={STAGE.width} height={STAGE.height} fill="url(#stage-dots)" />
         </g>
 
-        {/* Spotlights on whoever is active in this moment. */}
+        {/* A pool of light under whoever is active in this moment. */}
         <g aria-hidden="true">
           {figures
-            .filter((e) => active.has(e.id))
+            .filter((e) => spotlights && active.has(e.id))
             .map((e) => {
               const p = at(e.id);
-              return (
-                <polygon
-                  key={`beam-${e.id}`}
-                  className="stage__beam"
-                  points={`${p.x - 26},30 ${p.x + 26},30 ${p.x + 70},${p.y + 48} ${p.x - 70},${p.y + 48}`}
-                  fill="url(#stage-beam)"
-                />
-              );
+              return <ellipse key={`beam-${e.id}`} className="stage__beam" cx={p.x} cy={p.y + 46} rx={52} ry={13} />;
             })}
         </g>
 
@@ -138,12 +119,15 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
           {frame.activities
             .filter((a) => a.actor && a.subject && visible.has(a.actor))
             .map((a) => {
+              const emphasis = emphasisFor(busy, selection, [a.actor, a.subject]);
               const from = at(a.actor!);
               const to = at(a.subject!);
-              const mid = { x: (from.x + to.x) / 2, y: (from.y + 48 + to.y - 26) / 2 };
+              // Start below the actor's name (and its "no record" tag), so the line never crosses the text.
+              const startY = from.y + 100;
+              const mid = { x: (from.x + to.x) / 2, y: (startY + to.y - 26) / 2 };
               return (
-                <g key={`link-${a.id}`} className="stage__connector">
-                  <line x1={from.x} y1={from.y + 48} x2={to.x} y2={to.y - 26} />
+                <g key={`link-${a.id}`} className={`stage__connector${emphasisClass(emphasis)}`}>
+                  <line x1={from.x} y1={startY} x2={to.x} y2={to.y - 26} />
                   <text x={mid.x} y={mid.y} className="stage__connector-label">
                     {shortLabel(a.action ?? "", 20)}
                   </text>
@@ -153,10 +137,10 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
         </g>
 
         {/* Connections recorded in this frame's scope. */}
-        <LinkLayer model={model} frame={onStage} onOpenRecords={onOpenRecords} />
+        <LinkLayer {...layer} frame={onStage} />
 
         {/* Transfers at this moment: a static trail and label carry the facts; the parcel is motion only. */}
-        <TransferLayer model={model} frame={onStage} onOpenRecords={onOpenRecords} />
+        <TransferLayer {...layer} frame={onStage} />
 
         <g>
           {figures.map((e) => (
@@ -167,7 +151,8 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
               y={at(e.id).y}
               active={active.has(e.id)}
               selected={selection === e.id}
-              small={small}
+              idleTag={idleTag}
+              labelMax={labelMax[e.id]}
               onSelect={() => onSelect(e.id)}
             />
           ))}
@@ -177,6 +162,8 @@ export default function Stage({ model, frame, drawn, selection, onSelect, onOpen
   );
 }
 
+const emphasisClass = (e: Emphasis) => (e === "normal" ? "" : ` is-${e}`);
+type LayerProps = Pick<Props, "model" | "frame" | "positions" | "onOpenRecords" | "selection" | "busy">;
 /** Figures stand at their layout point; lines attach at mid-body. */
 const BODY_Y = 12;
 /** Keep line ends clear of the figure so arrowheads stay visible. */
@@ -184,7 +171,7 @@ const END_PAD = 48;
 /** Half-width of a link's click and tap area. */
 const HIT = 12;
 
-function LinkLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame" | "onOpenRecords">) {
+function LinkLayer({ model, frame, positions, busy, selection, onOpenRecords }: LayerProps) {
   if (frame.links.length === 0) return null;
   const byId = new Map(model.links.map((l) => [l.id, l]));
   const present = new Set(frame.links.map((l) => l.id));
@@ -200,11 +187,12 @@ function LinkLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame
             model={model}
             link={link}
             frameLink={fl}
-            from={model.layout[link.a]}
-            to={model.layout[link.b]}
+            from={positions[link.a]}
+            to={positions[link.b]}
             // A→B and B→A both drawn: nudge each to its own side.
             offset={link.directed && present.has(linkId(link.b, link.a, true)) ? 8 : 0}
             maxWeight={maxWeight}
+            emphasis={emphasisFor(busy, selection, [link.a, link.b])}
             firstHere={frame.cursor !== null && frame.cursor > 0 && Math.min(...link.observations.map((o) => o.moment ?? 0)) === frame.cursor}
             onOpen={() => onOpenRecords(linkCaption(model, link, fl.observations), fl.observations.map((o) => o.recordId))}
           />
@@ -255,7 +243,7 @@ function hitArea({ x1, y1, x2, y2, ux, uy }: Segment, plus = HIT, minus = HIT): 
     .join(" ");
 }
 
-function TransferLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "frame" | "onOpenRecords">) {
+function TransferLayer({ model, frame, positions, busy, selection, onOpenRecords }: LayerProps) {
   if (frame.transfers.length === 0) return null;
   const directions = new Set(frame.transfers.map((t) => `${t.from}→${t.to}`));
   const seen = new Map<string, number>();
@@ -266,7 +254,7 @@ function TransferLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "f
         const pair = `${t.from}→${t.to}`;
         const repeat = seen.get(pair) ?? 0;
         seen.set(pair, repeat + 1);
-        const s = segment(model.layout[t.from], model.layout[t.to], directions.has(`${t.to}→${t.from}`) ? 9 : 0);
+        const s = segment(positions[t.from], positions[t.to], directions.has(`${t.to}→${t.from}`) ? 9 : 0);
         const amount = formatAmount(t.amount ?? 0, t.unit);
         const side = directions.has(`${t.to}→${t.from}`) ? 1 : -1;
         // Labels sit clear of the parcel's path (half-height 12); repeated transfers between a pair stack them.
@@ -284,7 +272,7 @@ function TransferLayer({ model, frame, onOpenRecords }: Pick<Props, "model" | "f
         return (
           <g
             key={t.id}
-            className="transfer"
+            className={`transfer${emphasisClass(emphasisFor(busy, selection, [t.from, t.to]))}`}
             role="button"
             tabIndex={0}
             aria-label={`${from} sent ${amount} to ${to}. Show record`}
@@ -319,11 +307,12 @@ interface LinkLineProps {
   to: Point;
   offset: number;
   maxWeight: number;
+  emphasis: Emphasis;
   firstHere: boolean;
   onOpen: () => void;
 }
 
-function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, firstHere, onOpen }: LinkLineProps) {
+function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, emphasis, firstHere, onOpen }: LinkLineProps) {
   const seg = segment(from, to, offset);
   const { x1, y1, x2, y2, ux, uy } = seg;
 
@@ -339,7 +328,7 @@ function LinkLine({ model, link, frameLink, from, to, offset, maxWeight, firstHe
 
   return (
     <g
-      className="link"
+      className={`link${emphasisClass(emphasis)}`}
       role="button"
       tabIndex={0}
       aria-label={`${spoken}${firstHere ? ", first recorded here" : ""}. Show records`}
@@ -378,18 +367,21 @@ interface FigureProps {
   y: number;
   active: boolean;
   selected: boolean;
-  /** Large casts draw smaller figures on a denser grid. */
-  small?: boolean;
+  /** Shown under a selected figure that has no record in this frame, e.g. "no record in this moment". */
+  idleTag?: string | null;
+  /** Longest label that fits beside the neighboring figures. */
+  labelMax?: number;
   onSelect: () => void;
 }
 
-function Figure({ entity, x, y, active, selected, small, onSelect }: FigureProps) {
+function Figure({ entity, x, y, active, selected, idleTag, labelMax, onSelect }: FigureProps) {
   const color = PALETTE[entity.style.palette];
-  const state = [active ? "active in this moment" : null, selected ? "selected" : null].filter(Boolean).join(", ");
+  const idle = selected && !active && idleTag ? idleTag : null;
+  const state = [active ? "active in this moment" : null, selected ? "selected" : null, idle].filter(Boolean).join(", ");
   return (
     <g
       className={`figure${active ? " is-active" : ""}${selected ? " is-selected" : ""}`}
-      transform={`translate(${x} ${y})${small ? " scale(0.62)" : ""}`}
+      transform={`translate(${x} ${y})`}
       data-entity={entity.id}
       role="button"
       tabIndex={0}
@@ -400,12 +392,18 @@ function Figure({ entity, x, y, active, selected, small, onSelect }: FigureProps
     >
       <title>{entity.label}</title>
       <ellipse className="figure__shadow" cy={46} rx={34} ry={9} />
-      {selected && <circle className="figure__ring" cy={14} r={46} />}
+      {/* Clear of the name below: the ring ends at y 52, the label starts near y 58. */}
+      {selected && <circle className="figure__ring" cy={10} r={42} />}
       <path className="figure__body" d="M -24 44 Q -24 8 0 8 Q 24 8 24 44 Z" fill={color} />
       <circle className="figure__head" cy={-10} r={15} fill={color} />
       <text className="figure__label" y={72}>
-        {shortLabel(entity.label, small ? 12 : 16)}
+        {shortLabel(entity.label, labelMax ?? 16)}
       </text>
+      {idle && (
+        <text className="figure__tag" y={92}>
+          {idle}
+        </text>
+      )}
     </g>
   );
 }

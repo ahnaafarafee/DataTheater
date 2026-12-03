@@ -46,7 +46,7 @@ DataTheater recognizes the structure from header names, value types, and which c
 | Numbers | Plain or comma-grouped (`1,250.5`). Blank stays blank, never zero. Negative transfer amounts (refunds) are rejected for now. |
 | Names | Surrounding spaces are trimmed. Names that differ only by capitalization are flagged for review, not merged. |
 | Insights | A relationship's change is compared only between consecutive periods with exactly one value each. A zero baseline gives no percentage. Several values in one period are listed, not combined. Different units are never added together. |
-| Large casts | Above 24 names, the stage draws up to 24 (the selection, whoever is active, and their neighbors first). The cast list, event list, and evidence always include everyone. |
+| Large casts | Above 24 names, each moment is drawn as its own scene: up to 8 of its records (the selected name's first, fewer if they would crowd), the names they connect, and the selection. Positions are arranged per moment. The cast list, event list, and evidence always include everyone. |
 | Not included | A measurements-over-time adapter (e.g. population by country and year), multiple stage designs, AI interpretation, accounts, and saved sessions. |
 
 ## Privacy

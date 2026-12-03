@@ -112,7 +112,10 @@ export default function Studio() {
 
   return (
     <main className="studio-message studio-message--wide">
-      <Link href="/" className="theater__home">
+      <Link href="/" className="brand theater__home">
+        <span className="mark" aria-hidden="true">
+          D
+        </span>
         DataTheater
       </Link>
       <h1>Upload a spreadsheet</h1>

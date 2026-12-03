@@ -7,6 +7,9 @@ interface Props {
   rows?: number;
 }
 
+/** Characters above which a preview cell may wrap. */
+const LONG_CELL = 24;
+
 /** The first records of the table, with the role each column currently plays. */
 export default function TablePreview({ table, mapping, rows = 8 }: Props) {
   const roleOf = new Map<number, Role[]>();
@@ -40,11 +43,15 @@ export default function TablePreview({ table, mapping, rows = 8 }: Props) {
               <th scope="row" className="preview__ref">
                 {formatRef(r.ref)}
               </th>
-              {r.cells.map((cell, i) => (
-                <td key={i} className={roleOf.has(i) ? "is-mapped" : undefined}>
-                  {cell.text}
-                </td>
-              ))}
+              {r.cells.map((cell, i) => {
+                // Short values (dates, names, amounts) stay on one line; only long text wraps.
+                const className = [roleOf.has(i) ? "is-mapped" : "", cell.text.length > LONG_CELL ? "is-long" : ""].filter(Boolean).join(" ");
+                return (
+                  <td key={i} className={className || undefined}>
+                    {cell.text}
+                  </td>
+                );
+              })}
             </tr>
           ))}
         </tbody>

@@ -15,6 +15,10 @@ const eslintConfig = defineConfig([
     // Test output.
     "test-results/**",
     "playwright-report/**",
+    // Third-party agent skills installed by `npx skills add` (not app code).
+    ".agents/**",
+    ".claude/**",
+    ".kiro/skills/**",
   ]),
 ]);
 

@@ -32,7 +32,7 @@ export default function SheetPicker({ sheets, onChoose }: Props) {
                   ))}
                 </tbody>
               </table>
-              <button type="button" className="button button--primary" onClick={() => onChoose(i)}>
+              <button type="button" className="button" onClick={() => onChoose(i)}>
                 Use “{s.name}”
               </button>
             </li>
