@@ -3,6 +3,8 @@ import type { Mapping } from "@/lib/datatheater/model/types";
 import { classifyTime, dayValue } from "@/lib/datatheater/validate/dates";
 import { parseNumber } from "@/lib/datatheater/validate/numbers";
 import { validate } from "@/lib/datatheater/validate/validate";
+import { parseCsvBytes } from "@/lib/datatheater/import/csv";
+import { gridToTable } from "@/lib/datatheater/import/table";
 import { tableFromText } from "./helpers";
 
 const eventMapping: Mapping = { type: "event", roles: { time: 0, actor: 1, action: 2 } };
@@ -37,6 +39,25 @@ describe("dates", () => {
   it("rejects a column that mixes years and full dates", () => {
     expect(codes("D,A,B\n2025,x,y\n2026-01-01,x,y\n")).toEqual(["mixed_time_precision"]);
   });
+
+  it("asks for a century for two-digit years, once for the column, and never guesses one", () => {
+    const text = "D,A,B\n04/03/24,x,y\n25/03/24,x,y\n";
+    const r = validate(tableFromText(text), eventMapping);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.issues.map((i) => i.code)).toEqual(["two_digit_year"]);
+      expect(r.issues[0]).toMatchObject({ found: "04/03/24", recordIds: ["r1", "r2"], ref: { record: 2 } });
+      expect(r.issues[0].message).toContain("24 could be 2024 or 1924");
+    }
+    const chosen = validate(tableFromText(text), { ...eventMapping, century: 20 });
+    expect(chosen.ok && chosen.rows.map((x) => x.time!.label)).toEqual(["Mar 4, 2024", "Mar 25, 2024"]);
+    const older = validate(tableFromText(text), { ...eventMapping, century: 19 });
+    expect(older.ok && older.rows[0].time!.label).toBe("Mar 4, 1924");
+  });
+
+  it("reports a two-digit year and an unknown day/month order together", () => {
+    expect(codes("D,A,B\n04/03/24,x,y\n")).toEqual(["ambiguous_date_order", "two_digit_year"]);
+  });
 });
 
 describe("numbers", () => {
@@ -49,6 +70,51 @@ describe("numbers", () => {
     expect(parseNumber({ text: "1,250.5" })).toEqual({ kind: "number", value: 1250.5 });
     expect(parseNumber({ text: "12 crates" }).kind).toBe("invalid");
     expect(parseNumber({ text: "1,25" }).kind).toBe("invalid");
+  });
+
+  it("keeps a currency symbol written before or after the number, with the sign on either side", () => {
+    expect(parseNumber({ text: "£60,519.22" })).toEqual({ kind: "number", value: 60519.22, symbol: "£" });
+    expect(parseNumber({ text: "-£32,434.80" })).toEqual({ kind: "number", value: -32434.8, symbol: "£" });
+    expect(parseNumber({ text: "£-5" })).toEqual({ kind: "number", value: -5, symbol: "£" });
+    expect(parseNumber({ text: "12 €" })).toEqual({ kind: "number", value: 12, symbol: "€" });
+    expect(parseNumber({ text: "৳ 500" })).toEqual({ kind: "number", value: 500, symbol: "৳" });
+    expect(parseNumber({ text: "£" }).kind).toBe("invalid");
+    expect(parseNumber({ text: "£5£" }).kind).toBe("invalid");
+  });
+});
+
+describe("opt-in choices", () => {
+  const tx: Mapping = { type: "transaction", roles: { time: 0, sender: 1, receiver: 2, amount: 3 } };
+  const LEDGER = "Date,Entity,Supplier,Amount\n2024-03-04,HMPPS,Brook,£100\n2024-03-05,HMPPS,Brook,-£40\n,,,£60\n";
+
+  it("blocks a negative amount unless it is shown reversed, and lists every reversed record", () => {
+    const blocked = validate(tableFromText(LEDGER), tx);
+    expect(!blocked.ok && blocked.issues.map((i) => i.code)).toEqual(["missing_value", "negative_amount_unsupported", "missing_value", "missing_value"]);
+    const r = validate(tableFromText(LEDGER), { ...tx, reverseNegatives: true, skipIncomplete: true });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.rows.map((row) => [row.num.amount, row.symbol])).toEqual([[100, "£"], [-40, "£"]]);
+      const reversed = r.reviews.find((i) => i.code === "reversed_negative")!;
+      expect(reversed).toMatchObject({ recordIds: ["r2"], message: "1 negative amount is shown as a transfer in the other direction." });
+    }
+  });
+
+  it("leaves out records with a blank required value only when asked, and names them", () => {
+    const r = validate(tableFromText(LEDGER), { ...tx, reverseNegatives: true, skipIncomplete: true });
+    expect(r.ok && r.reviews.find((i) => i.code === "skipped_incomplete")).toMatchObject({
+      recordIds: ["r3"],
+      ref: { record: 4 },
+      message: "1 record is left out because a required value is blank.",
+    });
+    const all = validate(tableFromText("Date,Entity,Supplier,Amount\n,,,5\n"), { ...tx, skipIncomplete: true });
+    expect(!all.ok && all.issues.map((i) => i.code)).toEqual(["no_records"]);
+  });
+
+  it("flags a file that was read as Windows-1252", () => {
+    const bytes = new Uint8Array([...new TextEncoder().encode("D,A,B\n2026-01-01,Ren"), 0xe9, ...new TextEncoder().encode(",joined\n")]);
+    const r = validate(gridToTable(parseCsvBytes(bytes, "old.csv")), eventMapping);
+    expect(r.ok && r.reviews.map((i) => i.code)).toEqual(["encoding_fallback"]);
+    expect(r.ok && r.rows[0].text.actor).toBe("René");
   });
 });
 

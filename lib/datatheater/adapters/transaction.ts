@@ -11,9 +11,16 @@ export function transferCaption(sender: string, receiver: string, amount: number
   return `${sender} sent ${formatAmount(amount, unit)} to ${receiver}`;
 }
 
+/** A negative record shown the other way: "B sent £50 to A (recorded as −£50 from A to B)". */
+export function reversedCaption(sender: string, receiver: string, amount: number, unit?: string): string {
+  return `${transferCaption(receiver, sender, amount, unit)} (recorded as ${formatAmount(-amount, unit)} from ${sender} to ${receiver})`;
+}
+
 /**
  * Time + sender + receiver + amount (+ optional unit) → transfers that move on stage.
- * Amounts are what the file records; no balance or currency is inferred.
+ * Amounts are what the file records; no balance or currency is inferred. A currency symbol written
+ * in the amount cell is that transfer's unit. With `reverseNegatives`, a negative amount is shown as
+ * the positive amount moving the other way, and its caption says so.
  */
 export function buildTransactionTheater({ table, mapping, rows }: AdapterInput): AdapterOutput {
   const header = (role: "sender" | "receiver") => table.columns[mapping.roles[role]!].display;
@@ -27,21 +34,29 @@ export function buildTransactionTheater({ table, mapping, rows }: AdapterInput):
 
   const events: StageEvent[] = timeline.ordered.map((row) => {
     const { moment, order } = timeline.placement.get(row.recordId)!;
-    const from = participants.add("participant", row.text.sender!, header("sender"), moment, row.recordId);
-    const to = participants.add("participant", row.text.receiver!, header("receiver"), moment, row.recordId);
-    const amount = row.num.amount!;
-    const unit = unitColumn ? row.text.unit : fixedUnit;
+    const sender = participants.add("participant", row.text.sender!, header("sender"), moment, row.recordId);
+    const receiver = participants.add("participant", row.text.receiver!, header("receiver"), moment, row.recordId);
+    const recorded = row.num.amount!;
+    const reversed = recorded < 0;
+    const amount = Math.abs(recorded);
+    // A unit column wins; then a symbol written in the amount; then the unit set in the mapping.
+    const written = !unitColumn && row.symbol !== undefined;
+    const unit = unitColumn ? row.text.unit : (row.symbol ?? fixedUnit);
     return {
       id: eventId(row),
       recordId: row.recordId,
       moment,
       order,
       kind: "transfer",
-      from,
-      to,
+      from: reversed ? receiver : sender,
+      to: reversed ? sender : receiver,
       amount,
       ...(unit ? { unit } : {}),
-      caption: transferCaption(row.text.sender!, row.text.receiver!, amount, unit),
+      ...(written ? { unitWritten: true as const } : {}),
+      ...(reversed ? { reversed: true as const } : {}),
+      caption: reversed
+        ? reversedCaption(row.text.sender!, row.text.receiver!, amount, unit)
+        : transferCaption(row.text.sender!, row.text.receiver!, amount, unit),
     };
   });
 

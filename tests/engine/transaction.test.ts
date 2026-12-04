@@ -121,6 +121,26 @@ describe("transfer totals", () => {
     expect(transfersOf(ledger, "p:Charlie", 1).map((e) => e.caption)).toEqual(["Bob sent 60 to Charlie"]);
   });
 
+  it("uses a currency symbol written in the amount as that transfer's unit", () => {
+    const m = modelFromText(`${HEADER}2026-01-01,Ada,Bo,£60519.22\n2026-01-02,Ada,Bo,$5\n2026-01-03,Ada,Bo,7\n`, mapping);
+    expect(m.events.map((e) => [e.unit, e.unitWritten, e.caption])).toEqual([
+      ["£", true, "Ada sent £60,519.22 to Bo"],
+      ["$", true, "Ada sent $5 to Bo"],
+      [undefined, undefined, "Ada sent 7 to Bo"],
+    ]);
+    // Different symbols are different units: never added together.
+    expect(totals(m, "p:Bo", 2).groups.map((g) => [g.unit, g.received])).toEqual([["£", 60519.22], ["$", 5], [null, 7]]);
+  });
+
+  it("shows an opted-in negative amount as the positive amount moving the other way", () => {
+    const m = modelFromText(`${HEADER}2026-01-01,HMPPS,Brook,£100\n2026-01-02,HMPPS,Brook,-£32434.80\n`, { ...mapping, reverseNegatives: true });
+    const [, refund] = m.events;
+    expect(refund).toMatchObject({ from: "p:Brook", to: "p:HMPPS", amount: 32434.8, unit: "£", reversed: true });
+    expect(refund.caption).toBe("Brook sent £32,434.80 to HMPPS (recorded as −£32,434.80 from HMPPS to Brook)");
+    expect(totals(m, "p:HMPPS", 1).groups[0]).toMatchObject({ sent: 100, received: 32434.8 });
+    expect(evidence(m, [refund.recordId])[0].cells.map((c) => c.text)).toEqual(["2026-01-02", "HMPPS", "Brook", "-£32434.80"]);
+  });
+
   it("profiles a Currency column as the unit role", () => {
     const p = profileTable(tableFromText("Date,Sender,Receiver,Amount,Currency\n2026-01-01,Ada,Bo,5,USD\n"));
     expect(p.candidates[0].mapping).toEqual({ type: "transaction", roles: { time: 0, sender: 1, receiver: 2, amount: 3, unit: 4 } });

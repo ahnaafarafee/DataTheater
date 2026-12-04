@@ -92,6 +92,9 @@ The work was built in milestones. Each milestone is a numbered task below, ends 
   - [x] 8.3 A link into the studio starts from its URL, even after an earlier upload or sample: the workspace is keyed by `useRouter().bfcacheId`. Browser back and forward still return to the theater the user left. _R1.6_
     - Checked Dec 4: a one-off Playwright run (not kept) failed before the fix (Upload a spreadsheet showed the old theater; a replayed sample stayed on Jan 5) and passed after it, on desktop and phone.
   - [x] 8.4 Spec files follow Kiro's format: requirements (Introduction, Glossary, `### Requirement N:` with User Story and Acceptance Criteria), design (Overview, Architecture, Components and Interfaces, Data Models, Correctness Properties, Error Handling, Testing Strategy), and this plan. Requirement numbering is unchanged, so R-references still hold.
+  - [x] 8.5 Real CSVs from the web open. The March 2024 HMPPS "spend over £25,000" export went from 2,030 issues to 42 in 4 groups, and opens with three visible choices. _R2.1, R3.7, R3.10, R4.4, R4.8, R4.9, R4.13_
+    - Windows-1252 fallback with a review flag; grouped issues; two-digit years with a chosen century; currency symbols as per-row units; opt-in reversed negatives and left-out incomplete records, each listed; payment words and the sibling guard in the profiler.
+    - Tests: decoding, two-digit years, symbols, negatives, left-out records, grouping, profiler ledgers; E2E: a messy spending export opens after the three choices.
 
 ## Notes
 

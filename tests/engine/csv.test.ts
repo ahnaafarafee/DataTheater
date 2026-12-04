@@ -41,6 +41,15 @@ describe("CSV import", () => {
     expect(table.records[0].cells.map((c) => c.text)).toEqual(["1", "", ""]);
   });
 
+  it("reads bytes that are not valid UTF-8 as Windows-1252 and says so", () => {
+    // "£" is 0xA3 in Windows-1252, an invalid byte on its own in UTF-8.
+    const bytes = new Uint8Array([...new TextEncoder().encode("Amount,Note\n"), 0xa3, ...new TextEncoder().encode("5,caf"), 0xe9, 0x0a]);
+    const table = gridToTable(parseCsvBytes(bytes, "old.csv"));
+    expect(table.encoding).toBe("windows-1252");
+    expect(table.records[0].cells.map((c) => c.text)).toEqual(["£5", "café"]);
+    expect(gridToTable(parseCsvBytes(new TextEncoder().encode("A\n£5\n"), "new.csv")).encoding).toBeUndefined();
+  });
+
   it("reports an unclosed quote", () => {
     expect(() => parseCsv('A,B\n1,"open\n', "bad.csv")).toThrow(ImportError);
   });

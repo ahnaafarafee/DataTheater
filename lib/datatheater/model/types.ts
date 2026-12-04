@@ -33,10 +33,14 @@ export interface RawGridRow {
   cells: RawCell[];
 }
 
+/** Set when a CSV's bytes were not valid UTF-8 and were read as Windows-1252 instead. */
+export type TextEncoding = "windows-1252";
+
 /** Every parsed row of one CSV file or one worksheet, before a header row is chosen. */
 export interface RawGrid {
   file: string;
   sheet?: string;
+  encoding?: TextEncoding;
   rows: RawGridRow[];
 }
 
@@ -58,6 +62,7 @@ export interface RawRecord {
 export interface RawTable {
   file: string;
   sheet?: string;
+  encoding?: TextEncoding;
   headerRef: SourceRef;
   columns: Column[];
   records: RawRecord[];
@@ -97,6 +102,12 @@ export interface Mapping {
   unit?: UnitSetting;
   /** Only needed when slashed dates cannot be resolved from the data. */
   dateOrder?: "DMY" | "MDY";
+  /** Only needed for two-digit years such as 04/03/24: 20 reads "24" as 2024, 19 as 1924. Never guessed. */
+  century?: 19 | 20;
+  /** Transactions: show a negative amount as a transfer of the positive amount in the other direction. Opt-in. */
+  reverseNegatives?: boolean;
+  /** Leave out records with a blank required value instead of blocking. Each one is listed for review. Opt-in. */
+  skipIncomplete?: boolean;
 }
 
 // ---------- Validation ----------
@@ -109,12 +120,16 @@ export type IssueCode =
   | "mixed_time_precision"
   | "ambiguous_date_order"
   | "conflicting_date_order"
+  | "two_digit_year"
   | "invalid_number"
   | "negative_amount_unsupported"
   | "formula_without_result"
   | "formula_result_used"
   | "duplicate_rows"
   | "case_variant"
+  | "encoding_fallback"
+  | "reversed_negative"
+  | "skipped_incomplete"
   | "unsupported_structure"
   | "no_records";
 
@@ -150,6 +165,8 @@ export interface ValidRow {
   text: Partial<Record<Role, string>>;
   /** Parsed numbers for numeric roles. `null` means missing, never zero. */
   num: Partial<Record<Role, number | null>>;
+  /** A currency symbol written with the amount or weight, e.g. "£" in "£60,519.22". It is that row's unit. */
+  symbol?: string;
 }
 
 export type ValidateResult =
@@ -207,6 +224,10 @@ export interface StageEvent {
   to?: EntityId;
   amount?: number;
   unit?: string;
+  /** The unit is the currency symbol written in the amount cell. */
+  unitWritten?: true;
+  /** The record's amount was negative, so the transfer is shown the other way (only with `reverseNegatives`). */
+  reversed?: true;
   caption: string;
 }
 

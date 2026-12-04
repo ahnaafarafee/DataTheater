@@ -6,9 +6,20 @@ export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
-/** "100" or "100 crates". The unit is shown exactly as supplied. */
+const moneyFormat = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+
+/** Units that are a currency symbol, written before the number like £5 (see validate/numbers.ts). */
+const SYMBOL_UNITS = new Set(["£", "$", "€", "¥", "₹", "৳", "₩", "₦", "₱", "₺", "₽"]);
+
+/**
+ * "100", "100 crates", or "£60,519.22". The unit is shown exactly as supplied. A currency symbol goes
+ * before the number, and an amount with pence or cents keeps two decimals (32,434.80, not 32,434.8).
+ */
 export function formatAmount(value: number, unit?: string): string {
-  return unit ? `${formatNumber(value)} ${unit}` : formatNumber(value);
+  if (!unit) return formatNumber(value);
+  if (!SYMBOL_UNITS.has(unit)) return `${formatNumber(value)} ${unit}`;
+  const digits = Number.isInteger(value) ? formatNumber(Math.abs(value)) : moneyFormat.format(Math.abs(value));
+  return `${value < 0 ? "−" : ""}${unit}${digits}`;
 }
 
 /** "1 record" or "1,091 records". */

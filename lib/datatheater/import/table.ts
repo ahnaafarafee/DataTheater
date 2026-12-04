@@ -33,10 +33,12 @@ export function columnDisplays(headers: string[]): string[] {
  */
 export function gridToTable(grid: RawGrid, headerRow = defaultHeaderRow(grid)): RawTable {
   const header = grid.rows[headerRow];
+  const encoding = grid.encoding ? { encoding: grid.encoding } : {};
   if (!header) {
     return {
       file: grid.file,
       sheet: grid.sheet,
+      ...encoding,
       headerRef: { kind: "csv", file: grid.file, record: 1 },
       columns: [],
       records: [],
@@ -64,6 +66,7 @@ export function gridToTable(grid: RawGrid, headerRow = defaultHeaderRow(grid)): 
   return {
     file: grid.file,
     sheet: grid.sheet,
+    ...encoding,
     headerRef: header.ref,
     columns,
     records: body.map((row, i) => ({

@@ -59,6 +59,7 @@ function buildCandidate(table: RawTable, columns: ColumnProfile[], type: Dataset
   const aliased = new Set(columns.filter((c) => allRoles.some((r) => matchAlias(table.columns[c.index].header, r))).map((c) => c.index));
 
   const used = new Set<number>();
+  const typeRoles = [...REQUIRED_ROLES[type], ...OPTIONAL_ROLES[type]];
   const roles: Partial<Record<Role, number>> = {};
   const sources: Partial<Record<Role, RoleSource>> = {};
   const usable = columns.filter((c) => c.kind !== "empty");
@@ -70,7 +71,13 @@ function buildCandidate(table: RawTable, columns: ColumnProfile[], type: Dataset
     const direct = free.find((c) => matchAlias(table.columns[c.index].header, role));
     if (direct) chosen = { col: direct, source: "alias" };
     if (!chosen && sibling) {
-      const viaSibling = free.find((c) => matchAlias(table.columns[c.index].header, sibling) && kindFits(role, c.kind));
+      // A sibling hint never takes a column that directly names another role of this structure:
+      // "Supplier" is a relationship source, but in a transaction it names the receiver.
+      const namesOtherRole = (c: ColumnProfile) =>
+        typeRoles.some((r) => r !== role && matchAlias(table.columns[c.index].header, r));
+      const viaSibling = free.find(
+        (c) => matchAlias(table.columns[c.index].header, sibling) && kindFits(role, c.kind) && !namesOtherRole(c),
+      );
       if (viaSibling) chosen = { col: viaSibling, source: "sibling" };
     }
     if (!chosen && (required || VALUE_FILLED_OPTIONAL.has(role))) {
@@ -92,7 +99,13 @@ function buildCandidate(table: RawTable, columns: ColumnProfile[], type: Dataset
   if (!sourceList.some((s) => s === "alias")) return null;
 
   const mapping: Mapping = { type, roles };
-  let score = sourceList.reduce((n, s) => n + (s === "alias" ? 2 : s === "sibling" ? 1 : 0), 0);
+  // Required roles carry the reading; optional ones add half as much, so extra columns such as a
+  // Description cannot outvote a structure whose required roles fit better.
+  const required = new Set(REQUIRED_ROLES[type]);
+  let score = (Object.entries(sources) as [Role, RoleSource][]).reduce(
+    (n, [role, s]) => n + (s === "alias" ? 2 : s === "sibling" ? 1 : 0) * (required.has(role) ? 1 : 0.5),
+    0,
+  );
   const timeRole = type === "relationship" ? "period" : "time";
   const timeKind = roles[timeRole] !== undefined ? columns[roles[timeRole]!].kind : undefined;
   if (type === "transaction" && timeKind === "year") score -= 1; // yearly totals read more like a measured connection

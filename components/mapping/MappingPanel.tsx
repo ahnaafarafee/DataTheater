@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { isStageAvailable } from "@/lib/datatheater/build";
-import { ROLE_LABELS } from "@/lib/datatheater/model/format";
-import type { DatasetType, Mapping, RawTable, Role } from "@/lib/datatheater/model/types";
+import { listOf, ROLE_LABELS } from "@/lib/datatheater/model/format";
+import type { DatasetType, IssueCode, Mapping, RawTable, Role } from "@/lib/datatheater/model/types";
 import { unitFromHeader, type ProfileResult } from "@/lib/datatheater/profile/candidates";
+import { symbolsIn } from "@/lib/datatheater/validate/numbers";
 import { REQUIRED_ROLES, rolesFor, validate } from "@/lib/datatheater/validate/validate";
 import { emptyMapping } from "../studio/importState";
 import IssueList from "./IssueList";
@@ -53,10 +54,19 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
   const conflicts = new Set(
     validation.ok ? [] : validation.issues.filter((i) => i.code === "role_conflict").map((i) => i.role),
   );
-  const askDateOrder =
-    mapping.dateOrder !== undefined ||
-    (!validation.ok && validation.issues.some((i) => i.code === "ambiguous_date_order"));
+  const blockedBy = (code: IssueCode) => !validation.ok && validation.issues.some((i) => i.code === code);
+  const askDateOrder = mapping.dateOrder !== undefined || blockedBy("ambiguous_date_order");
+  // Opt-in choices appear when the file needs them, and stay while they are set.
+  const askCentury = mapping.century !== undefined || blockedBy("two_digit_year");
+  const askNegatives = mapping.type === "transaction" && (mapping.reverseNegatives === true || blockedBy("negative_amount_unsupported"));
+  const askSkip = mapping.skipIncomplete === true || blockedBy("missing_value");
   const quantityRole: Role | null = mapping.type === "transaction" ? "amount" : mapping.type === "relationship" ? "weight" : null;
+  const quantityColumn = quantityRole ? mapping.roles[quantityRole] : undefined;
+  // Currency symbols written in the amounts, e.g. "£60,519.22": each amount keeps its own.
+  const written = useMemo(
+    () => (quantityColumn === undefined ? [] : symbolsIn(table.records.map((r) => r.cells[quantityColumn]))),
+    [table, quantityColumn],
+  );
   const available = isStageAvailable(mapping.type);
 
   const changeType = (type: DatasetType) => {
@@ -203,6 +213,12 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
               <span className="muted role-row__help">
                 {mapping.unit?.origin === "header" ? "Taken from the column header. You can change it." : "For example crates or USD."}
               </span>
+              {written.length > 0 && (
+                <span className="muted role-row__help">
+                  The values are written with {listOf(written.map((s) => `“${s}”`))}, so each one keeps the symbol written
+                  with it. This unit applies only to values without one.
+                </span>
+              )}
             </label>
             <input
               id="unit"
@@ -241,6 +257,68 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
             </select>
             <span className="status status--muted" />
           </div>
+        )}
+
+        {askCentury && (
+          <div className="role-row">
+            <label htmlFor="century" className="role-row__label">
+              Two-digit years
+              <span className="muted role-row__help">Dates like 04/03/24 don’t say the century.</span>
+            </label>
+            <select
+              id="century"
+              value={mapping.century ?? ""}
+              onChange={(e) => {
+                const next: Mapping = { ...mapping };
+                if (e.target.value === "") delete next.century;
+                else next.century = Number(e.target.value) as 19 | 20;
+                onChange(next);
+              }}
+            >
+              <option value="">Choose…</option>
+              <option value="20">2000s (24 = 2024)</option>
+              <option value="19">1900s (24 = 1924)</option>
+            </select>
+            <span className="status status--muted" />
+          </div>
+        )}
+
+        {askNegatives && (
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={mapping.reverseNegatives ?? false}
+              onChange={(e) => {
+                const next: Mapping = { ...mapping };
+                if (e.target.checked) next.reverseNegatives = true;
+                else delete next.reverseNegatives;
+                onChange(next);
+              }}
+            />
+            <span>
+              Show negative amounts as transfers in the other direction.{" "}
+              <span className="muted">A refund of −50 from A to B appears as 50 from B to A. Its record still shows −50.</span>
+            </span>
+          </label>
+        )}
+
+        {askSkip && (
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={mapping.skipIncomplete ?? false}
+              onChange={(e) => {
+                const next: Mapping = { ...mapping };
+                if (e.target.checked) next.skipIncomplete = true;
+                else delete next.skipIncomplete;
+                onChange(next);
+              }}
+            />
+            <span>
+              Leave out records with a blank required value.{" "}
+              <span className="muted">Each one is listed under “Worth checking”, such as a totals row at the bottom of a file.</span>
+            </span>
+          </label>
         )}
       </fieldset>
 

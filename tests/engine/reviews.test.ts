@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildTheater } from "@/lib/datatheater/build";
 import type { Mapping } from "@/lib/datatheater/model/types";
-import { ISSUE_DISPLAY_LIMIT, validate } from "@/lib/datatheater/validate/validate";
+import { EXAMPLES_SHOWN, groupIssues } from "@/lib/datatheater/validate/groups";
+import { validate } from "@/lib/datatheater/validate/validate";
 import { tableFromText } from "./helpers";
 
 const mapping: Mapping = { type: "event", roles: { time: 0, actor: 1, action: 2 } };
@@ -30,13 +31,30 @@ describe("review flags", () => {
     expect(result.ok && result.model.events).toHaveLength(2);
   });
 
-  it("reports the total while the list is bounded by the UI", () => {
+  it("counts several sets of identical rows in one entry, and keeps one set's own message", () => {
+    const one = validate(tableFromText("D,Who,What\n2026-01-01,Alice,Joined\n2026-01-01,Alice,Joined\n"), mapping);
+    expect(groupIssues(one.reviews).map((g) => g.message)).toEqual(["record 2, record 3 have identical values. Each is kept and counted separately."]);
+    const two = validate(tableFromText("D,Who,What\n2026-01-01,A,x\n2026-01-01,A,x\n2026-01-02,B,y\n2026-01-02,B,y\n2026-01-02,B,y\n"), mapping);
+    const [group] = groupIssues(two.reviews);
+    expect(group.message).toBe("2 sets of records have identical values. Each record is kept and counted separately.");
+    expect(group.recordIds).toEqual(["r1", "r2", "r3", "r4", "r5"]);
+  });
+
+  it("reports the total and groups issues of one kind in one column", () => {
     const body = Array.from({ length: 30 }, () => "bad,Alice,Joined").join("\n");
-    const v = validate(tableFromText(`D,Who,What\n${body}\n`), mapping);
+    const v = validate(tableFromText(`D,Who,What\n${body}\n,,Left\n`), mapping);
     expect(v.ok).toBe(false);
     if (!v.ok) {
-      expect(v.total).toBe(30);
-      expect(v.issues.length).toBeGreaterThan(ISSUE_DISPLAY_LIMIT);
+      expect(v.total).toBe(32);
+      const groups = groupIssues(v.issues);
+      // The 30 unreadable dates are one entry; the blank time and the blank actor are their own.
+      expect(groups.map((g) => [g.code, g.role, g.recordIds.length])).toEqual([
+        ["invalid_time", "time", 30],
+        ["missing_value", "time", 1],
+        ["missing_value", "actor", 1],
+      ]);
+      expect(groups[0].examples).toHaveLength(EXAMPLES_SHOWN);
+      expect(groups[0].examples[0]).toEqual({ ref: { kind: "csv", file: "test.csv", record: 2 }, found: "bad" });
     }
   });
 });

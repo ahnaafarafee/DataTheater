@@ -43,7 +43,7 @@ These requirements describe what a user can see or do. Requirement 12 defines th
 
 #### Acceptance Criteria
 
-1. The importer accepts `.csv` and `.xlsx` files by drag-and-drop or a keyboard-accessible file picker.
+1. The importer accepts `.csv` and `.xlsx` files by drag-and-drop or a keyboard-accessible file picker. Given a CSV that is not valid UTF-8, then it is read as Windows-1252 and a review flag says so, with how to re-save it as CSV UTF-8.
 2. The importer states that data stays in this browser tab and is cleared on reload.
 3. Given an `.xlsx` with several worksheets, when it loads, then the user sees each worksheet name with a small preview and chooses one. Only one worksheet is processed at a time.
 4. Given title rows above the table, when the user picks a different header row in the preview, then column names and record numbering update accordingly.
@@ -64,9 +64,10 @@ These requirements describe what a user can see or do. Requirement 12 defines th
 4. The user can change the dataset type, assign any column to any role, swap the two endpoints, leave columns unmapped, set relationship direction (directed/undirected), and enter or edit a unit.
 5. Given headers `X1,X2` with name-like values, when the user assigns them as source and target, then a relationship theater can be generated.
 6. Given a table that fits more than one type (e.g., Year, Exporter, Importer, Crates), then both alternatives are shown with a one-sentence description of how the stage will behave, and the user chooses.
-7. Given a header that names a quantity (e.g., "Crates") mapped as weight or amount, then the unit field is pre-filled with that name and labeled "from header," and the user can edit or clear it.
+7. Given a header that names a quantity (e.g., "Crates") mapped as weight or amount, then the unit field is pre-filled with that name and labeled "from header," and the user can edit or clear it. Given values written with a currency symbol, then the mapping screen says each value keeps its own symbol.
 8. Given two roles assigned to the same column, then the conflict is shown on both roles and generation is blocked.
 9. Unmapped columns remain visible in evidence.
+10. In a transaction, payment words read as money moving to the supplier: buyer, customer, or purchaser suggest the sender, and supplier, vendor, seller, or merchant suggest the receiver. A header that directly names one role is never taken for another role through a related word. Required roles weigh twice as much as optional ones when readings are ranked.
 
 ### Requirement 4: Validate
 
@@ -77,15 +78,16 @@ These requirements describe what a user can see or do. Requirement 12 defines th
 1. Validation runs on every data record of the selected table, not just the preview.
 2. Given every required value is usable, then "Open theater" is enabled.
 3. Given a blank required value or an invalid value, then generation is blocked and each issue names the column, the record (or worksheet and row), the value found, and an example correction.
-4. At most 20 issues are listed, followed by the total issue count.
+4. Issues of one kind in one column are shown as one entry: the column, how many records, the first three records with their values, and the fix. Every kind is listed, with the total issue count.
 5. The current file and mapping are preserved while the user edits the mapping.
 6. Given no roles are mapped, then the message says the structure is unresolved and points to mapping.
 7. Given a table that cannot fit any supported type (e.g., one name column), then the message explains the three supported structures and offers sample downloads.
-8. Dates: ISO dates (`2026-01-05`), year-only values (`2024`), and typed Excel dates are accepted. Given day/month-ambiguous values (e.g., `03/04/2026`), then the user is asked to choose DD/MM or MM/DD, or to supply ISO dates. A year is never promoted to a specific day. Dates are never shifted by the local time zone.
-9. Numbers: only finite numbers are accepted. A blank amount is reported as missing, never treated as zero. Given a negative transfer amount, then it is flagged as unsupported in this release.
+8. Dates: ISO dates (`2026-01-05`), year-only values (`2024`), and typed Excel dates are accepted. Given day/month-ambiguous values (e.g., `03/04/2026`), then the user is asked to choose DD/MM or MM/DD, or to supply ISO dates. Given two-digit years (e.g., `04/03/24`), then the user is asked to choose a century (2000s or 1900s); it is never guessed. A year is never promoted to a specific day. Dates are never shifted by the local time zone.
+9. Numbers: only finite numbers are accepted, with an optional currency symbol before or after them (`£60,519.22`). The symbol is kept as written and becomes that row's unit. A blank amount is reported as missing, never treated as zero. Given a negative transfer amount, then it is blocking unless the user ticks "Show negative amounts as transfers in the other direction"; then it is shown as the positive amount moving the other way, its caption says so, and a review flag lists every such record.
 10. Given duplicate-looking rows, then they are flagged for review, and both remain in the model with their own evidence.
 11. Given names that differ only by case or surrounding whitespace, then whitespace is trimmed for identity, and case variants are flagged for review but are not merged.
 12. Given an Excel formula cell, then its stored result is used and evidence shows it came from a formula. Given a required formula cell with no stored result, then the issue names the cell and asks for a values-only export.
+13. Given records with a blank required value, then they block generation unless the user ticks "Leave out records with a blank required value"; then they are left out of the theater and a review flag lists every one. If every record would be left out, generation stays blocked.
 
 ### Requirement 5: Theater: opening and layout
 

@@ -2084,6 +2084,11 @@ select:focus {
 .issues__found {
   font-family: var(--font-mono);
   font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.issues__count {
+  font-size: 14px;
 }
 
 .mapping__open {

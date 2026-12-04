@@ -1,5 +1,5 @@
 import Papa from "papaparse";
-import type { RawGrid } from "../model/types";
+import type { RawGrid, TextEncoding } from "../model/types";
 
 export class ImportError extends Error {
   constructor(message: string) {
@@ -8,9 +8,17 @@ export class ImportError extends Error {
   }
 }
 
-/** Decode UTF-8 bytes. The decoder drops a leading byte-order mark. */
-export function decodeUtf8(bytes: ArrayBuffer | Uint8Array): string {
-  return new TextDecoder("utf-8").decode(bytes);
+/**
+ * Decode CSV bytes. Valid UTF-8 is read as UTF-8 (a leading byte-order mark is dropped). Anything else
+ * is read as Windows-1252, the usual encoding of older Excel exports, and says so, so the app can tell
+ * the user. The same bytes always decode the same way.
+ */
+export function decodeCsvBytes(bytes: ArrayBuffer | Uint8Array): { text: string; encoding: "utf-8" | TextEncoding } {
+  try {
+    return { text: new TextDecoder("utf-8", { fatal: true }).decode(bytes), encoding: "utf-8" };
+  } catch {
+    return { text: new TextDecoder("windows-1252").decode(bytes), encoding: "windows-1252" };
+  }
 }
 
 /**
@@ -40,5 +48,7 @@ export function parseCsv(text: string, file: string): RawGrid {
 }
 
 export function parseCsvBytes(bytes: ArrayBuffer | Uint8Array, file: string): RawGrid {
-  return parseCsv(decodeUtf8(bytes), file);
+  const { text, encoding } = decodeCsvBytes(bytes);
+  const grid = parseCsv(text, file);
+  return encoding === "utf-8" ? grid : { ...grid, encoding };
 }

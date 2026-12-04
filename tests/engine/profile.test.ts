@@ -76,6 +76,26 @@ describe("profiling", () => {
     expect(p.status).toBe("unsupported");
   });
 
+  it("reads a spending ledger as payments to the supplier", () => {
+    // The column layout of UK government "spend over £25,000" files.
+    const p = profileTable(
+      tableFromText(
+        "Department family,Entity,Date,Expense type,Expense area,Supplier,Transaction number,Amount,Description\n" +
+          "MoJ,HMPPS,04/03/2024,Staff,Agency,BROOK STREET UK LTD,202430869612,£60519.22,Agency staff\n",
+      ),
+    );
+    expect(p.candidates[0].mapping).toEqual({ type: "transaction", roles: { time: 2, sender: 1, receiver: 5, amount: 7 } });
+  });
+
+  it("treats a buyer as the payer and a seller as the payee in a transaction, but keeps them for relationships", () => {
+    const t = tableFromText("Date,Buyer,Seller,Amount\n2026-01-01,Ada,Bo,5\n");
+    expect(profileTable(t).candidates.find((c) => c.mapping.type === "transaction")!.mapping.roles).toEqual({ time: 0, sender: 1, receiver: 2, amount: 3 });
+    expect(profileTable(tableFromText("Year,Supplier,Buyer,Crates\n2024,Ada,Bo,5\n")).candidates[0].mapping).toMatchObject({
+      type: "relationship",
+      roles: { source: 1, target: 2 },
+    });
+  });
+
   it("does not treat Amount alone as a transaction", () => {
     expect(types("Amount,Note\n10,a\n20,b\n")).not.toContain("transaction");
   });

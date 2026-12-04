@@ -202,6 +202,7 @@ function eventFacts(c: Context): OverviewFact[] {
 function unitSentence(model: TheaterModel, unit: string | null): string {
   if (unit === null) return "No unit is recorded, so amounts are plain numbers.";
   if (model.mapping.roles.unit !== undefined) return `All amounts are in ${unit}.`;
+  if (model.events.every((e) => e.unitWritten)) return `All amounts are in ${unit}, as written with each amount.`;
   return model.mapping.unit?.origin === "header"
     ? `All amounts are in ${unit}, a unit taken from the column header.`
     : `All amounts are in ${unit}, the unit entered in the mapping.`;

@@ -20,8 +20,10 @@ export const ALIASES: Record<Role, string[]> = {
   source: ["source", "exporter", "origin", "partner a", "partner 1", "seller", "supplier", "from", "endpoint a", "node a", "parent"],
   target: ["target", "importer", "destination", "partner b", "partner 2", "buyer", "customer", "to", "endpoint b", "node b", "child"],
   weight: ["weight", "volume", "quantity", "qty", "value", "count", "total", "amount", "strength", "units"],
-  sender: ["sender", "from", "payer", "giver", "donor", "sent by", "transferor", "shipper"],
-  receiver: ["receiver", "to", "recipient", "payee", "sent to", "beneficiary", "consignee"],
+  // In a payment ledger money moves from the buyer to the supplier, the reverse of how goods move
+  // between a supplier (source) and a buyer (target) in a relationship.
+  sender: ["sender", "from", "payer", "giver", "donor", "sent by", "transferor", "shipper", "buyer", "customer", "purchaser"],
+  receiver: ["receiver", "to", "recipient", "payee", "sent to", "beneficiary", "consignee", "supplier", "vendor", "seller", "merchant"],
   amount: ["amount", "quantity", "qty", "value", "total", "sum", "units", "count", "paid"],
   unit: ["unit", "currency", "ccy", "uom", "measure"],
 };

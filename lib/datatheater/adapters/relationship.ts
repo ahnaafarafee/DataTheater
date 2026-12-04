@@ -38,7 +38,8 @@ export function buildRelationshipTheater({ table, mapping, rows }: AdapterInput)
       recordId: row.recordId,
       moment,
       weight: mapping.roles.weight === undefined ? null : (row.num.weight ?? null),
-      ...(unit ? { unit } : {}),
+      // A currency symbol written with the weight is that observation's unit.
+      ...((row.symbol ?? unit) ? { unit: row.symbol ?? unit } : {}),
     });
   }
 

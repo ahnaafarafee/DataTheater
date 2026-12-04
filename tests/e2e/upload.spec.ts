@@ -46,6 +46,38 @@ test("a bad date names its record and blocks the theater until fixed", async ({ 
   await expect(page.getByRole("region", { name: "Table preview" })).toContainText("2026-13-40");
 });
 
+test("a messy spending export: grouped issues, then the choices that open it", async ({ page }) => {
+  // Windows-1252 bytes (0xA3 is "£"), two-digit years, a refund, and a totals row, like a UK "spend over £25,000" file.
+  const text =
+    "Department family,Entity,Date,Supplier,Amount\n" +
+    'MoJ,HMPPS,04/03/24,BROOK STREET,"£60,519.22"\n' +
+    'MoJ,HMPPS,11/03/24,BROOK STREET,"£61,011.84"\n' +
+    "MoJ,HMPPS,25/03/24,ASHFORD LTD,-£270.60\n" +
+    ',,,,"£121,260.46"\n';
+  const buffer = Buffer.from(text, "latin1");
+  await page.goto("/studio");
+  await upload(page, { name: "hmpps.csv", mimeType: "text/csv", buffer });
+
+  const issues = page.getByRole("region", { name: "Needs attention" });
+  await expect(issues).toContainText("Date · 3 records");
+  await expect(issues).toContainText("24 could be 2024 or 1924");
+  await expect(issues).toContainText("Negative transfer amounts");
+  await expect(page.getByRole("region", { name: "Worth checking" })).toContainText("read as Windows-1252");
+  await expect(page.getByRole("button", { name: "Open theater" })).toBeDisabled();
+
+  await page.getByLabel(/^Two-digit years/).selectOption("20");
+  await page.getByRole("checkbox", { name: /Show negative amounts as transfers in the other direction/ }).check();
+  await page.getByRole("checkbox", { name: /Leave out records with a blank required value/ }).check();
+  await expect(page.getByRole("region", { name: "Worth checking" })).toContainText("1 record is left out");
+  await page.getByRole("button", { name: "Open theater" }).click();
+
+  const details = page.getByRole("complementary", { name: "Details" });
+  await expect(details).toContainText("All amounts are in £, as written with each amount.");
+  await details.getByRole("button", { name: "Event list" }).click();
+  await expect(details).toContainText("HMPPS sent £60,519.22 to BROOK STREET");
+  await expect(details).toContainText("ASHFORD LTD sent £270.60 to HMPPS (recorded as −£270.60 from HMPPS to ASHFORD LTD)");
+});
+
 test("a workbook asks for a worksheet, and a title row can be skipped", async ({ page }) => {
   const xlsx = readFileSync(join(process.cwd(), "public", "samples", "two-sheets.xlsx"));
   await page.goto("/studio");

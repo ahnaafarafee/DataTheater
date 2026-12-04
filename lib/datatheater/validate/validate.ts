@@ -1,6 +1,6 @@
 import { ROLE_LABELS } from "../model/format";
 import type { DatasetType, Issue, Mapping, RawTable, RecordId, Role, TimeValue, ValidRow, ValidateResult } from "../model/types";
-import { analyzeTimeColumn } from "./dates";
+import { analyzeTimeColumn, SKIP_HINT } from "./dates";
 import { parseNumber } from "./numbers";
 
 export const REQUIRED_ROLES: Record<DatasetType, Role[]> = {
@@ -17,9 +17,6 @@ export const OPTIONAL_ROLES: Record<DatasetType, Role[]> = {
 
 const TIME_ROLES: Role[] = ["time", "period"];
 const NUMBER_ROLES: Role[] = ["amount", "weight"];
-
-/** Show at most this many blocking issues; the total is reported separately. */
-export const ISSUE_DISPLAY_LIMIT = 20;
 
 export function rolesFor(type: DatasetType): Role[] {
   return [...REQUIRED_ROLES[type], ...OPTIONAL_ROLES[type]];
@@ -95,7 +92,7 @@ function reviewDuplicates(table: RawTable, rows: ValidRow[]): Issue[] {
 export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   const required = new Set(REQUIRED_ROLES[mapping.type]);
   const roles = rolesFor(mapping.type).filter((r) => mapping.roles[r] !== undefined);
-  const issues: Issue[] = [];
+  let issues: Issue[] = [];
   const reviews: Issue[] = [];
 
   // Structure: every required role mapped, each role on its own column.
@@ -162,7 +159,9 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   }
 
   // Every record, every mapped role.
-  const rows: ValidRow[] = [];
+  let rows: ValidRow[] = [];
+  /** Records with a negative amount, accepted because the user chose to show them reversed. */
+  const reversed: RecordId[] = [];
   for (const record of table.records) {
     const row: ValidRow = { recordId: record.id, time: times.get(record.id) ?? null, text: {}, num: {} };
     for (const role of roles) {
@@ -189,21 +188,29 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
         const parsed = parseNumber(cell);
         if (parsed.kind === "blank") {
           if (isRequired) {
-            issues.push({ ...base, code: "missing_value", blocking: true, message: `${ROLE_LABELS[role]} is blank.`, fix: "Enter a number such as 100." });
+            issues.push({ ...base, code: "missing_value", blocking: true, message: `${ROLE_LABELS[role]} is blank.`, fix: `Enter a number such as 100.${SKIP_HINT}` });
           }
           row.num[role] = null;
         } else if (parsed.kind === "invalid") {
-          issues.push({ ...base, code: "invalid_number", blocking: true, message: `${ROLE_LABELS[role]} is not a number.`, fix: "Use digits only, such as 100 or 1,250.5." });
-        } else if (role === "amount" && parsed.value < 0) {
+          issues.push({
+            ...base,
+            code: "invalid_number",
+            blocking: true,
+            message: `${ROLE_LABELS[role]} is not a number.`,
+            fix: "Use digits, such as 100 or 1,250.5. A currency symbol such as £ or $ may come before the number.",
+          });
+        } else if (role === "amount" && parsed.value < 0 && !mapping.reverseNegatives) {
           issues.push({
             ...base,
             code: "negative_amount_unsupported",
             blocking: true,
             message: "Negative transfer amounts (refunds or reversals) are not supported yet.",
-            fix: "Record the transfer in the other direction with a positive amount, or remove the row.",
+            fix: "Tick “Show negative amounts as transfers in the other direction”, or record the transfer the other way with a positive amount.",
           });
         } else {
           row.num[role] = parsed.value;
+          if (parsed.symbol) row.symbol = parsed.symbol;
+          if (role === "amount" && parsed.value < 0) reversed.push(record.id);
         }
         continue;
       }
@@ -216,7 +223,7 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
             code: "missing_value",
             blocking: true,
             message: `${ROLE_LABELS[role]} is blank.`,
-            fix: `Enter a value in ${table.columns[column].display}.`,
+            fix: `Enter a value in ${table.columns[column].display}.${SKIP_HINT}`,
           });
         }
         continue;
@@ -247,7 +254,64 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
     }
   }
 
+  // Opt-in: records with a blank required value are left out, and every one is listed.
+  if (mapping.skipIncomplete) {
+    const incomplete = new Set(issues.filter((i) => i.code === "missing_value" && i.recordId).map((i) => i.recordId!));
+    if (incomplete.size > 0) {
+      // A left-out record's other problems no longer matter; problems with the whole column still do.
+      issues = issues.filter((i) => !i.recordId || !incomplete.has(i.recordId) || i.code === "two_digit_year");
+      rows = rows.filter((r) => !incomplete.has(r.recordId));
+      const left = table.records.filter((r) => incomplete.has(r.id));
+      const ids = left.map((r) => r.id);
+      reviews.push({
+        code: "skipped_incomplete",
+        blocking: false,
+        recordId: ids[0],
+        ref: left[0].ref,
+        recordIds: ids,
+        message:
+          ids.length === 1
+            ? "1 record is left out because a required value is blank."
+            : `${ids.length.toLocaleString("en-US")} records are left out because a required value is blank.`,
+        fix: "Fill in the blanks in your file to include them, or untick “Leave out records with a blank required value”.",
+      });
+      reversed.splice(0, reversed.length, ...reversed.filter((id) => !incomplete.has(id)));
+      if (rows.length === 0) {
+        issues.push({
+          code: "no_records",
+          blocking: true,
+          message: "Every record has a blank required value, so nothing is left to show.",
+          fix: "Check that each role points to the right column, or fill in the blanks in your file.",
+        });
+      }
+    }
+  }
+
+  if (reversed.length > 0) {
+    reviews.push({
+      code: "reversed_negative",
+      blocking: false,
+      column: mapping.roles.amount,
+      role: "amount",
+      recordIds: reversed,
+      message:
+        reversed.length === 1
+          ? "1 negative amount is shown as a transfer in the other direction."
+          : `${reversed.length.toLocaleString("en-US")} negative amounts are shown as transfers in the other direction.`,
+      fix: "Each record still shows the amount as written. Untick the option to treat negative amounts as errors instead.",
+    });
+  }
+
   reviews.push(...reviewNames(table, mapping, rows), ...reviewDuplicates(table, rows));
+
+  if (table.encoding === "windows-1252") {
+    reviews.unshift({
+      code: "encoding_fallback",
+      blocking: false,
+      message: "This file isn't saved as UTF-8, so it was read as Windows-1252, the usual encoding of older Excel exports.",
+      fix: "Check that names with accents and symbols such as £ look right. If they don't, save the file as CSV UTF-8 and upload it again.",
+    });
+  }
 
   const blocking = issues.filter((i) => i.blocking);
   if (blocking.length > 0) return { ok: false, issues: blocking, total: blocking.length, reviews };

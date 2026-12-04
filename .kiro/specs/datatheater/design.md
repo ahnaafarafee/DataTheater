@@ -58,7 +58,7 @@ tests/
 The source data types (`RawGrid`, `RawTable`, `SourceRef`) are under Data Models.
 
 #### CSV (`import/csv.ts`)
-PapaParse with `header: false`, `skipEmptyLines: false`, BOM stripped. Each parsed row is one logical record, so a quoted line break never creates a second record. Numbering is `index + 1`. Rows whose cells are all blank after trimming are dropped after numbering.
+Bytes are decoded as UTF-8 with a strict decoder. If they are not valid UTF-8, they are decoded as Windows-1252 (older Excel exports) and the grid and table carry `encoding: "windows-1252"`, which validation reports as an `encoding_fallback` review (R2.1). The same bytes always decode the same way. PapaParse with `header: false`, `skipEmptyLines: false`, BOM stripped. Each parsed row is one logical record, so a quoted line break never creates a second record. Numbering is `index + 1`. Rows whose cells are all blank after trimming are dropped after numbering.
 
 #### XLSX (`import/xlsx.ts`)
 SheetJS CE 0.20.3, vendored from the official `cdn.sheetjs.com` tarball (`vendor/xlsx-0.20.3.tgz`). It is loaded through the `import/sheetjs.ts` wrapper with a dynamic `import()`, only when the file bytes are a ZIP container. A CSV never downloads it. Read with `cellDates: false, cellFormula: true`. For each cell:
@@ -92,8 +92,10 @@ interface MappingCandidate { mapping: Mapping; sources: Partial<Record<Role, "al
   reasons: string[]; stageDescription: string; score: number }
 interface ProfileResult { status: "candidates" | "unresolved" | "unsupported"; columns: ColumnProfile[]; candidates: MappingCandidate[] }
 ```
-- **Score:** 2 per direct alias match and 1 per sibling match. A year-only time costs a transaction 1 point and gives a relationship 1 point, because yearly figures read more like a measured connection. Ties follow the order transaction, event, relationship. The ordering is deterministic.
-- **Year + Exporter + Importer + Crates:** relationship (score 7) ranks ahead of transaction (score 3). Both are shown, as "Suggested" and "Also fits".
+- **Sibling guard:** a sibling hint never takes a column whose header directly names another role of the same structure. "Supplier" is a relationship source, but in a transaction it directly names the receiver, so it is never read as the sender (R3.10).
+- **Score:** per required role, 2 for a direct alias match and 1 for a sibling match; optional roles count half. A year-only time costs a transaction 1 point and gives a relationship 1 point, because yearly figures read more like a measured connection. Ties follow the order transaction, event, relationship. The ordering is deterministic.
+- **Year + Exporter + Importer + Crates:** relationship (score 6) ranks ahead of transaction (score 3). Both are shown, as "Suggested" and "Also fits".
+- **Spending ledger** (Department family, Entity, Date, Expense type, Supplier, Amount, Description): transaction (time = Date, sender = Entity, receiver = Supplier, amount = Amount) ranks first. Before the guard and the half weight, the event reading won on its optional Subject and Description matches.
 - **No candidate:** the result is `unresolved` (manual mapping) when at least two columns hold values. Otherwise it is `unsupported`, and the user sees the three structures and a link to the samples.
 - **Direction:** `directed` is true when an endpoint header contains a direction word (from, to, exporter, importer, sender, …). It is false for `Partner A/B` or opaque headers. The user can change it.
 - **Unit:** taken from the quantity header. "Crates" becomes "crates" and "Amount (USD)" becomes "USD". Generic words (amount, value, quantity, total, count, …) give no unit. A unit the user types is never overwritten.
@@ -113,14 +115,16 @@ Validation checks every record. Blocking issues stop generation. Reviews (duplic
 |---|---|
 | Role conflict | Two roles on one column → blocking, shown on both roles. |
 | Required blank | Blank after trimming → `missing_value`, blocking. A blank optional weight becomes `null` (missing), never `0`. Once Period is assigned, a blank period is blocking: a dated theater cannot place an undated row. |
-| Time (`dates.ts`) | Within one column, every value must have the same precision: day (`YYYY-MM-DD`, Excel date, or resolved slashed date) or year (`YYYY`). Mixed precision is blocking. Slashed dates: if any value has a first part over 12, the column is DMY. If any has a second part over 12, it's MDY. If both appear, it's blocking. If neither, `dateOrder` must be chosen and the issue is `ambiguous_date_order`. Impossible dates (`2026-02-30`) are blocking. |
-| Numbers (`numbers.ts`) | Accept `-?\d+(\.\d+)?` and `\d{1,3}(,\d{3})+(\.\d+)?`, or a typed number. The result must be finite. A negative transaction amount is blocking (`negative_amount_unsupported`). A negative relationship weight is allowed. |
+| Time (`dates.ts`) | Within one column, every value must have the same precision: day (`YYYY-MM-DD`, Excel date, or resolved slashed date) or year (`YYYY`). Mixed precision is blocking. Slashed dates: if any value has a first part over 12, the column is DMY. If any has a second part over 12, it's MDY. If both appear, it's blocking. If neither, `dateOrder` must be chosen and the issue is `ambiguous_date_order`. A slashed date with a two-digit year (`04/03/24`) needs `mapping.century` (19 or 20); without it, one column-level `two_digit_year` issue lists every such record. Column-level issues are reported together. Impossible dates (`2026-02-30`) are blocking. |
+| Numbers (`numbers.ts`) | Accept `-?\d+(\.\d+)?` and `\d{1,3}(,\d{3})+(\.\d+)?`, or a typed number, with an optional currency symbol before or after (`£`, `$`, `€`, `¥`, `₹`, `৳`, …) and the sign on either side of a leading symbol. The symbol is kept on the row (`ValidRow.symbol`) and becomes its unit. The result must be finite. A negative transaction amount is blocking (`negative_amount_unsupported`) unless `mapping.reverseNegatives` is set; then it is kept and listed in a `reversed_negative` review. A negative relationship weight is allowed. |
+| Incomplete records | With `mapping.skipIncomplete`, records with a blank required value (including a blank time or assigned period) are left out, their other per-record issues are dropped, and a `skipped_incomplete` review lists them. Column-level issues still block. If no record is left, `no_records` blocks. |
+| Encoding | A table read as Windows-1252 adds an `encoding_fallback` review first. |
 | Formula | Use the stored result. If a required cell has no result, it's blocking with the cell reference. Otherwise add a review noting the formula. |
 | Names (`names.ts`) | Identity key = trimmed text, case-sensitive. Keys that differ only by case produce a `case_variant` review. They are not merged. |
 | Duplicates | Records identical in every mapped role produce a `duplicate_rows` review. Both are kept. |
 | Unsupported | With `unsupported` profiling and no manual mapping, a single issue explains the three structures. |
 
-The UI shows the first 20 blocking issues and the total count.
+`validate/groups.ts` groups issues by code, column or role, and message, in first-seen order. Each group has its records and the first 3 examples (record and value found). Several sets of identical rows become one entry that counts the sets. The UI shows every group and the total count (R4.4).
 
 Normalized time:
 ```ts
@@ -134,7 +138,7 @@ Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending 
 
 - **event.ts**: each row becomes an `activity` event with actor, exact action text, an optional subject (context entity), and an optional description. Caption: `Actor · Action · Subject` or `Actor · Action`.
 - **relationship.ts**: each row becomes an observation on its link. With a period, `moment` = the period's moment. Without one, `moments = []` and `moment = null`. Caption for a link in a frame: `Bangladesh → Germany · 230 crates` (or `A — B` when undirected). A missing weight reads "weight not recorded."
-- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`). On stage, a dashed arrow and an amount label carry the facts; the moving parcel is decoration. The parcels a moment draws (`parcels()` in `playback/focus.ts`: both ends drawn, not a self-transfer) start 0.7 s apart in input order, and playback holds a moment for `max(1.6 s, 0.9 s + 0.7 s × drawn parcels)` (`holdMs` in `components/stage/pacing.ts`). A transfer left out of a large-cast scene adds no gap and no wait. Reduced motion (the OS setting or the in-app toggle, kept across datasets) hides the parcels and leaves the trail and label.
+- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`; a currency symbol goes first: `£60,519.22`). The unit comes from the Unit column, else the symbol written in the amount (`unitWritten`), else the mapping's unit. With `reverseNegatives`, a negative amount becomes the positive amount from receiver to sender (`reversed`), captioned `B sent £50 to A (recorded as −£50 from A to B)`, so totals follow the money. Evidence still shows the record as written. On stage, a dashed arrow and an amount label carry the facts; the moving parcel is decoration. The parcels a moment draws (`parcels()` in `playback/focus.ts`: both ends drawn, not a self-transfer) start 0.7 s apart in input order, and playback holds a moment for `max(1.6 s, 0.9 s + 0.7 s × drawn parcels)` (`holdMs` in `components/stage/pacing.ts`). A transfer left out of a large-cast scene adds no gap and no wait. Reduced motion (the OS setting or the in-app toggle, kept across datasets) hides the parcels and leaves the trail and label.
 
 ### Insights (`insights/rules.ts`)
 
@@ -240,6 +244,9 @@ interface Mapping {
   directed?: boolean;                     // relationship only
   unit?: { text: string; origin: "header" | "user" };
   dateOrder?: "DMY" | "MDY";              // only when slashed dates are ambiguous
+  century?: 19 | 20;                      // only for two-digit years; never guessed
+  reverseNegatives?: boolean;             // opt-in: a negative amount moves the other way
+  skipIncomplete?: boolean;               // opt-in: leave out records with a blank required value
 }
 ```
 Required roles: event = time, actor, action. Relationship = source, target. Transaction = time, sender, receiver, amount. Transactions also take an optional `unit` column (aliases unit, currency, ccy, uom, measure) so each row can state its own unit. With a Unit column, a blank cell means "no unit recorded". Without one, `mapping.unit` applies to every row.
@@ -354,7 +361,8 @@ Checked by: `reviews.test.ts`, and the "Worth checking" case in `overview.test.t
 | Over limit | "This file is 7.2 MB. DataTheater currently opens files up to 5 MB (product default)." |
 | Unresolved | "We couldn't tell which columns play which roles. Assign them below." Mapping stays open. |
 | Unsupported | The three supported structures in one line each, plus sample downloads. |
-| Blocking issues | IssueList (first 20 + total), with each issue linked to its column in the preview. |
+| Blocking issues | IssueList: one entry per kind of issue in each column, with its record count, the first 3 records and values, and the fix, plus the total count. |
+| Choices a file needs | Two-digit years, negative amounts, and records with blanks each show their control on the mapping screen when the file needs it, and the control stays while it is set. |
 
 - A file the reader cannot open (an older `.xls`, a binary file, a workbook with no worksheets) shows the reader's message with the drop zone again. A theater that was already open stays available (R11.4).
 - A sample or larger sample that fails to load shows its name and a link back to Home.
