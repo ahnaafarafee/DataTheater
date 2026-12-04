@@ -51,7 +51,17 @@ DataTheater recognizes the structure from header names, value types, and which c
 | Names | Surrounding spaces are trimmed. Names that differ only by capitalization are flagged for review, not merged. |
 | Insights | A relationship's change is compared only between consecutive periods with exactly one value each. A zero baseline gives no percentage. Several values in one period are listed, not combined. Different units are never added together. A period with more than 4 insights shows a short digest (how many rose and fell, the largest rise and fall); the full list opens in the side panel. |
 | Large casts | Above 24 names, each moment is drawn as its own scene: up to 8 of its records (the selected name's first, fewer if they would crowd), the names they connect, and the selection. Positions are arranged per moment. The cast list, event list, and evidence always include everyone. |
-| Not included | A measurements-over-time adapter (e.g. population by country and year), multiple stage designs, AI interpretation, accounts, and saved sessions. |
+| Not included | A measurements-over-time adapter (e.g. population by country and year), multiple stage designs, AI assistance ([planned next](#next-ai-assistance)), accounts, and saved sessions. |
+
+## Next: AI assistance
+
+This first release has no AI inside the app. Column suggestions come from fixed rules, so the same file always gets the same reading, and every fact on stage links back to its rows. The next step is AI on top of those rules, where they fall short:
+
+- **Mapping:** suggest roles for headers the fixed English word lists miss, such as `amt` or `Empfänger`, and give the reason for each. You still confirm every role.
+- **Questions:** ask in plain words ("What had Bob sent by Jan 2?"), and the AI uses the same controls you have: it selects Bob and moves the stage to Jan 2. The total is the engine's own, with its rows one click away.
+- **Names:** point out names that may refer to the same entity, such as `Acme Ltd` and `ACME Limited`, for you to merge or keep apart. Today only names that differ by capitalization are flagged.
+
+AI will only make suggestions and use the controls. Every caption, total, and insight will still be computed from the rows and link back to them. AI help will be off until you turn it on, and the app will show exactly what it would send before anything leaves the tab.
 
 ## Privacy
 

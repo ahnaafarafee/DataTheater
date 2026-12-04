@@ -50,7 +50,15 @@ Writing the "what a player sees" walk-through before any code settled most of th
 
 ## What's next
 
-A fourth adapter for measurements over time (population by country and year) on the same stage, support for times of day, and refund semantics for negative transfers.
+**AI assistance.** This first release has no AI inside the app. Column suggestions come from fixed rules, so the same file always gets the same reading, and every fact on stage links back to its rows. Next, we'll add AI on top of those rules, where they fall short:
+
+- **Mapping:** suggest roles for headers our English word lists miss, such as `amt` or `Empfänger`, and give the reason for each. You still confirm every role.
+- **Questions:** ask "What had Bob sent by Jan 2?" and the AI uses the same controls you have: it selects Bob and moves the stage to Jan 2. The total is the engine's own, with its rows one click away.
+- **Names:** point out names that may refer to the same entity, such as `Acme Ltd` and `ACME Limited`, for you to merge or keep apart.
+
+AI will only make suggestions and use the controls. Every caption, total, and insight will still be computed from the rows and link back to them. AI help will be off until you turn it on, and the app will show exactly what it would send before anything leaves the tab.
+
+**Also planned:** a fourth adapter for measurements over time (population by country and year) on the same stage, support for times of day, and refund semantics for negative transfers.
 
 ## How Kiro helped
 
