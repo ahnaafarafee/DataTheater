@@ -4,7 +4,7 @@ Open a spreadsheet and watch its rows play out on a small stage. Every name, num
 
 - **Repository:** https://github.com/ahnaafarafee/DataTheater
 - **Live app:** https://data-theater.vercel.app/
-- **Demo video:** https://youtu.be/8S2iyyJ1hdc
+- **Demo video:** https://youtu.be/_Y1Z_0Ezfmc
 - **Spec and steering:** [`.kiro/`](.kiro)
 
 Uploaded files are read inside the browser tab. Their contents are never sent over the network, and reloading the page clears them.
