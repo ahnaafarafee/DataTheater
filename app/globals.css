@@ -570,6 +570,16 @@ a:hover {
   max-width: 46ch;
 }
 
+.file__source {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.file__source a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .file__actions {
   display: grid;
   justify-items: stretch;

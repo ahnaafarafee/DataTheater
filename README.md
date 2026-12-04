@@ -3,8 +3,8 @@
 Open a spreadsheet and watch its rows play out on a small stage. Every name, number, and caption links back to the row it came from.
 
 - **Repository:** https://github.com/ahnaafarafee/DataTheater
-- **Live app:** _add the Vercel URL after deploying_
-- **Demo video:** _add the YouTube link after recording_
+- **Live app:** https://data-theater.vercel.app/
+- **Demo video:** https://youtu.be/8S2iyyJ1hdc
 - **Spec and steering:** [`.kiro/`](.kiro)
 
 Uploaded files are read inside the browser tab. Their contents are never sent over the network, and reloading the page clears them.
@@ -33,10 +33,11 @@ DataTheater recognizes the structure from header names, value types, and which c
 
 ### Try it
 
-1. Open the app. The home page lists the three structures with the columns each needs, and every bundled file under one of them. Press **Play** on a small sample: Employee activity, Trade connections, Partnerships, or Supplies ledger.
+1. Open the app. The home page lists the three structures with the columns each needs, and every fictional sample under one of them. Press **Play** on a small sample: Employee activity, Trade connections, Partnerships, or Supplies ledger.
 2. Press **Map and play** on a larger file: `company-activity.csv` (1,257 records), `global-trade.csv` (1,091), or `marketplace-ledger.csv` (3,484). These files carry no mapping. Each opens on the mapping screen with DataTheater's own suggestion, exactly as an upload would, and the home page lists it under the structure that suggestion names. They are deliberately messy: rows out of date order, day-first dates, comma-grouped numbers, blank values, mixed currencies, and extra columns.
 3. Download `supplies-ledger.csv`, change record 3 to `2026-01-02,Bob,Dana,90`, and upload it from **Upload a spreadsheet**. Dana joins the cast, the Jan 2 parcel goes to her labeled 90, Bob's Sent total becomes 90, and record 3's evidence shows the new values. The filename makes no difference.
 4. Upload [`public/samples/two-sheets.xlsx`](public/samples/two-sheets.xlsx) to try worksheet selection. Its "Team A" sheet has a title row above the table, so you choose which row holds the column names.
+5. Under **Try these datasets**, open a real public file: Nobel laureates, character interactions from *A Song of Ice and Fire*, or UK government spending over £25,000. They are listed together, not under a structure, and each opens on the mapping screen with no preset mapping.
 
 ## Limits (first release)
 
@@ -104,8 +105,8 @@ file bytes → import (PapaParse / SheetJS) → table with source references
 app/                      home page and /studio
 components/               import, mapping, stage, playback, evidence, studio state
 lib/datatheater/          import, profile, validate, adapters, insights, playback, layout, model
-public/samples/           fictional files: 4 small samples with preset mappings, 3 larger ones with none (byte-identical to what the app plays)
-samples/complex/          real public CSVs for manual upload tests (own licences, see SOURCES.md; not served by the app)
+public/samples/           fictional files at the top level: 4 small samples with preset mappings, 3 larger ones with none (byte-identical to what the app plays)
+public/samples/complex/   real public CSVs listed under "Try these datasets" (own licences, see SOURCES.md)
 scripts/                  regenerates the two-sheet .xlsx fixture and the 3 larger samples (seeded, so byte-identical)
 tests/engine, tests/studio   Vitest
 tests/e2e                 Playwright
@@ -152,7 +153,7 @@ Several Playwright failures were in the tests themselves (a `Play` selector also
 
 ## Third-party software
 
-Next.js, React, PapaParse (MIT), SheetJS Community Edition (Apache-2.0, vendored unmodified), Vitest, and Playwright. All bundled sample data (`public/samples/`) is fictional. `samples/complex/` holds real public CSVs for manual upload tests, under their own licences; see [`samples/complex/SOURCES.md`](samples/complex/SOURCES.md).
+Next.js, React, PapaParse (MIT), SheetJS Community Edition (Apache-2.0, vendored unmodified), Vitest, and Playwright. The files at the top of `public/samples/` are fictional. `public/samples/complex/` holds real public CSVs, served by the app under "Try these datasets" and kept under their own licences; see [`public/samples/complex/SOURCES.md`](public/samples/complex/SOURCES.md).
 
 ## License
 

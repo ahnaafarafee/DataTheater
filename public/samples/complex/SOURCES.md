@@ -1,6 +1,6 @@
 # Real-world test files
 
-Public CSV files downloaded on December 4, 2026 to check that DataTheater reads files from the web. The app does not serve them; upload them by hand from **Upload a spreadsheet**. Unlike the bundled samples, they are not fictional, and they keep their own licences, not this repository's MIT licence.
+Public CSV files downloaded on December 4, 2026 to check that DataTheater reads files from the web. The home page lists them under "Try these datasets". Each opens on the mapping screen with no preset mapping, exactly as an upload would. Unlike the bundled samples, they are not fictional, and they keep their own licences, not this repository's MIT licence.
 
 | File | Source | Licence | Changes |
 |---|---|---|---|

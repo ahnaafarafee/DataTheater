@@ -61,7 +61,7 @@ function Roles({ roles, optional = false }: { roles: Role[]; optional?: boolean 
   );
 }
 
-function FileRow({ file }: { file: ShelfFile }) {
+export function FileRow({ file }: { file: ShelfFile }) {
   const titleId = `file-${file.id}`;
   return (
     <li className="file">
@@ -76,6 +76,12 @@ function FileRow({ file }: { file: ShelfFile }) {
           ))}
         </ul>
         {file.note && <p className="file__note">{file.note}</p>}
+        {file.source && file.licence && (
+          <p className="file__source">
+            Source: <a href={file.source.url}>{file.source.name}</a> · Licence:{" "}
+            <a href={file.licence.url}>{file.licence.name}</a>
+          </p>
+        )}
       </div>
       <div className="file__actions">
         <Link className="button" href={file.href} aria-describedby={titleId}>

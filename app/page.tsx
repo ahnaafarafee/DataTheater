@@ -2,9 +2,9 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { loadShelves } from "@/components/home/shelves";
+import { loadPublicDatasets, loadShelves } from "@/components/home/shelves";
 import StagePreview from "@/components/home/StagePreview";
-import Structures from "@/components/home/Structures";
+import Structures, { FileRow } from "@/components/home/Structures";
 import { buildTheater } from "@/lib/datatheater/build";
 import { readSpreadsheet } from "@/lib/datatheater/import";
 import { gridToTable } from "@/lib/datatheater/import/table";
@@ -26,7 +26,7 @@ async function previewModel(): Promise<TheaterModel | null> {
 }
 
 export default async function Home() {
-  const [preview, shelves] = await Promise.all([previewModel(), loadShelves()]);
+  const [preview, shelves, datasets] = await Promise.all([previewModel(), loadShelves(), loadPublicDatasets()]);
   return (
     <main className="home">
       <header className="home__bar">
@@ -67,6 +67,21 @@ export default async function Home() {
           </p>
         </div>
         <Structures shelves={shelves} />
+      </section>
+
+      <section aria-labelledby="datasets-heading" className="home__samples">
+        <div className="home__samples-head">
+          <h2 id="datasets-heading">Try these datasets</h2>
+          <p className="home__samples-lead">
+            Real spreadsheets from public sources, not made for DataTheater. Each opens on the mapping screen with
+            DataTheater’s own suggestion, exactly as your upload would, and you decide what the columns mean.
+          </p>
+        </div>
+        <ul className="files" aria-labelledby="datasets-heading">
+          {datasets.map((file) => (
+            <FileRow key={file.id} file={file} />
+          ))}
+        </ul>
       </section>
     </main>
   );

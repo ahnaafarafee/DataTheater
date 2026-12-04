@@ -7,7 +7,7 @@ import { gridToTable } from "@/lib/datatheater/import/table";
 import { countOf } from "@/lib/datatheater/model/format";
 import type { DatasetType, RawTable, TheaterModel } from "@/lib/datatheater/model/types";
 import { profileTable } from "@/lib/datatheater/profile/candidates";
-import { LARGER_SAMPLES, SAMPLES } from "@/lib/datatheater/samples";
+import { LARGER_SAMPLES, PUBLIC_DATASETS, SAMPLES, type PublicDataset } from "@/lib/datatheater/samples";
 
 /** One bundled file as Home lists it. */
 export interface ShelfFile {
@@ -24,6 +24,9 @@ export interface ShelfFile {
   facts: string;
   /** Column headers as written in the file. */
   headers: string[];
+  /** Where a public dataset came from, and its licence. */
+  source?: PublicDataset["source"];
+  licence?: PublicDataset["licence"];
 }
 
 export type Shelves = Record<DatasetType, ShelfFile[]>;
@@ -91,4 +94,34 @@ export async function loadShelves(): Promise<Shelves> {
     });
   }
   return shelves;
+}
+
+/**
+ * The public datasets, read at build time through the same reader as an upload. They are listed together,
+ * not under a structure, so the line counts only what any table has: records and columns.
+ */
+export async function loadPublicDatasets(): Promise<ShelfFile[]> {
+  "use cache";
+  cacheLife("max");
+  const files: ShelfFile[] = [];
+  for (const file of PUBLIC_DATASETS) {
+    const table = await readTable(file.path, file.fileName);
+    files.push({
+      id: file.id,
+      title: file.title,
+      note: file.note,
+      fileName: file.fileName,
+      path: file.path,
+      opens: "mapping",
+      href: `/studio?file=${file.id}`,
+      facts: [
+        countOf(table.records.length, "record", "records"),
+        countOf(table.columns.length, "column", "columns"),
+      ].join(" · "),
+      headers: table.columns.map((c) => c.display),
+      source: file.source,
+      licence: file.licence,
+    });
+  }
+  return files;
 }

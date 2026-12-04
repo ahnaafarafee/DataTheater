@@ -1,7 +1,6 @@
 * text=auto eol=lf
 # Samples must download byte-for-byte as committed.
 public/samples/** -text
-samples/complex/*.csv -text
 tests/fixtures/** -text
 *.ico binary
 *.xlsx binary
