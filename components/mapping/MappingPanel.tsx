@@ -6,6 +6,7 @@ import { isStageAvailable } from "@/lib/datatheater/build";
 import { listOf, ROLE_LABELS } from "@/lib/datatheater/model/format";
 import type { DatasetType, IssueCode, Mapping, RawTable, Role } from "@/lib/datatheater/model/types";
 import { unitFromHeader, type ProfileResult } from "@/lib/datatheater/profile/candidates";
+import type { ColumnProfile } from "@/lib/datatheater/profile/valueKinds";
 import { symbolsIn } from "@/lib/datatheater/validate/numbers";
 import { REQUIRED_ROLES, rolesFor, validate } from "@/lib/datatheater/validate/validate";
 import { emptyMapping } from "../studio/importState";
@@ -32,6 +33,15 @@ const ROLE_HELP: Partial<Record<Role, string>> = {
   amount: "How much moved",
   unit: "Unit or currency written on each row (optional)",
 };
+
+/** What a column holds, so a role can be chosen by looking: "6 different values, e.g. “physics”, “chemistry” · 270 blank". */
+function describeColumn(column: ColumnProfile, records: number): string {
+  if (column.distinct === 0) return "Every record is blank in this column.";
+  const examples = column.samples.slice(0, 3).map((s) => `“${s.length > 24 ? `${s.slice(0, 24)}…` : s}”`);
+  const count = column.distinct === 1 ? "1 value" : `${column.distinct.toLocaleString("en-US")} different values`;
+  const blank = column.blank > 0 ? ` · blank in ${column.blank.toLocaleString("en-US")} of ${records.toLocaleString("en-US")}` : "";
+  return `${count}, e.g. ${examples.join(", ")}${blank}`;
+}
 
 const ENDPOINTS: Partial<Record<DatasetType, [Role, Role]>> = {
   relationship: ["source", "target"],
@@ -109,7 +119,8 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
     <div className="mapping">
       {profile.status === "unresolved" && (
         <p className="notice">
-          DataTheater couldn’t tell which columns play which roles. Choose a structure and assign the columns below.
+          DataTheater couldn’t tell which columns play which roles, so it won’t guess. Choose a structure and assign the
+          columns below; each choice shows what its column holds.
         </p>
       )}
       {profile.status === "unsupported" && (
@@ -175,7 +186,12 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
                 {required.has(role) && <span className="muted"> (required)</span>}
                 <span className="muted role-row__help">{ROLE_HELP[role]}</span>
               </label>
-              <select id={id} value={mapping.roles[role] ?? ""} onChange={(e) => setRole(role, e.target.value)}>
+              <select
+                id={id}
+                value={mapping.roles[role] ?? ""}
+                onChange={(e) => setRole(role, e.target.value)}
+                aria-describedby={mapping.roles[role] !== undefined ? `${id}-values` : undefined}
+              >
                 <option value="">Not used</option>
                 {table.columns.map((c) => (
                   <option key={c.index} value={c.index}>
@@ -184,6 +200,11 @@ export default function MappingPanel({ table, profile, mapping, suggested, onCha
                 ))}
               </select>
               <span className={`status status--${s.tone}`}>{s.text}</span>
+              {mapping.roles[role] !== undefined && profile.columns[mapping.roles[role]!] && (
+                <span id={`${id}-values`} className="muted role-row__values">
+                  {describeColumn(profile.columns[mapping.roles[role]!], table.records.length)}
+                </span>
+              )}
             </div>
           );
         })}

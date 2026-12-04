@@ -79,12 +79,14 @@ The `Mapping` it produces is under Data Models.
 - **Header aliases** (`aliases.ts`): normalize the header (lowercase, punctuation and underscores to spaces, whitespace collapsed) and match whole words or phrases against a per-role list. Examples: time `date, when, year`; actor `employee, staffer, name`; action `activity, what, type`; subject `department, team`; source `exporter, origin, partner a, from`; target `importer, destination, partner b, to`; sender `sender, payer, shipper, from`; receiver `receiver, payee, to`; amount and weight `amount, quantity, value, count`. The full lists are in `aliases.ts`.
 - **Sibling roles**: source ↔ sender, target ↔ receiver, weight ↔ amount, and time ↔ period. A header that matches a sibling's alias is a weaker hint. This is how "Exporter" can also serve as a transaction sender.
 - **Value kinds** (`valueKinds.ts`): on up to 50 sample records, each column is classified as `date` (ISO, slashed, or typed Excel date), `year` (four digits from 1000 to 2999), `number`, `label`, or `empty`. Values with a leading zero, such as `0017`, are labels.
-- **Combinations** (`candidates.ts`): for each type, every role takes the first free column that matches, in this order:
+- **Column counts** (`valueKinds.ts`): every column also counts its blank cells and different values over all records. The mapping screen shows them under each assigned role, with examples (R3.11).
+- **Header words**: `camelCase` headers are split into words before matching (`fromAccount` → "from account"), like `snake_case`.
+- **Combinations** (`candidates.ts`): for each type, every role takes a free column in this order:
   1. a direct alias match;
   2. a sibling alias match whose values fit the role;
-  3. for required roles, and for the optional period and weight, an unmatched column whose value kind fits.
+  3. for required roles, and for the optional period and weight, an unmatched column whose value kind fits, only when it is the only such column. With several, values cannot tell them apart, so the role is left open and the reasons list the columns that could fit.
 
-  Each role uses a different column. A candidate needs every required role filled and at least one direct alias match. A reading built from value kinds alone is left to manual mapping.
+  For a required role, a column blank in more than 10% of records (and in more than one) is skipped at every step, and the reasons say why: it would block most of the file. Each role uses a different column. A candidate may leave one required role open; with more, it is dropped. It needs a direct alias match on a required role. If no candidate is left, the table is `unresolved`, and the mapping screen says DataTheater won't guess.
 
 #### Output
 ```ts
@@ -93,9 +95,10 @@ interface MappingCandidate { mapping: Mapping; sources: Partial<Record<Role, "al
 interface ProfileResult { status: "candidates" | "unresolved" | "unsupported"; columns: ColumnProfile[]; candidates: MappingCandidate[] }
 ```
 - **Sibling guard:** a sibling hint never takes a column whose header directly names another role of the same structure. "Supplier" is a relationship source, but in a transaction it directly names the receiver, so it is never read as the sender (R3.10).
-- **Score:** per required role, 2 for a direct alias match and 1 for a sibling match; optional roles count half. A year-only time costs a transaction 1 point and gives a relationship 1 point, because yearly figures read more like a measured connection. Ties follow the order transaction, event, relationship. The ordering is deterministic.
+- **Score:** per required role, 2 for a direct alias match and 1 for a sibling match; optional roles count half, and a required role left open costs 1. A year-only time costs a transaction 1 point and gives a relationship 1 point, because yearly figures read more like a measured connection. Ties follow the order transaction, event, relationship. The ordering is deterministic.
 - **Year + Exporter + Importer + Crates:** relationship (score 6) ranks ahead of transaction (score 3). Both are shown, as "Suggested" and "Also fits".
-- **Spending ledger** (Department family, Entity, Date, Expense type, Supplier, Amount, Description): transaction (time = Date, sender = Entity, receiver = Supplier, amount = Amount) ranks first. Before the guard and the half weight, the event reading won on its optional Subject and Description matches.
+- **Spending ledger** (Department family, Entity, Date, Expense type, Expense area, Supplier, Amount, Description): transaction (time = Date, receiver = Supplier, amount = Amount) ranks first, with Sender open because Entity and Expense area could both be the payer. Without Expense area, Entity is the only candidate and is suggested. Before the guard and the half weight, the event reading won on its optional Subject and Description matches.
+- **Wide table with few header words** (a prize-winner list: id, firstname, surname, year, category, name, …): only "year" and "name" match, and "name" is blank in 26% of records. Every structure would leave two or more required roles open, so the table is `unresolved` instead of reading universities as actors.
 - **No candidate:** the result is `unresolved` (manual mapping) when at least two columns hold values. Otherwise it is `unsupported`, and the user sees the three structures and a link to the samples.
 - **Direction:** `directed` is true when an endpoint header contains a direction word (from, to, exporter, importer, sender, …). It is false for `Partner A/B` or opaque headers. The user can change it.
 - **Unit:** taken from the quantity header. "Crates" becomes "crates" and "Amount (USD)" becomes "USD". Generic words (amount, value, quantity, total, count, …) give no unit. A unit the user types is never overwritten.

@@ -68,6 +68,7 @@ These requirements describe what a user can see or do. Requirement 12 defines th
 8. Given two roles assigned to the same column, then the conflict is shown on both roles and generation is blocked.
 9. Unmapped columns remain visible in evidence.
 10. In a transaction, payment words read as money moving to the supplier: buyer, customer, or purchaser suggest the sender, and supplier, vendor, seller, or merchant suggest the receiver. A header that directly names one role is never taken for another role through a related word. Required roles weigh twice as much as optional ones when readings are ranked.
+11. A role is suggested only from a header that names it, or from values when exactly one column could hold it; it is never a guess between several columns. A column that is blank in more than 10% of records (and more than one) is not suggested for a required role, and the reasons say so. A reading may leave one required role open, marked "Choose a role" with the columns that could fit; with more open, no reading is suggested and the table is unresolved. Each assigned role shows what its column holds: how many different values, a few examples, and how many records leave it blank.
 
 ### Requirement 4: Validate
 

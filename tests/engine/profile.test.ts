@@ -76,7 +76,7 @@ describe("profiling", () => {
     expect(p.status).toBe("unsupported");
   });
 
-  it("reads a spending ledger as payments to the supplier", () => {
+  it("reads a spending ledger as payments to the supplier, and asks for the payer when two columns could be it", () => {
     // The column layout of UK government "spend over £25,000" files.
     const p = profileTable(
       tableFromText(
@@ -84,7 +84,38 @@ describe("profiling", () => {
           "MoJ,HMPPS,04/03/2024,Staff,Agency,BROOK STREET UK LTD,202430869612,£60519.22,Agency staff\n",
       ),
     );
-    expect(p.candidates[0].mapping).toEqual({ type: "transaction", roles: { time: 2, sender: 1, receiver: 5, amount: 7 } });
+    const [top] = p.candidates;
+    expect(top.mapping).toEqual({ type: "transaction", roles: { time: 2, receiver: 5, amount: 7 } });
+    expect(top.reasons[0]).toBe("“Supplier” looks like one side of a transfer. Choose the column for Sender.");
+    expect(top.reasons).toContain("Sender: no header reads like a sender, and 2 columns could fit (“Entity” and “Expense area”), so choose one.");
+    // With only one column that could be the payer, it is suggested.
+    const narrow = profileTable(tableFromText("Department family,Entity,Date,Supplier,Amount\nMoJ,HMPPS,04/03/2024,BROOK,£5\n"));
+    expect(narrow.candidates[0].mapping.roles).toEqual({ time: 2, sender: 1, receiver: 3, amount: 4 });
+  });
+
+  it("never guesses roles in a wide table with many text columns, and says why a named column is skipped", () => {
+    // Like a list of prize winners: one header says "year", one says "name", and that column is often blank.
+    const rows = Array.from({ length: 10 }, (_, i) => `${i},First${i},Last${i},${1901 + i},${i % 2 ? "physics" : "chemistry"},${i % 3 ? "Uni" + i : ""},Town${i}`);
+    const p = profileTable(tableFromText(`id,firstname,surname,year,category,name,city\n${rows.join("\n")}\n`));
+    expect(p.status).toBe("unresolved");
+    expect(p.candidates).toEqual([]);
+  });
+
+  it("skips a header match that is mostly blank for a required role, and explains it", () => {
+    const p = profileTable(tableFromText("Date,Name,Action\n2026-01-01,,Joined\n2026-01-02,,Left\n2026-01-03,Ada,Joined\n"));
+    // "Name" is blank in 2 of 3 records, so it is not the actor; no other column fits, so the actor is left open.
+    expect(p.candidates[0].mapping).toEqual({ type: "event", roles: { time: 0, action: 2 } });
+    expect(p.candidates[0].reasons).toContain("“Name” reads like an actor, but 2 of 3 records leave it blank, so it isn't suggested.");
+  });
+
+  it("splits camelCase headers into words", () => {
+    expect(normalizeHeader("fromAccount")).toBe("from account");
+    expect(normalizeHeader("bornCountryCode")).toBe("born country code");
+    expect(normalizeHeader("HTTPStatus")).toBe("http status");
+    expect(profileTable(tableFromText("txDate,fromAccount,toAccount,amountPaid\n2026-01-01,A,B,5\n")).candidates[0].mapping).toEqual({
+      type: "transaction",
+      roles: { time: 0, sender: 1, receiver: 2, amount: 3 },
+    });
   });
 
   it("treats a buyer as the payer and a seller as the payee in a transaction, but keeps them for relationships", () => {
@@ -110,6 +141,8 @@ describe("profiling", () => {
     expect(unitFromHeader("Amount (USD)")).toEqual({ text: "USD", origin: "header" });
     expect(unitFromHeader("Amount")).toBeUndefined();
     expect(unitFromHeader("Qty")).toBeUndefined();
+    expect(unitFromHeader("Total Amount")).toBeUndefined();
+    expect(unitFromHeader("amountPaid")).toBeUndefined();
   });
 
   it("is deterministic", () => {

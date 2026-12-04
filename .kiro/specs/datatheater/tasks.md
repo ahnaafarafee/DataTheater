@@ -95,6 +95,8 @@ The work was built in milestones. Each milestone is a numbered task below, ends 
   - [x] 8.5 Real CSVs from the web open. The March 2024 HMPPS "spend over £25,000" export went from 2,030 issues to 42 in 4 groups, and opens with three visible choices. _R2.1, R3.7, R3.10, R4.4, R4.8, R4.9, R4.13_
     - Windows-1252 fallback with a review flag; grouped issues; two-digit years with a chosen century; currency symbols as per-row units; opt-in reversed negatives and left-out incomplete records, each listed; payment words and the sibling guard in the profiler.
     - Tests: decoding, two-digit years, symbols, negatives, left-out records, grouping, profiler ledgers; E2E: a messy spending export opens after the three choices.
+  - [x] 8.6 The profiler never guesses: a role comes from a header that names it, or from values only when one column could hold it. Mostly blank columns are not suggested for required roles; a reading may leave one required role open; camelCase headers are split; generic quantity headers such as "Total Amount" give no unit. The mapping screen shows what each assigned column holds. _R3.11_
+    - Checked Dec 4 on the downloaded files: the Nobel list is unresolved instead of "University · Wilhelm Conrad", HMPPS asks for the payer, and every bundled sample keeps its suggestion. Tests: wide table, blank alias column, ambiguous payer, camelCase.
 
 ## Notes
 

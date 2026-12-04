@@ -1,8 +1,10 @@
 import type { Role } from "../model/types";
 
-/** Lowercase, punctuation and underscores to spaces, whitespace collapsed. */
+/** camelCase split into words, then lowercase, punctuation and underscores to spaces, whitespace collapsed. */
 export function normalizeHeader(header: string): string {
   return header
+    .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, "$1 $2")
+    .replace(/(\p{Lu})(\p{Lu}\p{Ll})/gu, "$1 $2")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim()

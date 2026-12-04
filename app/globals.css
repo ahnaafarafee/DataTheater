@@ -1989,6 +1989,13 @@ select:focus {
   font-weight: 400;
 }
 
+/* What the chosen column holds, under its select. */
+.role-row__values {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
 .role-row__help {
   display: block;
   font-size: 13px;
