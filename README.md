@@ -95,6 +95,7 @@ app/                      home page and /studio
 components/               import, mapping, stage, playback, evidence, studio state
 lib/datatheater/          import, profile, validate, adapters, insights, playback, layout, model
 public/samples/           fictional files: 4 small samples with preset mappings, 3 larger ones with none (byte-identical to what the app plays)
+samples/complex/          real public CSVs for manual upload tests (own licences, see SOURCES.md; not served by the app)
 scripts/                  regenerates the two-sheet .xlsx fixture and the 3 larger samples (seeded, so byte-identical)
 tests/engine, tests/studio   Vitest
 tests/e2e                 Playwright
@@ -141,7 +142,7 @@ Several Playwright failures were in the tests themselves (a `Play` selector also
 
 ## Third-party software
 
-Next.js, React, PapaParse (MIT), SheetJS Community Edition (Apache-2.0, vendored unmodified), Vitest, and Playwright. All sample data is fictional.
+Next.js, React, PapaParse (MIT), SheetJS Community Edition (Apache-2.0, vendored unmodified), Vitest, and Playwright. All bundled sample data (`public/samples/`) is fictional. `samples/complex/` holds real public CSVs for manual upload tests, under their own licences; see [`samples/complex/SOURCES.md`](samples/complex/SOURCES.md).
 
 ## License
 
