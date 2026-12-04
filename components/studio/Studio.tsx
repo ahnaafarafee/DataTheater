@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { buildTheater } from "@/lib/datatheater/build";
 import { checkFileSize, ImportError, readSpreadsheet } from "@/lib/datatheater/import";
 import { gridToTable } from "@/lib/datatheater/import/table";
@@ -36,14 +36,33 @@ async function loadSample(sample: Sample): Promise<StudioAction> {
   }
 }
 
+/**
+ * Every fresh visit starts from its URL: "Upload a spreadsheet" shows the upload screen and a sample
+ * link opens that sample from its first moment, even if another theater was open earlier in the tab.
+ * Next.js keeps visited routes mounted, so the workspace is keyed by the router's bfcacheId. It changes
+ * on link and push navigations and stays the same for browser back and forward, which still return to
+ * the theater the user left.
+ */
 export default function Studio() {
+  const { bfcacheId } = useRouter();
+  // The in-app reduced-motion choice is a preference, not part of one visit, so each new workspace starts with it.
+  const [reducedMotion, setReducedMotion] = useState(false);
+  return <Workspace key={bfcacheId} initialReducedMotion={reducedMotion} onReducedMotion={setReducedMotion} />;
+}
+
+interface WorkspaceProps {
+  initialReducedMotion: boolean;
+  onReducedMotion: (value: boolean) => void;
+}
+
+function Workspace({ initialReducedMotion, onReducedMotion }: WorkspaceProps) {
   const params = useSearchParams();
   const sample = findSample(params.get("sample"));
   const larger = sample ? undefined : findLargerSample(params.get("file"));
-  const [state, dispatch] = useReducer(studioReducer, INITIAL_STATE);
+  const [state, dispatch] = useReducer(studioReducer, initialReducedMotion, (value) => ({ ...INITIAL_STATE, reducedMotion: value }));
   const { playing, cursor, selection } = state.view;
   const tokens = useRef(0);
-  // Next.js keeps hidden routes mounted and re-runs effects when they reappear; load each sample once.
+  // Back and forward show a kept workspace again and re-run its effects; load each sample once per workspace.
   const loadedSample = useRef<string | null>(null);
   const loadedFile = useRef<string | null>(null);
 
@@ -119,7 +138,10 @@ export default function Studio() {
         onFile={openFile}
         onEditMapping={() => dispatch({ type: "EDIT_MAPPING", token: ++tokens.current })}
         reducedMotion={state.reducedMotion}
-        onReducedMotion={(value) => dispatch({ type: "SET_REDUCED_MOTION", value })}
+        onReducedMotion={(value) => {
+          dispatch({ type: "SET_REDUCED_MOTION", value });
+          onReducedMotion(value);
+        }}
       />
     );
   }

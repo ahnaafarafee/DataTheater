@@ -260,6 +260,7 @@ interface StudioState {
           inspector: InspectorTarget | null; reducedMotion: boolean };
 }
 ```
+- **Fresh visits (R1.6):** Next.js keeps visited routes mounted with React `<Activity>`, so the studio's workspace is keyed by `useRouter().bfcacheId`. A link or push navigation gets a new id and starts from its URL: the upload screen, a sample's first moment, or a larger file's mapping screen. Browser back and forward keep the id and show the theater the user left.
 - Each new file gets a new `token`. Async results with an outdated token are discarded.
 - `OPEN_THEATER` replaces `theater` and resets `view` to `{ cursor: 0, playing: false, selection: null, inspector: null }`. A failed import touches only `pending`, so the previous theater stays available.
 - Playback: one `useEffect` keyed on `playing`, `cursor`, `selection`, and the model identity. It sets a single `setTimeout` for the moment's hold time (1.6 s, longer for a moment's drawn parcels, §7) and dispatches `NEXT`. Reduced motion removes transitions, not reading time. `NEXT` clears `playing` when it reaches the last moment. Cleanup clears the timer on change and unmount.
