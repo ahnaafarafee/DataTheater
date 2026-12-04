@@ -1,22 +1,21 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { cacheLife } from "next/cache";
 import Link from "next/link";
+import { loadShelves } from "@/components/home/shelves";
 import StagePreview from "@/components/home/StagePreview";
+import Structures from "@/components/home/Structures";
 import { buildTheater } from "@/lib/datatheater/build";
 import { readSpreadsheet } from "@/lib/datatheater/import";
 import { gridToTable } from "@/lib/datatheater/import/table";
-import type { DatasetType, TheaterModel } from "@/lib/datatheater/model/types";
-import { findSample, SAMPLES } from "@/lib/datatheater/samples";
-
-const KIND: Record<DatasetType, string> = {
-  event: "Events",
-  relationship: "Connections",
-  transaction: "Transfers",
-};
+import type { TheaterModel } from "@/lib/datatheater/model/types";
+import { findSample } from "@/lib/datatheater/samples";
 
 /** The supplies sample, read at build time through the same reader and engine as any upload. */
 async function previewModel(): Promise<TheaterModel | null> {
   "use cache";
+  // The bundled files only change with a deploy.
+  cacheLife("max");
   const sample = findSample("supplies");
   if (!sample) return null;
   const bytes = await readFile(join(process.cwd(), "public", sample.path));
@@ -27,7 +26,7 @@ async function previewModel(): Promise<TheaterModel | null> {
 }
 
 export default async function Home() {
-  const preview = await previewModel();
+  const [preview, shelves] = await Promise.all([previewModel(), loadShelves()]);
   return (
     <main className="home">
       <header className="home__bar">
@@ -59,24 +58,15 @@ export default async function Home() {
       </section>
 
       <section aria-labelledby="samples-heading" className="home__samples">
-        <h2 id="samples-heading">Play a sample</h2>
-        <ul className="sample-list">
-          {SAMPLES.map((s) => (
-            <li key={s.id} className="sample-card">
-              <p className="sample-card__kind">{KIND[s.mapping.type]}</p>
-              <h3>{s.title}</h3>
-              <p className="sample-card__summary">{s.summary}</p>
-              <div className="sample-card__actions">
-                <Link className="button" href={`/studio?sample=${s.id}`}>
-                  Play
-                </Link>
-                <a className="text-link" href={s.path} download={s.fileName}>
-                  Download {s.fileName}
-                </a>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <div className="home__samples-head">
+          <h2 id="samples-heading">Three kinds of table</h2>
+          <p className="home__samples-lead">
+            DataTheater reads events, relationships, and transactions. Other kinds of table, such as population by
+            country and year, aren’t supported yet. Small samples play at once; larger files open on the mapping
+            screen first, as your own file would.
+          </p>
+        </div>
+        <Structures shelves={shelves} />
       </section>
     </main>
   );

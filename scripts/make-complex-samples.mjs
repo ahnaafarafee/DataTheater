@@ -1,10 +1,11 @@
-// Generates larger, messier fictional datasets in samples/complex/ for manual testing.
+// Generates the larger, messier fictional files listed on the home page, one per structure.
+// They carry no mapping: each opens on the mapping screen exactly like an upload.
 // Run: node scripts/make-complex-samples.mjs
 // Output is deterministic (seeded), so the same files are produced every run.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT = join(process.cwd(), "samples", "complex");
+const OUT = join(process.cwd(), "public", "samples");
 mkdirSync(OUT, { recursive: true });
 
 function rng(seed) {

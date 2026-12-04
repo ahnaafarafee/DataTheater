@@ -8,9 +8,10 @@ Requirements describe what a user can see or do. "Record N" means a CSV logical 
 **User story:** As a first-time visitor, I want to start a sample or my own file immediately, so I can understand the product without instructions.
 
 1. The home page shows one sentence explaining the product, a "Play a sample" action, and an "Upload a spreadsheet" action. Both are visible without scrolling on a 375 px wide screen.
-2. The user can choose Employee activity, Trade connections, or Supplies ledger. Each sample has a Play action and a Download action.
-3. Given a sample is chosen, when the user selects Play, then the theater opens in one step using the sample's preconfirmed mapping and title.
+2. The home page lists the three supported structures (events, relationships, transactions), each with its required and optional columns, and says that other kinds of table are not supported yet. Every bundled file appears under exactly one structure, with its record, name, and date counts as the engine reads them, its column headers as written, and a Download action.
+3. Each structure has a small sample (Employee activity; Trade connections and Partnerships; Supplies ledger). Given a small sample, when the user selects Play, then the theater opens in one step using the sample's preconfirmed mapping and title.
 4. A downloaded sample is byte-identical to the file the app plays.
+5. Each structure also has a larger, messier file with no mapping (`company-activity.csv`, `global-trade.csv`, `marketplace-ledger.csv`). Given one, when the user selects Map and play, then it opens on the mapping screen with the profiler's suggestion, exactly like an upload. Home lists it under the structure that suggestion names.
 
 ## R2. Import
 **User story:** As a user with my own spreadsheet, I want to load it without an account, knowing it stays on my device.

@@ -86,3 +86,10 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 - [x] 7.3 `insights/digest.ts`: the caption digest above 4 insights, the ranked `insights` inspector, and Back from an insight to the list. _R15.7_
 - [x] 7.4 Fixes: the shared-time label counts records, not lines; parcels start and playback holds by drawn parcels only. _R6.5_
   - E2E: overview opens its records and moves to the busiest date; a busy period shows the digest, the full list, and Back.
+
+## Milestone 8: Home by structure
+**Visible result:** Home names the three structures DataTheater reads, with each one's required and optional columns, says other tables aren't supported yet, and lists every bundled file under one of them. The three larger files carry no mapping and open on the mapping screen like an upload. _R1.2–R1.5_
+
+- [x] 8.1 Move the generated larger files to `public/samples/` and list them in `samples.ts` with no mapping. `/studio?file=<id>` fetches the bytes as a `File` and hands it to the upload path.
+- [x] 8.2 Home reads every file at build time through the reader, profiler, and engine (cached for the life of a deploy), groups it by its preset mapping or the profiler's suggestion, and shows counts, headers, Play or Map and play, and Download.
+  - Checked Dec 4: the 26 journeys pass on desktop and phone. A one-off Playwright run (not kept) opened each larger file from Home, saw its suggested structure, opened the theater, matched its overview sentence, and compared the downloaded bytes.

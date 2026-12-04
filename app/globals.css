@@ -365,61 +365,260 @@ a:hover {
   }
 }
 
+/* ---------- Home: the three structures and their files ---------- */
+
 .home__samples {
   padding-top: var(--s-7);
   border-top: 1px solid var(--line);
 }
 
-.home__samples h2 {
-  font-size: clamp(26px, 1vw + 20px, 34px);
+.home__samples-head {
+  display: grid;
+  gap: var(--s-3);
   margin-bottom: var(--s-6);
 }
 
-.sample-list {
+.home__samples h2 {
+  font-size: clamp(30px, 1.2vw + 22px, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.home__samples-lead {
+  max-width: 70ch;
+  color: var(--muted);
+  font-size: clamp(17px, 0.25vw + 15px, 19px);
+}
+
+.structures {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: var(--s-5);
 }
 
-/* Each card shares the list's rows, so titles, summaries, and actions line up across a row. */
-.sample-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  padding: var(--s-5);
+/* One band per structure. From 900px the description sits beside its files. */
+.structure {
   display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  row-gap: var(--s-2);
-  align-content: start;
+  gap: var(--s-5);
+  padding: var(--s-7) 0;
+  border-top: 1px solid var(--line);
 }
 
-.sample-card__kind {
+@media (min-width: 900px) {
+  .structure {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s-7);
+    align-items: start;
+  }
+}
+
+.structure__about {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--s-2);
+}
+
+.structure__mark {
+  display: block;
+  margin-bottom: var(--s-3);
+  overflow: visible;
+}
+
+.structure__name {
+  font-size: clamp(26px, 0.6vw + 22px, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.structure__what {
+  font-size: 18px;
+}
+
+.structure__roles {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+}
+
+.structure__roles > div {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.structure__roles dt {
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
 }
 
-.sample-card h3 {
-  font-size: 20px;
+.roles {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
 }
 
-.sample-card__summary {
-  color: var(--ink);
+.role {
+  padding: 3px var(--s-3);
+  border-radius: var(--r-btn);
+  background: var(--tint-strong);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.sample-card__actions {
+.role--optional {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
+  font-weight: 400;
+}
+
+/* The glyph beside each structure, drawn with the stage's own marks and colors. */
+.mark__shadow {
+  fill: var(--ink);
+  opacity: 0.08;
+}
+
+.mark__connector {
+  stroke: var(--action);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+.mark__area {
+  fill: var(--tint-strong);
+  stroke: var(--action);
+  stroke-width: 1.5;
+}
+
+.mark__line {
+  stroke: var(--stage-line);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.mark__trail {
+  stroke: var(--stage-line);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.mark__arrow {
+  fill: var(--stage-line);
+}
+
+/* One structure's files as one list. Each row lays itself out from the list's width. */
+.files {
+  list-style: none;
+  container-type: inline-size;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.file {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.file + .file {
+  border-top: 1px solid var(--line);
+}
+
+.file__text {
   display: grid;
   justify-items: start;
-  align-content: start;
-  gap: var(--s-3);
-  margin-top: var(--s-3);
+  gap: var(--s-2);
 }
 
-.sample-card__actions .text-link {
+.file__title {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.file__facts {
+  margin-top: calc(-1 * var(--s-1));
+  color: var(--muted);
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The file's column headers as written, drawn like a spreadsheet's header row. */
+.file__headers {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.file__headers li {
+  padding: 1px var(--s-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+}
+
+.file__note {
+  max-width: 46ch;
+}
+
+.file__actions {
+  display: grid;
+  justify-items: stretch;
+  gap: var(--s-1);
+}
+
+.file__download {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: var(--btn-h);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.file__download:hover {
+  text-decoration-color: currentColor;
+}
+
+.file__download svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@container (min-width: 520px) {
+  .file {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--s-6);
+    align-items: start;
+  }
+
+  .file__actions {
+    justify-items: end;
+  }
+
+  .file__download {
+    justify-self: end;
+  }
 }
 
 /* ---------- Studio ---------- */

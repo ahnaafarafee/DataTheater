@@ -33,9 +33,10 @@ DataTheater recognizes the structure from header names, value types, and which c
 
 ### Try it
 
-1. Open the app and press **Play** on a sample: Employee activity, Trade connections, Supplies ledger, or Partnerships.
-2. Download `supplies-ledger.csv`, change record 3 to `2026-01-02,Bob,Dana,90`, and upload it from **Upload a spreadsheet**. Dana joins the cast, the Jan 2 parcel goes to her labeled 90, Bob's Sent total becomes 90, and record 3's evidence shows the new values. The filename makes no difference.
-3. Upload [`public/samples/two-sheets.xlsx`](public/samples/two-sheets.xlsx) to try worksheet selection. Its "Team A" sheet has a title row above the table, so you choose which row holds the column names.
+1. Open the app. The home page lists the three structures with the columns each needs, and every bundled file under one of them. Press **Play** on a small sample: Employee activity, Trade connections, Partnerships, or Supplies ledger.
+2. Press **Map and play** on a larger file: `company-activity.csv` (1,257 records), `global-trade.csv` (1,091), or `marketplace-ledger.csv` (3,484). These files carry no mapping. Each opens on the mapping screen with DataTheater's own suggestion, exactly as an upload would, and the home page lists it under the structure that suggestion names. They are deliberately messy: rows out of date order, day-first dates, comma-grouped numbers, blank values, mixed currencies, and extra columns.
+3. Download `supplies-ledger.csv`, change record 3 to `2026-01-02,Bob,Dana,90`, and upload it from **Upload a spreadsheet**. Dana joins the cast, the Jan 2 parcel goes to her labeled 90, Bob's Sent total becomes 90, and record 3's evidence shows the new values. The filename makes no difference.
+4. Upload [`public/samples/two-sheets.xlsx`](public/samples/two-sheets.xlsx) to try worksheet selection. Its "Team A" sheet has a title row above the table, so you choose which row holds the column names.
 
 ## Limits (first release)
 
@@ -91,8 +92,8 @@ file bytes → import (PapaParse / SheetJS) → table with source references
 app/                      home page and /studio
 components/               import, mapping, stage, playback, evidence, studio state
 lib/datatheater/          import, profile, validate, adapters, insights, playback, layout, model
-public/samples/           fictional sample files (byte-identical to what the app plays)
-scripts/                  regenerates the two-sheet .xlsx fixture
+public/samples/           fictional files: 4 small samples with preset mappings, 3 larger ones with none (byte-identical to what the app plays)
+scripts/                  regenerates the two-sheet .xlsx fixture and the 3 larger samples (seeded, so byte-identical)
 tests/engine, tests/studio   Vitest
 tests/e2e                 Playwright
 .kiro/                    steering, spec (requirements, design, tasks), hooks

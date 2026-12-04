@@ -12,13 +12,13 @@ File bytes ─► import ─► RawTable ─► profile ─► MappingCandidate[
              ViewState (cursor, playing, selection, inspector) + model ─► frame(model, cursor) ─► Stage (SVG)
 ```
 
-Everything left of `Stage` lives in `lib/datatheater` as plain TypeScript with no React or Next.js imports. The studio (`app/studio`) is a client component that owns view state and calls the engine. Samples and uploads take the same path: a sample is a static file fetched from `/public/samples` plus a preset `Mapping` and title.
+Everything left of `Stage` lives in `lib/datatheater` as plain TypeScript with no React or Next.js imports. The studio (`app/studio`) is a client component that owns view state and calls the engine. Samples and uploads take the same path: a small sample is a static file fetched from `/public/samples` plus a preset `Mapping` and title. A larger sample has no mapping at all: the studio (`?file=<id>`) fetches its bytes, wraps them in a `File`, and hands it to the same `openFile` an upload uses, so it reaches the mapping screen with the profiler's suggestion. Home reads every bundled file at build time through the same reader, profiler, and engine, and lists it under its preset mapping's structure or, for a larger file, the structure the profiler suggests.
 
 ## 2. Directory layout
 
 ```
 app/
-  layout.tsx, page.tsx            Home: one-sentence pitch, samples (Play/Download), Upload
+  layout.tsx, page.tsx            Home: one-sentence pitch, Upload, the three structures and their files (Play or Map and play, Download)
   studio/page.tsx                 Client workspace: import → map → theater
 components/
   import/    DropZone, SheetPicker, HeaderRowPicker, TablePreview
@@ -35,8 +35,9 @@ lib/datatheater/
   insights/  rules.ts, digest.ts, overview.ts
   playback/  frame.ts, totals.ts, history.ts, focus.ts, narration.ts, legend.ts
   layout/    layout.ts, style.ts
-  samples.ts Sample registry (file path, title, preset mapping)
-public/samples/  employee-activity.csv, trade-connections.csv, partnerships.csv, supplies-ledger.csv, two-sheets.xlsx
+  samples.ts Sample registry: small samples (file path, title, preset mapping) and larger samples (no mapping)
+public/samples/  employee-activity.csv, trade-connections.csv, partnerships.csv, supplies-ledger.csv, two-sheets.xlsx,
+                 company-activity.csv, global-trade.csv, marketplace-ledger.csv (made by scripts/make-complex-samples.mjs)
 tests/
   engine/    *.test.ts (Vitest)
   e2e/       *.spec.ts (Playwright)

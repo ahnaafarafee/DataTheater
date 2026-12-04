@@ -6,12 +6,19 @@ import { useCallback, useEffect, useReducer, useRef } from "react";
 import { buildTheater } from "@/lib/datatheater/build";
 import { checkFileSize, ImportError, readSpreadsheet } from "@/lib/datatheater/import";
 import { gridToTable } from "@/lib/datatheater/import/table";
-import { findSample, type Sample } from "@/lib/datatheater/samples";
+import { findLargerSample, findSample, type LargerSample, type Sample } from "@/lib/datatheater/samples";
 import DropZone from "../import/DropZone";
 import { holdMs } from "../stage/pacing";
 import ImportFlow from "./ImportFlow";
 import { INITIAL_STATE, studioReducer, type StudioAction } from "./state";
 import Theater from "./Theater";
+
+/** A larger sample has no mapping. Fetched as a File, it takes the upload path from here on. */
+async function fetchAsFile(sample: LargerSample): Promise<File> {
+  const response = await fetch(sample.path);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return new File([await response.blob()], sample.fileName, { type: "text/csv" });
+}
 
 async function loadSample(sample: Sample): Promise<StudioAction> {
   try {
@@ -30,12 +37,15 @@ async function loadSample(sample: Sample): Promise<StudioAction> {
 }
 
 export default function Studio() {
-  const sample = findSample(useSearchParams().get("sample"));
+  const params = useSearchParams();
+  const sample = findSample(params.get("sample"));
+  const larger = sample ? undefined : findLargerSample(params.get("file"));
   const [state, dispatch] = useReducer(studioReducer, INITIAL_STATE);
   const { playing, cursor, selection } = state.view;
   const tokens = useRef(0);
   // Next.js keeps hidden routes mounted and re-runs effects when they reappear; load each sample once.
   const loadedSample = useRef<string | null>(null);
+  const loadedFile = useRef<string | null>(null);
 
   useEffect(() => {
     if (!sample || loadedSample.current === sample.id) return;
@@ -76,6 +86,26 @@ export default function Studio() {
     }
   }, []);
 
+  // A larger sample opens exactly like an upload: size check, reader, then the mapping screen with the
+  // profiler's suggestion. Nothing about it is preset.
+  useEffect(() => {
+    if (!larger || loadedFile.current === larger.id) return;
+    let cancelled = false;
+    fetchAsFile(larger).then(
+      (file) => {
+        if (cancelled) return;
+        loadedFile.current = larger.id;
+        openFile(file);
+      },
+      () => {
+        if (!cancelled) dispatch({ type: "LOAD_FAILED", message: `${larger.fileName} could not be loaded.` });
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [larger, openFile]);
+
   if (state.pending) {
     return <ImportFlow pending={state.pending} hasTheater={state.theater !== null} dispatch={dispatch} onFile={openFile} />;
   }
@@ -98,6 +128,17 @@ export default function Studio() {
     return (
       <main className="studio-message">
         {state.loadError ? <p role="alert">{state.loadError}</p> : <p role="status">Loading {sample.title}…</p>}
+        <Link className="button" href="/">
+          Back to samples
+        </Link>
+      </main>
+    );
+  }
+
+  if (larger) {
+    return (
+      <main className="studio-message">
+        {state.loadError ? <p role="alert">{state.loadError}</p> : <p role="status">Loading {larger.fileName}…</p>}
         <Link className="button" href="/">
           Back to samples
         </Link>
