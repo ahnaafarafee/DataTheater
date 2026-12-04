@@ -16,6 +16,7 @@ test("keyboard: focus returns to the figure after closing the inspector", async 
 test("the cast list is searchable and includes names not yet on stage", async ({ page }) => {
   await page.goto("/studio?sample=supplies");
   const panel = page.getByRole("complementary", { name: "Details" });
+  await panel.getByRole("button", { name: "Cast" }).click();
   await panel.getByLabel("Find a name").fill("cha");
   await expect(panel.locator(".cast__item")).toHaveCount(1);
   await expect(panel.locator(".cast__item")).toContainText("first recorded Jan 2, 2026");
@@ -55,6 +56,7 @@ test("a large cast is focused on stage while the full cast stays searchable", as
   await expect(page.getByText("Showing 9 of 60 names and 8 of 59 records")).toBeVisible();
   await expect(page.locator(".stage .figure")).toHaveCount(9);
   const panel = page.getByRole("complementary", { name: "Details" });
+  await panel.getByRole("button", { name: "Cast" }).click();
   await panel.getByLabel("Find a name").fill("P59");
   await panel.getByRole("button", { name: "P59" }).click();
   await expect(page.getByRole("button", { name: /^P59,/ })).toBeVisible();

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, type Dispatch } from "react";
+import { useEffect, useRef, useState, type Dispatch } from "react";
 import { linkCaption } from "@/lib/datatheater/adapters/relationship";
+import { rankInsights } from "@/lib/datatheater/insights/digest";
 import { evidence, momentOfRecord, refLabelOf } from "@/lib/datatheater/model/evidence";
 import { findEntity, momentLabel } from "@/lib/datatheater/model/lookup";
-import type { TheaterModel } from "@/lib/datatheater/model/types";
+import type { Insight, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
 import { formatNumber } from "@/lib/datatheater/model/format";
 import { connectionsOf } from "@/lib/datatheater/playback/connections";
 import { history } from "@/lib/datatheater/playback/history";
@@ -112,6 +113,23 @@ export default function Inspector({ model, view, dispatch }: Props) {
     );
   }
 
+  if (target.kind === "insights") {
+    const time = model.moments[view.cursor]?.time;
+    const list = rankInsights(model.insights.filter((i) => i.moment === view.cursor));
+    return (
+      <div className="inspector">
+        <div className="inspector__actions">{close}</div>
+        <p className="inspector__kicker">Insights</p>
+        <h2 ref={heading} tabIndex={-1}>
+          {time ? `Insights ${time.precision === "year" ? "in" : "on"} ${time.label}` : "Insights"}{" "}
+          <span className="muted">({formatNumber(list.length)})</span>
+        </h2>
+        <p className="muted">Largest changes first, then connections first recorded here, then connections with several values.</p>
+        <InsightList key={view.cursor} model={model} insights={list} dispatch={dispatch} />
+      </div>
+    );
+  }
+
   if (target.kind === "insight") {
     const insight = model.insights.find((i) => i.id === target.id);
     if (!insight) return null;
@@ -119,7 +137,14 @@ export default function Inspector({ model, view, dispatch }: Props) {
     const sides = insight.rule === "weight_change" && insight.values.delta !== undefined && rows.length === 2 ? ["Earlier", "Later"] : null;
     return (
       <div className="inspector">
-        <div className="inspector__actions">{close}</div>
+        <div className="inspector__actions">
+          {target.back && (
+            <button type="button" className="button" onClick={() => dispatch({ type: "INSPECTOR_BACK" })}>
+              ← Back
+            </button>
+          )}
+          {close}
+        </div>
         <p className="inspector__kicker">Insight</p>
         <h2 ref={heading} tabIndex={-1}>
           {insight.caption}
@@ -225,6 +250,48 @@ export default function Inspector({ model, view, dispatch }: Props) {
         </section>
       )}
     </div>
+  );
+}
+
+const showRecords = (model: TheaterModel, ids: RecordId[]) =>
+  ids.length === 1 ? `Show ${refLabelOf(model, ids[0])}` : `Show ${formatNumber(ids.length)} records`;
+
+const INSIGHT_PAGE = 20;
+
+/** Every insight at a moment, paged. Each opens its calculation or records, with Back to this list. */
+function InsightList({ model, insights, dispatch }: { model: TheaterModel; insights: Insight[]; dispatch: Dispatch<StudioAction> }) {
+  const [page, setPage] = useState(0);
+  if (insights.length === 0) return <p className="muted">No insight is recorded for this moment.</p>;
+  const pages = Math.ceil(insights.length / INSIGHT_PAGE);
+  const current = Math.min(page, pages - 1);
+  const start = current * INSIGHT_PAGE;
+  const shown = insights.slice(start, start + INSIGHT_PAGE);
+  return (
+    <>
+      <ol className="history">
+        {shown.map((insight) => (
+          <li key={insight.id}>
+            <span className="history__text">{insight.caption}</span>
+            <button type="button" className="link-button" onClick={() => dispatch({ type: "OPEN_INSIGHT", id: insight.id })}>
+              {insight.arithmetic.length > 0 ? "Show the calculation" : showRecords(model, insight.recordIds)}
+            </button>
+          </li>
+        ))}
+      </ol>
+      {pages > 1 && (
+        <nav className="pager" aria-label="Insight pages">
+          <button type="button" className="button" disabled={current === 0} onClick={() => setPage(current - 1)}>
+            Previous
+          </button>
+          <span aria-live="polite">
+            {start + 1}–{start + shown.length} of {formatNumber(insights.length)}
+          </span>
+          <button type="button" className="button" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>
+            Next
+          </button>
+        </nav>
+      )}
+    </>
   );
 }
 

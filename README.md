@@ -13,6 +13,7 @@ Uploaded files are read inside the browser tab. Their contents are never sent ov
 
 DataTheater is for someone who can read a spreadsheet but finds it hard to picture the people, connections, and changes across hundreds of rows. You open a file. DataTheater suggests what the rows describe, you confirm or correct the column roles, and the rows become a cast on a 2D stage. You can then:
 
+- **read the overview**: a few sentences about the whole file (how many records, names, and dates; units; the most frequent values; the busiest date), each linked to the rows it counted, plus a legend under the stage that names every mark in your file's column names;
 - **control time**: play, pause, step, replay, or jump to any date;
 - **follow a character**: select a name to see what the file records about it up to the current moment;
 - **explore a connection**: select a line or a moving parcel;
@@ -45,7 +46,7 @@ DataTheater recognizes the structure from header names, value types, and which c
 | Dates | ISO days (`2026-01-05`), four-digit years, typed Excel dates, and slashed dates once the day/month order is known (from the data or from your choice). Times of day are not supported. A column must use one precision: all days or all years. Dates are never shifted by time zone. |
 | Numbers | Plain or comma-grouped (`1,250.5`). Blank stays blank, never zero. Negative transfer amounts (refunds) are rejected for now. |
 | Names | Surrounding spaces are trimmed. Names that differ only by capitalization are flagged for review, not merged. |
-| Insights | A relationship's change is compared only between consecutive periods with exactly one value each. A zero baseline gives no percentage. Several values in one period are listed, not combined. Different units are never added together. |
+| Insights | A relationship's change is compared only between consecutive periods with exactly one value each. A zero baseline gives no percentage. Several values in one period are listed, not combined. Different units are never added together. A period with more than 4 insights shows a short digest (how many rose and fell, the largest rise and fall); the full list opens in the side panel. |
 | Large casts | Above 24 names, each moment is drawn as its own scene: up to 8 of its records (the selected name's first, fewer if they would crowd), the names they connect, and the selection. Positions are arranged per moment. The cast list, event list, and evidence always include everyone. |
 | Not included | A measurements-over-time adapter (e.g. population by country and year), multiple stage designs, AI interpretation, accounts, and saved sessions. |
 
@@ -99,7 +100,7 @@ tests/e2e                 Playwright
 
 ## Release acceptance results
 
-Checked on December 2, 2026 against the plan's release tests: 111 Vitest tests and 46 Playwright runs (23 journeys × desktop and Pixel 7 viewports), all passing.
+Checked on December 2, 2026 against the plan's release tests: 111 Vitest tests and 46 Playwright runs (23 journeys × desktop and Pixel 7 viewports), all passing. Re-run on December 3, 2026 after adding the overview, legend, and insight digest: 148 Vitest tests and 52 Playwright runs (26 journeys × 2 viewports), all passing.
 
 | Test | Result | Where it is checked |
 |---|---|---|

@@ -6,8 +6,12 @@ import { formatAmount } from "@/lib/datatheater/model/format";
 import { LARGE_CAST, STAGE } from "@/lib/datatheater/layout/layout";
 import { linkId } from "@/lib/datatheater/model/ids";
 import type { Entity, EntityId, Link, Point, RecordId, TheaterModel } from "@/lib/datatheater/model/types";
+import { parcels } from "@/lib/datatheater/playback/focus";
 import type { Frame, FrameLink } from "@/lib/datatheater/playback/frame";
+import { legend } from "@/lib/datatheater/playback/legend";
 import { emphasisFor, labelLengths, onStageFrame, type Emphasis } from "./declutter";
+import Legend from "./Legend";
+import { TRANSFER_STEP_S, TRANSFER_TRAVEL_S } from "./pacing";
 
 /** Stage palette: mid-tone colors that read on the light stage. The engine picks an index deterministically from each entity id. */
 const PALETTE = ["#e07856", "#3f9fd0", "#e3b23c", "#5fae80", "#d8668a", "#4f74b8", "#c4956a", "#97a83f"];
@@ -35,11 +39,13 @@ interface Props {
   selection: EntityId | null;
   /** Too many lines to label them all (see `isBusyStage`). */
   busy: boolean;
+  /** Name what each kind of mark means, under the drawing. The home page preview leaves it out. */
+  showLegend?: boolean;
   onSelect: (id: EntityId) => void;
   onOpenRecords: (title: string, recordIds: RecordId[]) => void;
 }
 
-export default function Stage({ model, frame, drawn, positions, selection, busy, onSelect, onOpenRecords }: Props) {
+export default function Stage({ model, frame, drawn, positions, selection, busy, showLegend = false, onSelect, onOpenRecords }: Props) {
   const visible = new Set(drawn);
   const visibleContexts = new Set(frame.visibleContexts);
   const active = new Set(frame.activeEntities);
@@ -55,7 +61,7 @@ export default function Stage({ model, frame, drawn, positions, selection, busy,
   const onStage = onStageFrame(model, frame, drawn);
   // A busy stage drops line labels (hover, focus, or select a name to see them). The facts stay in captions and lists.
   const labelMax = labelLengths(positions, drawn, 1);
-  const layer = { model, positions, busy, selection, onOpenRecords };
+  const layer = { model, positions, drawn, busy, selection, onOpenRecords };
 
   return (
     <div className="stage">
@@ -158,12 +164,13 @@ export default function Stage({ model, frame, drawn, positions, selection, busy,
           ))}
         </g>
       </svg>
+      {showLegend && <Legend items={legend(model)} />}
     </div>
   );
 }
 
 const emphasisClass = (e: Emphasis) => (e === "normal" ? "" : ` is-${e}`);
-type LayerProps = Pick<Props, "model" | "frame" | "positions" | "onOpenRecords" | "selection" | "busy">;
+type LayerProps = Pick<Props, "model" | "frame" | "positions" | "drawn" | "onOpenRecords" | "selection" | "busy">;
 /** Figures stand at their layout point; lines attach at mid-body. */
 const BODY_Y = 12;
 /** Keep line ends clear of the figure so arrowheads stay visible. */
@@ -202,10 +209,6 @@ function LinkLayer({ model, frame, positions, busy, selection, onOpenRecords }: 
   );
 }
 
-/** Seconds between parcels that share a moment, and each parcel's travel time. Kept in step with the studio's pacing. */
-export const TRANSFER_STEP_S = 0.7;
-const TRANSFER_TRAVEL_S = 0.9;
-
 interface Segment {
   x1: number;
   y1: number;
@@ -243,10 +246,13 @@ function hitArea({ x1, y1, x2, y2, ux, uy }: Segment, plus = HIT, minus = HIT): 
     .join(" ");
 }
 
-function TransferLayer({ model, frame, positions, busy, selection, onOpenRecords }: LayerProps) {
+function TransferLayer({ model, frame, positions, drawn, busy, selection, onOpenRecords }: LayerProps) {
   if (frame.transfers.length === 0) return null;
   const directions = new Set(frame.transfers.map((t) => `${t.from}→${t.to}`));
   const seen = new Map<string, number>();
+  // Parcels leave in input order, one step apart, counting only the parcels drawn: a transfer left out
+  // of a large-cast scene leaves no gap.
+  const start = new Map(parcels(frame, drawn).map((t, i) => [t.id, i * TRANSFER_STEP_S]));
   return (
     <g>
       {frame.transfers.map((t) => {
@@ -266,7 +272,7 @@ function TransferLayer({ model, frame, positions, busy, selection, onOpenRecords
         const motion = {
           "--dx": `${s.x2 - s.x1}px`,
           "--dy": `${s.y2 - s.y1}px`,
-          animationDelay: `${t.order * TRANSFER_STEP_S}s`,
+          animationDelay: `${start.get(t.id) ?? 0}s`,
           animationDuration: `${TRANSFER_TRAVEL_S}s`,
         } as CSSProperties;
         return (

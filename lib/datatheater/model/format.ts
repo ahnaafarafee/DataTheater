@@ -11,6 +11,22 @@ export function formatAmount(value: number, unit?: string): string {
   return unit ? `${formatNumber(value)} ${unit}` : formatNumber(value);
 }
 
+/** "1 record" or "1,091 records". */
+export function countOf(count: number, one: string, many: string): string {
+  return `${formatNumber(count)} ${count === 1 ? one : many}`;
+}
+
+/** "A", "A and B", or "A, B, and C". */
+export function listOf(items: readonly string[]): string {
+  if (items.length <= 2) return items.join(" and ");
+  return `${items.slice(0, -1).join(", ")}, and ${items[items.length - 1]}`;
+}
+
+/** A column header or recorded value inside a sentence: “Activity”. */
+export function quoted(text: string): string {
+  return `“${text}”`;
+}
+
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export function formatDay(y: number, m: number, d: number): string {

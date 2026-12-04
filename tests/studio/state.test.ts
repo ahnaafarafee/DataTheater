@@ -57,6 +57,17 @@ describe("studio view state", () => {
     expect(run([{ type: "INSPECTOR_BACK" }], s).view.inspector).toEqual({ kind: "entity", id: "p:Alice" });
   });
 
+  it("opens every insight in the panel, and an insight from that list goes back to it", () => {
+    const list = run([{ type: "PLAY" }, { type: "OPEN_INSIGHTS" }], opened);
+    expect(list.view).toMatchObject({ playing: false, inspector: { kind: "insights" } });
+    const one = run([{ type: "OPEN_INSIGHT", id: "change:x" }], list);
+    expect(one.view.inspector).toEqual({ kind: "insight", id: "change:x", back: { kind: "insights" } });
+    expect(run([{ type: "INSPECTOR_BACK" }], one).view.inspector).toEqual({ kind: "insights" });
+    // From the caption there is nothing to go back to.
+    const direct = run([{ type: "OPEN_INSIGHT", id: "change:x" }], opened);
+    expect(direct.view.inspector).toEqual({ kind: "insight", id: "change:x" });
+  });
+
   it("keeps the reduced-motion choice when a new dataset opens", () => {
     const s = run([{ type: "SET_REDUCED_MOTION", value: true }, { type: "OPEN_THEATER", model }], opened);
     expect(s.reducedMotion).toBe(true);

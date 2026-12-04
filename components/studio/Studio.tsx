@@ -8,13 +8,10 @@ import { checkFileSize, ImportError, readSpreadsheet } from "@/lib/datatheater/i
 import { gridToTable } from "@/lib/datatheater/import/table";
 import { findSample, type Sample } from "@/lib/datatheater/samples";
 import DropZone from "../import/DropZone";
-import { TRANSFER_STEP_S } from "../stage/Stage";
+import { holdMs } from "../stage/pacing";
 import ImportFlow from "./ImportFlow";
 import { INITIAL_STATE, studioReducer, type StudioAction } from "./state";
 import Theater from "./Theater";
-
-/** How long each moment stays on stage during playback. */
-const MOMENT_MS = 1600;
 
 async function loadSample(sample: Sample): Promise<StudioAction> {
   try {
@@ -35,7 +32,7 @@ async function loadSample(sample: Sample): Promise<StudioAction> {
 export default function Studio() {
   const sample = findSample(useSearchParams().get("sample"));
   const [state, dispatch] = useReducer(studioReducer, INITIAL_STATE);
-  const { playing, cursor } = state.view;
+  const { playing, cursor, selection } = state.view;
   const tokens = useRef(0);
   // Next.js keeps hidden routes mounted and re-runs effects when they reappear; load each sample once.
   const loadedSample = useRef<string | null>(null);
@@ -54,14 +51,12 @@ export default function Studio() {
   }, [sample]);
 
   // One timer at a time, cleared on every cursor change, dataset change, and unmount.
-  // A moment with several transfers stays up long enough for each parcel to arrive.
+  // A moment with several transfers stays up long enough for each parcel the stage draws to arrive.
   useEffect(() => {
     if (!playing || !state.theater) return;
-    const transfers = state.theater.type === "transaction" ? (state.theater.moments[cursor]?.eventIds.length ?? 1) : 1;
-    const duration = Math.max(MOMENT_MS, 900 + transfers * TRANSFER_STEP_S * 1000);
-    const timer = setTimeout(() => dispatch({ type: "NEXT" }), duration);
+    const timer = setTimeout(() => dispatch({ type: "NEXT" }), holdMs(state.theater, cursor, selection));
     return () => clearTimeout(timer);
-  }, [playing, cursor, state.theater]);
+  }, [playing, cursor, selection, state.theater]);
 
   /** Read a file in the tab. A newer file's token makes any older result stale. */
   const openFile = useCallback(async (file: File) => {

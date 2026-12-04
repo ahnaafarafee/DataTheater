@@ -76,3 +76,13 @@ Each milestone ends with a visible result and the tests that prove it. Requireme
 - [x] 6.2b Confirm `.kiro/` appears on GitHub after the first push (verified Dec 2: hooks, specs, steering).
 - [x] 6.3 README: supported structures, limits, commands, URL, and how Kiro was used (including real bugs tests caught).
 - [ ] 6.4 Devpost write-up (Frankenstein category) and a demo video under 3 minutes. Draft and script are in `docs/devpost.md`; recording, deployment links, and submission remain.
+
+## Milestone 7: Explain the file
+**Visible result:** Opening the 1,091-row trade file shows a written overview ("1,091 records describe 132 connections between 32 names, in 12 years from 2014 to 2025"), a legend under the stage, and a 2025 caption that reads as a short digest instead of 97 stacked insights. Every sentence opens its records. _R15_
+
+- [x] 7.1 `insights/overview.ts`: per-type facts with their records, tie rules, unit provenance, missing weights, and review flags with `Issue.recordIds`. Overview tab, selected whenever a theater opens. _R15.1–R15.5_
+  - Tests: every bundled sample, mixed units, ties, missing weights, blank subjects, year spans, review records, determinism.
+- [x] 7.2 `playback/legend.ts` and the Legend under the stage, using the mapping's headers. _R15.6_
+- [x] 7.3 `insights/digest.ts`: the caption digest above 4 insights, the ranked `insights` inspector, and Back from an insight to the list. _R15.7_
+- [x] 7.4 Fixes: the shared-time label counts records, not lines; parcels start and playback holds by drawn parcels only. _R6.5_
+  - E2E: overview opens its records and moves to the busiest date; a busy period shows the digest, the full list, and Back.

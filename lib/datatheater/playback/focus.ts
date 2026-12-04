@@ -1,6 +1,6 @@
 import { LARGE_CAST } from "../layout/layout";
 import { scenePositions, type SceneEdge } from "../layout/scene";
-import type { EntityId, Point, TheaterModel } from "../model/types";
+import type { EntityId, Point, StageEvent, TheaterModel } from "../model/types";
 import type { Frame } from "./frame";
 
 /** Above this many participants, the stage draws one scene per moment. The cast list always has everyone. */
@@ -36,6 +36,18 @@ function frameLines(model: TheaterModel, frame: Frame): Line[] {
     ...frame.transfers.map((e) => ({ id: e.id, ends: [e.from, e.to] })),
     ...frame.links.map((fl) => ({ id: fl.id, ends: [byId.get(fl.id)?.a, byId.get(fl.id)?.b] })),
   ];
+}
+
+/**
+ * Transfers the stage moves as parcels, in input order: both ends drawn, and not a self-transfer.
+ * A parcel's place in this list sets when it starts, and the list's length sets how long playback
+ * holds the moment, so transfers left out of a large-cast scene add no waiting.
+ */
+export function parcels(stage: Frame, drawn: readonly EntityId[]): StageEvent[] {
+  const onStage = new Set(drawn);
+  return stage.transfers
+    .filter((t) => t.from !== undefined && t.to !== undefined && t.from !== t.to && onStage.has(t.from) && onStage.has(t.to))
+    .sort((a, b) => a.order - b.order);
 }
 
 /** Lines the stage draws for a frame, from actor to context, sender to receiver, or between linked names. */

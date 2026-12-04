@@ -12,6 +12,8 @@ describe("review flags", () => {
     const v = validate(table, mapping);
     expect(v.ok).toBe(true);
     expect(v.reviews.map((r) => r.code)).toEqual(["case_variant"]);
+    // Every record naming either spelling can be inspected.
+    expect(v.reviews[0].recordIds).toEqual(["r1", "r2", "r3"]);
     const result = buildTheater("t", table, mapping);
     if (!result.ok) throw new Error("build failed");
     // Surrounding whitespace is trimmed for identity; case is not folded.
@@ -23,6 +25,7 @@ describe("review flags", () => {
     const v = validate(table, mapping);
     expect(v.ok && v.reviews.map((r) => r.code)).toEqual(["duplicate_rows"]);
     expect(v.ok && v.reviews[0].message).toContain("record 2, record 3");
+    expect(v.reviews[0].recordIds).toEqual(["r1", "r2"]);
     const result = buildTheater("t", table, mapping);
     expect(result.ok && result.model.events).toHaveLength(2);
   });

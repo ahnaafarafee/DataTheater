@@ -905,6 +905,75 @@ input[type="range"] {
   font-size: 16px;
 }
 
+.caption__all {
+  margin-top: var(--s-2);
+  font-size: 14px;
+}
+
+/* ---------- Legend: one line under the stage naming each kind of mark ---------- */
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  padding: var(--s-3) var(--s-5);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.legend__swatch {
+  flex: none;
+  overflow: visible;
+}
+
+.legend__figure {
+  fill: #3f9fd0;
+  opacity: 0.75;
+}
+
+.legend__area {
+  fill: var(--card);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.legend__connector {
+  stroke: var(--action);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+
+.legend__line {
+  stroke: var(--stage-line);
+  stroke-width: 2.5;
+}
+
+.legend__trail {
+  stroke: var(--stage-line);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+/* Parcels are hidden when motion is reduced, so their legend entry is too. */
+.reduce-motion .legend [data-mark="parcel"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legend [data-mark="parcel"] {
+    display: none;
+  }
+}
+
 /* ---------- Controls ---------- */
 
 .controls {
@@ -994,7 +1063,8 @@ input[type="range"] {
   color: var(--muted);
   font: inherit;
   font-weight: 500;
-  padding: 0 var(--s-4);
+  padding: 0 var(--s-2);
+  white-space: nowrap;
   min-height: 40px;
   cursor: pointer;
   transition:
@@ -1149,6 +1219,43 @@ select:focus {
   align-items: center;
   justify-content: space-between;
   gap: var(--s-2);
+}
+
+/* ---------- Overview: the file in a few sentences ---------- */
+
+.overview {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.overview h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--s-1);
+}
+
+.overview__facts {
+  list-style: none;
+  display: grid;
+}
+
+.overview__facts li {
+  display: grid;
+  gap: var(--s-1);
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+}
+
+.overview__text {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.overview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-4);
+  font-size: 14px;
 }
 
 /* ---------- Inspector ---------- */

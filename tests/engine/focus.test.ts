@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildTheater } from "@/lib/datatheater/build";
 import { SCENE_BOX } from "@/lib/datatheater/layout/scene";
 import type { Mapping, TheaterModel } from "@/lib/datatheater/model/types";
-import { focusEntities, SCENE_LINES, sceneEdges, type Focus } from "@/lib/datatheater/playback/focus";
+import { focusEntities, parcels, SCENE_LINES, sceneEdges, type Focus } from "@/lib/datatheater/playback/focus";
 import { frame } from "@/lib/datatheater/playback/frame";
 import { narrationLines } from "@/lib/datatheater/playback/narration";
 import { findSample } from "@/lib/datatheater/samples";
@@ -92,6 +92,23 @@ describe("large-cast focus", () => {
     expect(idle.drawn).toContain("p:Q0");
     expect(idle.stage.transfers.some((t) => t.from === "p:Q0" || t.to === "p:Q0")).toBe(false);
     expectReadable(m, idle);
+  });
+
+  it("moves only the drawn parcels, one after another, so a selected name's transfer does not wait", () => {
+    const m = pairsLedger(20);
+    const late = focusEntities(m, frame(m, 1), "p:P39");
+    const moving = parcels(late.stage, late.drawn);
+    // Input order is kept, and the 20th transfer moves eighth, not twentieth.
+    expect(moving.map((t) => t.order)).toEqual([0, 1, 2, 3, 4, 5, 6, 19]);
+    expect(moving.length).toBe(SCENE_LINES);
+    const all = focusEntities(m, frame(m, 1), null);
+    expect(parcels(all.stage, all.drawn).length).toBe(SCENE_LINES);
+  });
+
+  it("leaves self-transfers out of the parcels", () => {
+    const m = modelFromText("Date,Sender,Receiver,Amount\n2026-01-01,Ada,Ada,5\n2026-01-01,Ada,Bo,3\n", tx);
+    const focus = focusEntities(m, frame(m, 0), null);
+    expect(parcels(focus.stage, focus.drawn).map((t) => t.caption)).toEqual(["Ada sent 3 to Bo"]);
   });
 
   it("wraps a long chain so every line stays long enough to read", () => {

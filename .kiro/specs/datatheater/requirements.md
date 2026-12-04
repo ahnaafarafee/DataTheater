@@ -71,7 +71,7 @@ Requirements describe what a user can see or do. "Record N" means a CSV logical 
 2. Playback stops on the last moment.
 3. Given the cursor is moved backward, then cast visibility, highlights, histories, and totals match that earlier moment exactly.
 4. Given playback from first to last moment, then the final state equals the state reached by seeking directly to the last moment.
-5. Several records with the same time form one moment and are labeled as sharing that time. Transfers within it animate in input order.
+5. Several records with the same time form one moment and are labeled with how many records share that time. The count is of records, not lines, since one connection can carry several. Transfers drawn within it animate in input order, one step apart, and playback holds the moment until the last drawn parcel arrives.
 6. A scope label beside the stage says what the frame shows, e.g., "Observations in 2025" or "Totals through Jan 2, 2026."
 7. Given reduced motion is set (OS setting or in-app toggle), then the same facts appear with static highlights and no movement.
 
@@ -172,6 +172,17 @@ Date,Sender,Receiver,Amount
 2. A clean checkout installs, tests, and builds with documented commands.
 3. The deployed site works in a private window with no credentials and plays all samples.
 4. The public repository tracks `.kiro/` at its root, includes an open-source license, a README with supported structures, limits, commands, and the app URL, and the fictional fixtures.
+
+## R15. Understand the file at a glance
+**User story:** As a player who opens a file without a question in mind, I want a short written description of it and a key to the stage, so I know what I am looking at before I press Play.
+
+1. When a theater opens, the side panel shows an Overview: a few sentences about the whole file. They state counts the records show (records, names, dates or years, units, the most frequent values, the busiest date), never a judgment. Each sentence opens the records it was counted from in one interaction, and a sentence about one date can move the stage there.
+2. A "most" sentence names at most three tied leaders. It is left out when the top count is 1, when everyone ties, or when more than three tie.
+3. Transfers in different units are named per unit, each with its own records, and never added together. A file with no unit says amounts are plain numbers. A single unit says whether it came from a column, the header, or the mapping.
+4. Missing weights are counted and described as "not recorded", never as 0. An undated network says it is shown all at once.
+5. Review flags (case variants, identical rows, formula results) appear under "Worth checking" with the records they concern: the first five, with the rest counted.
+6. A legend under the stage names each kind of mark in the file's own column names, e.g. "A connection from “Exporter” to “Importer”" or "Thicker: a larger “Containers” value". Arrows, thickness, and spotlights are listed only when the stage draws them.
+7. Given a period with more than four insights, then the caption shows a digest instead of the full list: how many connections rose, fell, or stayed the same; the largest rise and fall, with their calculations; and how many connections are first recorded here or have several values. Each line opens its records. "Show all" lists every insight in the side panel, largest changes first, and each opens its calculation with Back to the list.
 
 ## Out of scope for this release
 Measurements-over-time adapter, multiple stage settings, AI-assisted interpretation, accounts, saved sessions, cloud storage, negative/refund transaction semantics, fuzzy entity merging.

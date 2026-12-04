@@ -6,7 +6,9 @@ import { editExisting, failImport, startImport, withHeaderRow, withSheet, withSh
 /** What the side panel shows. `back` lets evidence return to the summary that opened it. */
 export type InspectorTarget =
   | { kind: "entity"; id: EntityId }
-  | { kind: "insight"; id: string }
+  | { kind: "insight"; id: string; back?: InspectorTarget }
+  /** Every insight at the current moment, largest changes first. */
+  | { kind: "insights" }
   | { kind: "total"; id: EntityId; side: Side; unit: string | null; back?: InspectorTarget }
   | { kind: "records"; title: string; recordIds: RecordId[]; back?: InspectorTarget };
 
@@ -49,6 +51,7 @@ export type StudioAction =
   | { type: "SELECT_ENTITY"; id: EntityId }
   | { type: "OPEN_RECORDS"; title: string; recordIds: RecordId[] }
   | { type: "OPEN_INSIGHT"; id: string }
+  | { type: "OPEN_INSIGHTS" }
   | { type: "OPEN_TOTAL"; id: EntityId; side: Side; unit: string | null }
   | { type: "SET_REDUCED_MOTION"; value: boolean }
   | { type: "INSPECTOR_BACK" }
@@ -130,8 +133,13 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
       return withView(state, { cursor: 0, playing: last > 0, inspector: null });
     case "SELECT_ENTITY":
       return withView(state, { selection: action.id, inspector: { kind: "entity", id: action.id }, playing: false });
-    case "OPEN_INSIGHT":
-      return withView(state, { inspector: { kind: "insight", id: action.id }, playing: false });
+    case "OPEN_INSIGHT": {
+      // From the full list, Back returns to the list.
+      const back = state.view.inspector?.kind === "insights" ? state.view.inspector : undefined;
+      return withView(state, { inspector: back ? { kind: "insight", id: action.id, back } : { kind: "insight", id: action.id }, playing: false });
+    }
+    case "OPEN_INSIGHTS":
+      return withView(state, { inspector: { kind: "insights" }, playing: false });
     case "OPEN_TOTAL": {
       const back = state.view.inspector?.kind === "entity" ? state.view.inspector : undefined;
       return withView(state, {
@@ -151,7 +159,7 @@ export function studioReducer(state: StudioState, action: StudioAction): StudioS
     }
     case "INSPECTOR_BACK": {
       const current = state.view.inspector;
-      const back = current?.kind === "records" || current?.kind === "total" ? current.back : undefined;
+      const back = current && "back" in current ? current.back : undefined;
       return withView(state, { inspector: back ?? null });
     }
     case "CLOSE_INSPECTOR":

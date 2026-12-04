@@ -8,6 +8,7 @@ import { frame as buildFrame } from "@/lib/datatheater/playback/frame";
 import CastList from "../evidence/CastList";
 import EventList from "../evidence/EventList";
 import Inspector from "../evidence/Inspector";
+import Overview from "../evidence/Overview";
 import FileButton from "../import/FileButton";
 import Caption from "../playback/Caption";
 import Controls from "../playback/Controls";
@@ -25,14 +26,23 @@ interface Props {
   onReducedMotion: (value: boolean) => void;
 }
 
-type Tab = "cast" | "events";
+type Tab = "overview" | "cast" | "events";
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "cast", label: "Cast" },
+  { id: "events", label: "Event list" },
+];
 
 export default function Theater({ model, view, dispatch, onFile, onEditMapping, reducedMotion, onReducedMotion }: Props) {
   const frame = useMemo(() => buildFrame(model, view.cursor), [model, view.cursor]);
   const focus = useMemo(() => focusEntities(model, frame, view.selection), [model, frame, view.selection]);
   const busy = useMemo(() => isBusyStage(model, focus.stage, focus.drawn), [model, focus.stage, focus.drawn]);
   const lineNoun = model.type === "relationship" ? "connections" : "records";
-  const [tab, setTab] = useState<Tab>("cast");
+  // Each newly opened file starts on its overview; the chosen tab is remembered per model.
+  const [panel, setPanel] = useState<{ model: TheaterModel; tab: Tab }>({ model, tab: "overview" });
+  const tab = panel.model === model ? panel.tab : "overview";
+  const setTab = (next: Tab) => setPanel({ model, tab: next });
   const select = (id: string) => dispatch({ type: "SELECT_ENTITY", id });
   const openRecords = (title: string, recordIds: RecordId[]) => dispatch({ type: "OPEN_RECORDS", title, recordIds });
 
@@ -71,6 +81,7 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping, 
             positions={focus.positions}
             selection={view.selection}
             busy={busy}
+            showLegend
             onSelect={select}
             onOpenRecords={openRecords}
           />
@@ -98,6 +109,7 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping, 
             frame={frame}
             onOpenRecords={openRecords}
             onOpenInsight={(id) => dispatch({ type: "OPEN_INSIGHT", id })}
+            onOpenInsights={() => dispatch({ type: "OPEN_INSIGHTS" })}
           />
         </section>
 
@@ -107,19 +119,21 @@ export default function Theater({ model, view, dispatch, onFile, onEditMapping, 
           ) : (
             <>
               <div className="tabs" role="group" aria-label="Panel view">
-                <button type="button" className={`tab${tab === "cast" ? " is-current" : ""}`} aria-pressed={tab === "cast"} onClick={() => setTab("cast")}>
-                  Cast
-                </button>
-                <button
-                  type="button"
-                  className={`tab${tab === "events" ? " is-current" : ""}`}
-                  aria-pressed={tab === "events"}
-                  onClick={() => setTab("events")}
-                >
-                  Event list
-                </button>
+                {TABS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`tab${tab === t.id ? " is-current" : ""}`}
+                    aria-pressed={tab === t.id}
+                    onClick={() => setTab(t.id)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
-              {tab === "cast" ? (
+              {tab === "overview" ? (
+                <Overview model={model} onOpenRecords={openRecords} onSeek={(index) => dispatch({ type: "SEEK", index })} />
+              ) : tab === "cast" ? (
                 <CastList model={model} frame={frame} selection={view.selection} onSelect={select} />
               ) : (
                 <EventList model={model} cursor={view.cursor} onSeek={(index) => dispatch({ type: "SEEK", index })} onOpenRecords={openRecords} />

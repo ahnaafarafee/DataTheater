@@ -1,5 +1,5 @@
 import { ROLE_LABELS } from "../model/format";
-import type { DatasetType, Issue, Mapping, RawTable, Role, TimeValue, ValidRow, ValidateResult } from "../model/types";
+import type { DatasetType, Issue, Mapping, RawTable, RecordId, Role, TimeValue, ValidRow, ValidateResult } from "../model/types";
 import { analyzeTimeColumn } from "./dates";
 import { parseNumber } from "./numbers";
 
@@ -36,17 +36,18 @@ function reviewNames(table: RawTable, mapping: Mapping, rows: ValidRow[]): Issue
   const groups = [nameRoles.filter((r) => r !== "subject"), nameRoles.filter((r) => r === "subject")];
   for (const group of groups) {
     if (group.length === 0) continue;
-    const byFolded = new Map<string, Set<string>>();
+    const byFolded = new Map<string, { variants: Set<string>; records: Set<RecordId> }>();
     for (const row of rows) {
       for (const role of group) {
         const name = row.text[role];
         if (!name) continue;
         const folded = name.toLocaleLowerCase("en-US");
-        if (!byFolded.has(folded)) byFolded.set(folded, new Set());
-        byFolded.get(folded)!.add(name);
+        if (!byFolded.has(folded)) byFolded.set(folded, { variants: new Set(), records: new Set() });
+        byFolded.get(folded)!.variants.add(name);
+        byFolded.get(folded)!.records.add(row.recordId);
       }
     }
-    for (const variants of byFolded.values()) {
+    for (const { variants, records } of byFolded.values()) {
       if (variants.size < 2) continue;
       const list = [...variants].map((v) => `“${v}”`).join(", ");
       reviews.push({
@@ -54,6 +55,7 @@ function reviewNames(table: RawTable, mapping: Mapping, rows: ValidRow[]): Issue
         blocking: false,
         role: group[0],
         column: mapping.roles[group[0]],
+        recordIds: [...records],
         found: [...variants].join(" / "),
         message: `${list} differ only by capitalization. They are shown as separate names.`,
         fix: "If they are the same, make the spelling match in your file and upload it again.",
@@ -80,6 +82,7 @@ function reviewDuplicates(table: RawTable, rows: ValidRow[]): Issue[] {
       code: "duplicate_rows",
       blocking: false,
       recordId: group[0].recordId,
+      recordIds: group.map((r) => r.recordId),
       ref: refs[0],
       message: `${labels.join(", ")} have identical values. Each is kept and counted separately.`,
       fix: "If one is a mistake, remove it from your file. Two identical entries may both be real.",
@@ -226,14 +229,19 @@ export function validate(table: RawTable, mapping: Mapping): ValidateResult {
   // Formula provenance is worth knowing but does not block.
   for (const role of roles) {
     const column = mapping.roles[role]!;
-    const count = table.records.filter((r) => r.cells[column].formula && (r.cells[column].text !== "" || r.cells[column].typed)).length;
+    const withFormula = table.records.filter((r) => r.cells[column].formula && (r.cells[column].text !== "" || r.cells[column].typed));
+    const count = withFormula.length;
     if (count > 0) {
       reviews.push({
         code: "formula_result_used",
         blocking: false,
         role,
         column,
-        message: `${count} value${count === 1 ? "" : "s"} in ${table.columns[column].display} come from formulas. Their saved results are used.`,
+        recordIds: withFormula.map((r) => r.id),
+        message:
+          count === 1
+            ? `1 value in ${table.columns[column].display} comes from a formula. Its saved result is used.`
+            : `${count} values in ${table.columns[column].display} come from formulas. Their saved results are used.`,
         fix: "No change needed. Evidence marks these cells as formula results.",
       });
     }

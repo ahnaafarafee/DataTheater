@@ -23,17 +23,17 @@ app/
 components/
   import/    DropZone, SheetPicker, HeaderRowPicker, TablePreview
   mapping/   MappingPanel, RoleSelect, CandidateChooser, IssueList
-  stage/     Stage, EntityFigure, LinkLine, TransferToken, ContextArea, ScopeLabel
+  stage/     Stage, EntityFigure, LinkLine, TransferToken, ContextArea, ScopeLabel, Legend
   playback/  Controls, Timeline, Caption
-  evidence/  Inspector, RecordTable, ArithmeticView, CastList, EventList
+  evidence/  Inspector, RecordTable, ArithmeticView, CastList, EventList, Overview
 lib/datatheater/
   import/    csv.ts, xlsx.ts (dynamic import), table.ts, limits.ts
   profile/   aliases.ts, valueKinds.ts, candidates.ts
   validate/  validate.ts, dates.ts, numbers.ts, names.ts
   model/     types.ts, entities.ts, timeline.ts, ids.ts, format.ts
   adapters/  event.ts, relationship.ts, transaction.ts, index.ts
-  insights/  rules.ts
-  playback/  frame.ts, totals.ts, history.ts
+  insights/  rules.ts, digest.ts, overview.ts
+  playback/  frame.ts, totals.ts, history.ts, focus.ts, narration.ts, legend.ts
   layout/    layout.ts, style.ts
   samples.ts Sample registry (file path, title, preset mapping)
 public/samples/  employee-activity.csv, trade-connections.csv, partnerships.csv, supplies-ledger.csv, two-sheets.xlsx
@@ -127,6 +127,7 @@ interface ProfileResult { status: "candidates" | "unresolved" | "unsupported"; c
 
 ```ts
 interface Issue { code: IssueCode; column?: number; recordId?: RecordId; ref?: SourceRef;
+  recordIds?: RecordId[];                 // reviews: every record the flag concerns, so it can be inspected
   found?: string; fix: string; blocking: boolean }
 type ValidateResult = { ok: true; rows: ValidRow[]; reviews: Issue[] } | { ok: false; issues: Issue[]; total: number };
 ```
@@ -199,7 +200,7 @@ Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending 
 
 - **event.ts**: each row becomes an `activity` event with actor, exact action text, an optional subject (context entity), and an optional description. Caption: `Actor · Action · Subject` or `Actor · Action`.
 - **relationship.ts**: each row becomes an observation on its link. With a period, `moment` = the period's moment. Without one, `moments = []` and `moment = null`. Caption for a link in a frame: `Bangladesh → Germany · 230 crates` (or `A — B` when undirected). A missing weight reads "weight not recorded."
-- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`). On stage, a dashed arrow and an amount label carry the facts; the moving parcel is decoration. Parcels in one moment start 0.7 s apart in input order, and playback holds a moment for `max(1.6 s, 0.9 s + 0.7 s × transfers)`. Reduced motion (the OS setting or the in-app toggle, kept across datasets) hides the parcels and leaves the trail and label.
+- **transaction.ts**: each row becomes a `transfer` event. Caption: `Alice sent 100 to Bob` (with the unit if set: `100 crates`). On stage, a dashed arrow and an amount label carry the facts; the moving parcel is decoration. The parcels a moment draws (`parcels()` in `playback/focus.ts`: both ends drawn, not a self-transfer) start 0.7 s apart in input order, and playback holds a moment for `max(1.6 s, 0.9 s + 0.7 s × drawn parcels)` (`holdMs` in `components/stage/pacing.ts`). A transfer left out of a large-cast scene adds no gap and no wait. Reduced motion (the OS setting or the in-app toggle, kept across datasets) hides the parcels and leaves the trail and label.
 
 ## 8. Insights (`insights/rules.ts`)
 
@@ -210,6 +211,16 @@ Shared steps: assign moments by grouping distinct `TimeValue.key`s in ascending 
 | `weight_change` | For each link, for each pair of consecutive dataset moments where the link has exactly one observation with a non-null weight in each and the units match: Δ = later − earlier, and % = Δ / earlier × 100 if earlier ≠ 0. If earlier is 0, report "from 0 to N (+N)" with no percentage. If a period has several observations, list them with no percentage. Attached to the later moment. |
 
 Example arithmetic strings: `230 − 100 = 130`, `130 ÷ 100 × 100 = 130%`.
+
+**Caption digest** (`insights/digest.ts`). A period with more than 4 insights shows a digest in the caption instead of the full list: "91 connections have one recorded value in both 2024 and 2025: 51 rose and 40 fell", the largest rise and the largest fall by absolute change (ties go to model order), and counts of connections first recorded here and of connections with several values. Each line cites its records, and the rise and fall open their calculations. "Show all N insights" opens the `insights` inspector for the current moment, ranked by `rankInsights`: changes by absolute size, then first records, then several values. An insight opened from that list has Back to it. The caption's shared-time label counts the moment's records, since one connection line can carry several.
+
+**File overview** (`insights/overview.ts`). A few sentences about the whole model, in the side panel's Overview tab. Each fact lists the records it was counted from, and a fact about one date can move the stage there.
+- Every type: records, names, and the time span ("on 591 dates from Jan 22, 2024 to Mar 28, 2026", "in 12 years from 2014 to 2025"). An undated network says it is shown at once.
+- Events: the number of distinct Action and Subject values with the most frequent of each, blank subjects, the most active name, and the busiest date.
+- Transactions: units (one sentence for a single unit, saying whether it came from a column, the header, or the mapping; otherwise each unit with its own records, largest group first, never added together), most transfers received and sent (counts, not sums), and the busiest date.
+- Relationships: connections in the first and last period, the most connected name, the largest single recorded value, and missing weights ("shown as not recorded rather than 0").
+- A "most" fact names at most 3 tied leaders. It is left out when the top count is 1, when every key ties, or when more than 3 tie.
+- Review flags appear under "Worth checking" (the first 5, with the rest counted), each with the records in `Issue.recordIds`.
 
 ## 9. Frames, totals, and history (`playback/`)
 
@@ -234,6 +245,7 @@ Deterministic and computed once per model.
 - **Events**: actors sit in rows of up to 8 across the upper stage. Contexts form rows of up to 6 labeled areas along the bottom. Both follow first-appearance order.
 - **Large casts** (more than 24 participants): no fixed seat can stay readable, so each moment is drawn as its own scene. `playback/focus.ts` takes the frame's lines in caption order, the selection's own lines first, up to 8 (the number the caption lists), and fewer if they would not fit without crowding labels. It draws the names those lines connect plus the selection, at full size. `layout/scene.ts` arranges them deterministically. Event actors stand in rows of 5, ordered toward the context areas they name; context areas keep their fixed places. Transactions and relationships are drawn as left-to-right flows: each connected group is layered from senders to receivers, long flows wrap back, a name in every line of its group (a hub) gets senders on one side and receivers on the other, and groups are packed across the stage. Participant scenes have no spotlights, because everyone drawn is active. A selected name with no record in the frame is tagged "no record in this moment". Captions, the event list, and the cast list keep everything. The scope label reads, e.g., "Showing 13 of 150 names and 8 of 9 records. Select a name to put its records first."
 - The stage uses a fixed `viewBox` (1000×600) and scales responsively, so resizing never moves entities relative to each other.
+- **Legend** (`playback/legend.ts`): one line under the stage names each kind of mark in the file's column names: figure, context area, connector, spotlight, line or arrow, thickness, transfer trail, and parcel. A mark is listed only when the stage draws it: no arrow for undirected links, no thickness without a weight, and no spotlight in undated networks or large-cast transfer and connection scenes. The parcel entry hides with reduced motion. The home page preview has no legend.
 
 ## 11. Studio state (`app/studio`)
 
@@ -249,9 +261,9 @@ interface StudioState {
 ```
 - Each new file gets a new `token`. Async results with an outdated token are discarded.
 - `OPEN_THEATER` replaces `theater` and resets `view` to `{ cursor: 0, playing: false, selection: null, inspector: null }`. A failed import touches only `pending`, so the previous theater stays available.
-- Playback: one `useEffect` keyed on `playing`, `cursor`, and the model identity. It sets a single `setTimeout` of 1.6 s per moment and dispatches `NEXT`. Reduced motion removes transitions, not reading time. `NEXT` clears `playing` when it reaches the last moment. Cleanup clears the timer on change and unmount.
+- Playback: one `useEffect` keyed on `playing`, `cursor`, `selection`, and the model identity. It sets a single `setTimeout` for the moment's hold time (1.6 s, longer for a moment's drawn parcels, §7) and dispatches `NEXT`. Reduced motion removes transitions, not reading time. `NEXT` clears `playing` when it reaches the last moment. Cleanup clears the timer on change and unmount.
 - Opening any inspector (entity, records, insight, total) sets `playing: false` and keeps `cursor` and `selection` unchanged. The inspector remembers the element that opened it and returns focus there on close. If that element is gone, focus goes to the selected figure on stage.
-- **Side panel:** the panel has a Cast tab (searchable, every entity, up to 60 per group before asking for a search) and an Event list tab. The event list is the whole theater as text (`playback/narration.ts`), with direction in words ("Bangladesh to Germany: 230 crates", "Harbor Works and Lumen Labs"), 40 lines per page. Each line can seek to its date and open its records.
+- **Side panel:** the panel has an Overview tab (§8, selected whenever a new theater opens), a Cast tab (searchable, every entity, up to 60 per group before asking for a search), and an Event list tab. The event list is the whole theater as text (`playback/narration.ts`), with direction in words ("Bangladesh to Germany: 230 crates", "Harbor Works and Lumen Labs"), 40 lines per page. Each line can seek to its date and open its records.
 - **Phones (up to 860 px):** details open as a bottom sheet (at most 50% of the screen height) over the page. The theater gains bottom padding so the stage and timeline can scroll above the sheet. The cursor never changes when the sheet opens or closes.
 - Animations are CSS/SVG transitions driven only by the frame's contents, so they never feed back into state.
 

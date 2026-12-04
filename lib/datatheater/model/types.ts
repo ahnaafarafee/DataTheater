@@ -128,6 +128,8 @@ export interface Issue {
   column?: number;
   role?: Role;
   recordId?: RecordId;
+  /** Every record a review concerns (e.g. both rows of a duplicate pair), so it can be inspected. */
+  recordIds?: RecordId[];
   ref?: SourceRef;
   found?: string;
 }
