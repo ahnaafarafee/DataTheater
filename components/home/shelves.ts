@@ -48,28 +48,14 @@ function factsLine(table: RawTable, model: TheaterModel | null): string {
 
 /**
  * Every bundled file, read at build time through the same reader, profiler, and engine as an upload.
- * A small sample is listed under its preset mapping's structure. A larger file has no mapping, so it is
- * listed under the structure the profiler suggests for it, which is also what its mapping screen suggests.
+ * A larger file has no mapping, so it is listed under the structure the profiler suggests for it, which is
+ * also what its mapping screen suggests. A small sample is listed under its preset mapping's structure.
+ * In each structure the larger files come first.
  */
 export async function loadShelves(): Promise<Shelves> {
   "use cache";
   cacheLife("max");
   const shelves: Shelves = { event: [], relationship: [], transaction: [] };
-
-  for (const sample of SAMPLES) {
-    const table = await readTable(sample.path, sample.fileName);
-    const built = buildTheater(sample.title, table, sample.mapping);
-    shelves[sample.mapping.type].push({
-      id: sample.id,
-      title: sample.title,
-      fileName: sample.fileName,
-      path: sample.path,
-      opens: "theater",
-      href: `/studio?sample=${sample.id}`,
-      facts: factsLine(table, built.ok ? built.model : null),
-      headers: table.columns.map((c) => c.display),
-    });
-  }
 
   for (const file of LARGER_SAMPLES) {
     const table = await readTable(file.path, file.fileName);
@@ -85,6 +71,21 @@ export async function loadShelves(): Promise<Shelves> {
       path: file.path,
       opens: "mapping",
       href: `/studio?file=${file.id}`,
+      facts: factsLine(table, built.ok ? built.model : null),
+      headers: table.columns.map((c) => c.display),
+    });
+  }
+
+  for (const sample of SAMPLES) {
+    const table = await readTable(sample.path, sample.fileName);
+    const built = buildTheater(sample.title, table, sample.mapping);
+    shelves[sample.mapping.type].push({
+      id: sample.id,
+      title: sample.title,
+      fileName: sample.fileName,
+      path: sample.path,
+      opens: "theater",
+      href: `/studio?sample=${sample.id}`,
       facts: factsLine(table, built.ok ? built.model : null),
       headers: table.columns.map((c) => c.display),
     });
